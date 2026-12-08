@@ -1,0 +1,23 @@
+{
+  "source": "q1-final-ordinary-04",
+  "frames": 19,
+  "size": [
+    1280,
+    720
+  ],
+  "fixed_rear_shelf_xyxy": [
+    490,
+    146,
+    595,
+    188
+  ],
+  "max_changed_shelf_pixels": 0,
+  "median_changed_shelf_pixels": 0.0,
+  "horizontal_steps": 18,
+  "steps_over_one_tenth_pixel_from_integer": 14,
+  "projected_texel_at_720": {
+    "bartender": 1.5987311657414753,
+    "guest": 1.1876288659793817
+  },
+  "limitation": "Archived pose replay, fixed camera; no focus transition or new character gait."
+}

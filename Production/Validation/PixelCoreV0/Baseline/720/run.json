@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "exe": "87f775393ac5ef273e9e6d20c8b768f5d4c41b2fbf10d536b32dbfe961cac490",
+    "presentation": "6cac3b1db68426985258557d9e4636746127659e9ea88e2f29671e46a1c6d306"
+  },
+  "size": [
+    1280,
+    720
+  ],
+  "captures": [
+    "menu",
+    "codex-initial",
+    "act7-start",
+    "p09-unknown-detail-0",
+    "prepared-0-stir",
+    "reaction-0"
+  ],
+  "tier": "simulated InputSystem in installed Player; bounded stop after first reaction"
+}

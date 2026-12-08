@@ -1,0 +1,31 @@
+{
+  "native_dimensions": [
+    640,
+    360
+  ],
+  "native_rgb_colors": 188,
+  "native_sha256": "313ffb6c336d308dd22407e4f32d6c8bc8caaf0245f53f2917aeb0c997e96c29",
+  "display_scales": [
+    2,
+    3
+  ],
+  "independent_render_sha256": "313ffb6c336d308dd22407e4f32d6c8bc8caaf0245f53f2917aeb0c997e96c29",
+  "1280": {
+    "unity_changed_fraction": 0.22444986979166667,
+    "unity_changed_bounds": [
+      219,
+      60,
+      1051,
+      610
+    ]
+  },
+  "1920": {
+    "unity_changed_fraction": 0.22456500771604937,
+    "unity_changed_bounds": [
+      329,
+      90,
+      1577,
+      915
+    ]
+  }
+}

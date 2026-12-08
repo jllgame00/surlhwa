@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SURLHWA · PixelCore V0 visual review</title>
+<style>
+:root{--base:#191d20;--ink:#efe5d2;--muted:#b6b4ac;--rule:#485052;--accent:#e7bb85;--edge:#252c30}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header,main,footer{max-width:1176px;margin:auto;padding:0 clamp(16px,4vw,48px)}header{padding-top:44px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:clamp(43px,6vw,82px);line-height:1.02;margin:12px 0 20px;letter-spacing:-.04em}
+h2{font-size:clamp(30px,4.5vw,50px);line-height:1.1;margin:4px 0 14px}h3{font-size:24px;line-height:1.2;margin:22px 0 8px}a{color:var(--accent);text-underline-offset:.23em}
+nav,.controls,.more{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}nav{padding:17px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav a{font-size:.9rem}section{padding:42px 0 12px}p{max-width:84ch;margin:8px 0 15px}.kicker{color:var(--accent);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.lead{font-size:19px;color:#d5d2c7;margin-bottom:26px;max-width:78ch}.more{color:var(--muted);font-size:.89rem;margin:10px 0}.more a{white-space:normal}
+figure{margin:16px 0 8px}figure img{display:block;max-width:100%;height:auto;background:#16191d}figcaption{font-size:14px;color:var(--muted);margin:7px 0 10px}
+.frame{border:1px solid var(--rule);background:#12171a;overflow:auto}.frame img{display:block;width:100%;image-rendering:pixelated}.frame.full img{max-width:none;width:auto}
+.controls{background:var(--edge);padding:12px 14px;border-top:1px solid var(--rule);justify-content:space-between}
+label{font-size:14px}select,button{color:var(--ink);border:1px solid #718085;background:#262f34;border-radius:3px;padding:7px 10px;font:inherit}
+label select{margin-left:5px}button{cursor:pointer}button[aria-pressed=true]{color:#1a1d20;background:var(--accent)}
+:focus-visible{outline:3px solid #b5e0ef;outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two figure img{width:100%}
+.decision{border-left:3px solid #879e98;padding-left:15px;margin:18px 0}.swatches{display:flex;gap:3px;height:34px;margin-bottom:9px}.swatches i{flex:1;background:var(--sw)}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid var(--rule);vertical-align:top;padding:10px 8px 10px 0}th{font-size:13px;color:var(--muted)}footer{padding-top:38px;padding-bottom:60px}small{color:var(--muted)}details{margin:16px 0}summary{color:var(--accent);cursor:pointer}
+@media(max-width:640px){.two{grid-template-columns:1fr;gap:0}.controls{justify-content:flex-start;gap:8px}.controls select{max-width:78vw}section{padding-top:32px}td{font-size:14px}}
+</style>
+<header>
+<div class="kicker">SURLHWA &nbsp; / &nbsp; Production art study · V0</div>
+<h1>A room in the snow</h1>
+<p class="lead">PixelCore can make wood, glass and paper for this bar. The most informative comparisons are the ones inside Unity, where a face can disappear against a brighter wall and an attractive glass still has to hold the right amount.</p>
+<nav aria-label="Review sections"><a href="#room">Environment</a><a href="#reading">Reading interface</a><a href="#tools">Physical workbench</a><a href="#cast">Cast &amp; movement</a><a href="#baseline">Current game</a><a href="#decision">Decision &amp; evidence</a></nav>
+</header>
+<main>
+<section id="room"><div class="kicker">A · The environment</div><h2>The counter in Q1</h2>
+<p>The Unity pair uses the same Prince encounter, camera and simulation frame. Switch between the original surfaces and six replacement maps on eight existing meshes. The PixelCore reference explores a larger change to the room and snow.</p>
+<div data-viewer="room"></div>
+<div class="more"><a href="PixelCoreV0/Environment/unity-detail-1280.png">720p original-pixel crops</a><a href="PixelCoreV0/Environment/unity-detail-1920.png">1080p crops</a><a href="PixelCoreV0/Environment/pixelcore-native.png">640 × 360 engine master</a><a href="PixelCoreV0/Environment/pixelcore-native_light.png">Computed light</a><a href="PixelCoreV0/Environment/pixelcore-native_albedo.png">Albedo</a><a href="PixelCoreV0/Environment/unity-first-pass-detail.png">First material trial</a></div>
+<p class="decision">The revised walnut separates the working rail from the floor. The original lamps leave a more irregular pool on the returns. The broader snow shapes and new firs belong to the reference render. Only the wood section is integrated.</p></section>
+<section id="reading"><div class="kicker">B · The reading interface</div><h2>A page for a guest's story</h2>
+<p>The dialogue strip leaves the room visible. The book gives the recipe a quieter reading surface. The study draws Korean type and the buttons live in Unity. The historical recipe comparator shows the same known Seolya entry with its campaign catalogue.</p>
+<div data-viewer="reading"></div>
+<div class="more"><a href="PixelCoreV0/Workbench/dialogue-review-720.jpg">Three dialogue treatments</a><a href="PixelCoreV0/Workbench/native-materials.png">Native-size paper, controls and icons</a><a href="PixelCoreV0/Workbench/recipe-720p.png">Seolya comparison · 720p</a><a href="PixelCoreV0/Workbench/recipe-1080p.png">1080p</a><a href="PixelCoreV0/Workbench/Workbench.md">Interaction and disclosure limits</a></div></section>
+<section id="tools"><div class="kicker">C · The physical workbench</div><h2>The jigger and the receiving glass</h2>
+<p>The 4E workbench draws its original and revised shells over the same empty vessels. The next frame uses a simulated pointer to lift and tilt the rye bottle. The workbench supplies the quantity, ingredient and liquid display.</p>
+<div data-viewer="tools"></div>
+<details><summary>Play the interactive prototype</summary><p>Open <a href="../Unity/Assets/Surlhwa/VisualRenewalV0/Interface/WorkbenchStudy.unity">WorkbenchStudy.unity</a> in the Production Unity project and enter Play Mode. Open 도감, select 설야, then open the recipe. 조주대로 takes you to the physical workbench. Use F1 to return to dialogue. The locally built Windows Player is also available at <code>Production/Temp/VisualRenewalV0/Workbench/SurlhwaV0.exe</code>.</p></details>
+<div class="more"><a href="PixelCoreV0/Workbench/workbench-review-1080.jpg">Three bench treatments</a><a href="PixelCoreV0/Workbench/settled-jigger-720.png">Settled jigger crop</a><a href="PixelCoreV0/Workbench/native-materials.png">Materials at 1×</a><a href="PixelCoreV0/Workbench/skin-mask-checks.json">Alpha comparison</a><a href="PixelCoreV0/Workbench/720/checks.json">720p input receipt</a><a href="PixelCoreV0/Workbench/1080/checks.json">1080p input receipt</a></div></section>
+<section id="cast"><div class="kicker">D · Cast and motion</div><h2>Reading a face from across the bar</h2>
+<p>The Prince, bartender and anonymous visitor use editable PixelCore poses. These Unity fixtures keep the original stool, actor mesh and depth pass. Inspect the scarf, near hand, boots and direction of the bartender's gaze.</p>
+<div data-viewer="cast"></div>
+<div class="two"><figure><a href="PixelCoreV0/Cast/unity-seat-crops.png"><img loading="lazy" src="PixelCoreV0/Cast/unity-seat-crops.png" alt="Current and proposed faces and seated costumes"></a><figcaption>Unity crops · same Q1 camera, enlarged 2×.</figcaption></figure>
+<figure><a href="PixelCoreV0/Cast/cast-motion.gif"><img loading="lazy" src="PixelCoreV0/Cast/cast-motion.gif" alt="Cast model-sheet idle and gait comparison"></a><figcaption>Model-sheet motion · pose and timing study.</figcaption></figure></div>
+<div class="more"><a href="PixelCoreV0/Cast/paired-walk.gif">Current and proposed gait · synchronized pose study</a><a href="PixelCoreV0/Cast/native-sheet.png">Native pose sheet</a><a href="PixelCoreV0/Cast/webgl-sheet.png">WebGL plate</a><a href="PixelCoreV0/Cast/costume-seat-crops.png">Costume detail</a><a href="PixelCoreV0/Cast/Cast.md">Contact and UV checks</a></div>
+<p class="decision">Keep the authored cast. The accepted Prince has a clearer scarf and more relaxed weight. The original bartender's listening pose and the visitor's coat read better at full-room distance.</p></section>
+<section id="baseline"><div class="kicker">The existing game</div><h2>What the study starts from</h2>
+<div class="two"><figure><a href="PixelCoreV0/Baseline/campaign-index.jpg"><img loading="lazy" src="PixelCoreV0/Baseline/campaign-index.jpg" alt="Campaign overview, guests, title, settings, four preparation methods and late room"></a><figcaption>Archived campaign evidence · title, dialogue, Codex, methods, reaction and ending.</figcaption></figure>
+<figure><a href="PixelCoreV0/Baseline/workbench-index.jpg"><img loading="lazy" src="PixelCoreV0/Baseline/workbench-index.jpg" alt="Physical workbench, fill, ice, strain, layers and garnished result"></a><figcaption>Archived Phase 4E OS-input evidence · a separate accepted workbench prototype.</figcaption></figure></div>
+<div class="more"><a href="PixelCoreV0/Baseline/720/menu.png">New Player capture · title at 720p</a><a href="PixelCoreV0/Baseline/1080/menu.png">1080p</a><a href="PixelCoreV0/Baseline/720/reaction-0.png">First service response</a><a href="PixelCoreV0/Baseline/1080/codex-initial.png">Opening Codex</a><a href="../Planning/VisualRenewal/CURRENT_VISUAL_AUDIT.md">Visual audit</a></div>
+<h3>Working palette</h3><div class="swatches" aria-label="Cold fir and snow, warm walnut and brass, skin and linen">
+<i style="--sw:#283b49"></i><i style="--sw:#435667"></i><i style="--sw:#607580"></i><i style="--sw:#91adb6"></i><i style="--sw:#dce2d3"></i><i style="--sw:#302633"></i><i style="--sw:#583e3b"></i><i style="--sw:#895d4c"></i><i style="--sw:#bd8a65"></i><i style="--sw:#bc9362"></i><i style="--sw:#63816b"></i><i style="--sw:#d1be96"></i><i style="--sw:#eee0bd"></i></div>
+<p>Cool middle values keep the snow quiet. Walnut, glass and paper have separate ramps. Light concentrates around lamps, working edges and faces. <a href="../Planning/VisualRenewal/VISUAL_GRAMMAR_DRAFT.md">Grid, light and material decisions</a></p></section>
+<section id="decision"><div class="kicker">Bundled owner decision</div><h2>Where PixelCore earns a place</h2>
+<table><thead><tr><th>Subsystem</th><th>Direction</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Fixed room and surface maps</td><td>Hybrid</td><td>Reproducible art fits existing mesh faces. Unity retains camera, depth, guests and memories.</td></tr>
+<tr><td>Snow and exterior depth</td><td>Investigate further</td><td>The offline study explores a wind-swept field. It still needs a matching playable exterior section.</td></tr>
+<tr><td>Paper, prompts, reading hierarchy</td><td>Hybrid</td><td>Tool-made marks and panels work with live Korean text, focus and buttons.</td></tr>
+<tr><td>Tool shells and static surfaces</td><td>Hybrid</td><td>Shape-constrained exports can retain alpha and active hit areas. Keep fill and ingredient state native.</td></tr>
+<tr><td>Cast, timing and earned memories</td><td>Keep existing</td><td>Preserve expressive authored poses, contact, receipts and choreography. Use studies for blocking.</td></tr></tbody></table>
+<p>Unity rendered both target sizes. The Q1 comparison kept 230 enabled renderers and preserved the published checkpoint byte for byte. Thirty focused regression cases passed. Review suitability, Korean reading comfort and game feel remain with the owner.</p>
+<div class="more"><a href="../Planning/VisualRenewal/V0_VALIDATION_REPORT.md">Results and full scoring rubric</a><a href="../Planning/VisualRenewal/V0_DEBT_AND_LIMITATIONS.md">Limits</a><a href="../Planning/VisualRenewal/PIXELCORE_CAPABILITY_AUDIT.md">Capability audit</a><a href="../Planning/VisualRenewal/PIXELCORE_PRODUCTION_PIPELINE.md">Reproduce the studies</a><a href="../Planning/VisualRenewal/VISUAL_RENEWAL_PLAN.md">V1–V6 plan</a><a href="../Planning/VisualRenewal/VISUAL_ASSET_INVENTORY.md">Inventory</a></div></section>
+</main>
+<footer><small>SURLHWA · Local production review · December 2026</small></footer>
+<script>
+const media={
+room:[
+['Current Unity · wood','Environment/unity-before-{w}.png','Unity Play Mode · earned Prince intro, reading canvas hidden for the surface comparison.'],
+['Integrated Unity · revised wood','Environment/unity-after-{w}.png','Unity Play Mode · same frame and lighting, with six V0 maps assigned.'],
+['PixelCore · room reference','Environment/pixelcore-{w}.png','Offline WebGL2 reference · 640 × 360 native; integer presentation export.'],
+['Integrated Unity · dialogue visible','Environment/unity-after-dialogue-{w}.png','Unity Play Mode · original dialogue and input remain on the production canvas.']],
+reading:[
+['Campaign · Prince dialogue','Environment/unity-before-dialogue-{w}.png','Current-source Unity Play Mode · earned encounter.'],
+['Hybrid reference · dialogue layout','Workbench/pixelcore-dialogue-{h}.png','Offline reference composition · PixelCore room and panel art with review lettering.'],
+['Study · Prince dialogue','Workbench/{h}/dialogue.png','Interactive Unity sample · native Korean speaker and line.'],
+['Study · Codex','Workbench/{h}/codex.png','Interactive Unity sample · bounded recipe index and selection.'],
+['Study · recipe detail','Workbench/{h}/recipe.png','Interactive Unity sample · Seolya, actual projected ingredients and amounts.'],
+['Campaign · opening Codex','Baseline/{h}/codex-initial.png','Installed campaign Player · initial knowledge.'],
+['PixelCore · component masters','Workbench/native-materials.png','Original-size assets on a labeled review plate. Korean annotations on this plate are review captions only.']],
+tools:[
+['4E workbench · original shells','Workbench/{h}/workbench-before.png','Actual WorkbenchPlayer hosted in the V0 Player · empty vessels.'],
+['Hybrid reference · empty workbench','Workbench/pixelcore-workbench-{h}.png','Offline layout comparison · PixelCore shells and mat arranged at workbench positions.'],
+['4E workbench · revised shells','Workbench/{h}/workbench-after.png','Same live workbench · empty vessels, revised surface and shells.'],
+['4E workbench · live pour','Workbench/{h}/pour-after.png','Actual interaction · synthetic Input System pointer moves rye into the jigger.'],
+['4E workbench · settled, original','Workbench/{h}/settled-before.png','Live workbench after release · the jigger contains the accepted rye dose.'],
+['4E workbench · settled, revised','Workbench/{h}/settled-after.png','Same settled dose, changed shell · preserved identity and amount.'],
+['PixelCore · tools at native size','Workbench/native-materials.png','CPU surface exports · same alpha masks. The liquid swatch is reference material.']],
+cast:[
+['Current Unity · Prince','Cast/unity-prince-current-{w}.png','Unity edit-mode seated fixture · production mesh, material and pose.'],
+['Study in Unity · Prince','Cast/unity-prince-pixelcore-{w}.png','Unity edit-mode seated fixture · exported atlas, matched visible footprint.'],
+['Current Unity · ordinary visitor','Cast/unity-visitor-current-{w}.png','Unity edit-mode fixture · anonymous charcoal visitor.'],
+['Study in Unity · ordinary visitor','Cast/unity-visitor-pixelcore-{w}.png','Unity edit-mode fixture · proposed scarf, coat and boots.'],
+['PixelCore · pose comparison','Cast/comparison-{h}.png','Matched-size model-sheet comparison · isolated from the bar.']]
+};
+for(const root of document.querySelectorAll('[data-viewer]')){
+ const choices=media[root.dataset.viewer],controls=document.createElement('div'); controls.className='controls';
+ function select(title,items){const l=document.createElement('label'),s=document.createElement('select');l.append(title+' ',s);controls.append(l);items.forEach((v,i)=>s.add(new Option(v,i)));return s;}
+ const state=select('View',choices.map(x=>x[0])),size=select('Output',['1280 × 720','1920 × 1080']);
+ const zoom=document.createElement('button');zoom.textContent='Inspect at 1:1';zoom.setAttribute('aria-pressed','false');controls.append(zoom);
+ const fig=document.createElement('figure'),frame=document.createElement('div'),img=document.createElement('img'),cap=document.createElement('figcaption'),link=document.createElement('a');
+ frame.className='frame';frame.append(img);fig.append(frame,cap);link.textContent='Open original file';root.append(controls,fig,link);
+ function update(){const [label,src,note]=choices[state.selectedIndex];size.disabled=!src.includes('{');img.src='PixelCoreV0/'+src.replace('{w}',size.selectedIndex?1920:1280).replace('{h}',size.selectedIndex?1080:720);link.href=img.src;img.alt=label;cap.textContent=note;}
+ zoom.onclick=()=>{const active=frame.classList.toggle('full');zoom.setAttribute('aria-pressed',String(active));zoom.textContent=active?'Fit in page':'Inspect at 1:1';};
+ state.onchange=size.onchange=update;update();
+}
+</script>
+</html>

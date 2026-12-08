@@ -1,0 +1,16 @@
+{
+    "width": 1920,
+    "height": 1080,
+    "artCount": 9,
+    "contactMl": 0,
+    "frameSamplesPerSkin": 36,
+    "acceptedMl": 9.503999710083008,
+    "beforeMedianMs": 16.666900634765626,
+    "beforeP95Ms": 16.66939353942871,
+    "afterMedianMs": 16.66699981689453,
+    "afterP95Ms": 16.669904708862306,
+    "ingredient": "rye_whiskey",
+    "mouseOpenedBook": true,
+    "keyboardOpenedRecipe": true,
+    "releaseStable": true
+}

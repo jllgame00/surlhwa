@@ -1,0 +1,66 @@
+{
+  "codex.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 1295,
+    "opaque": true
+  },
+  "dialogue.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 3912,
+    "opaque": true
+  },
+  "pour-after.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 6810,
+    "opaque": true
+  },
+  "recipe.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 1387,
+    "opaque": true
+  },
+  "settled-after.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 6428,
+    "opaque": true
+  },
+  "settled-before.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 6049,
+    "opaque": true
+  },
+  "workbench-after.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 6676,
+    "opaque": true
+  },
+  "workbench-before.png": {
+    "size": [
+      1280,
+      720
+    ],
+    "distinctRgb": 6291,
+    "opaque": true
+  }
+}

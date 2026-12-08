@@ -1,0 +1,45 @@
+{
+  "source": "PixelCore PixelBuf / shape / form / paintSurface and software UiBatch",
+  "collisions": {
+    "rye_whiskey": {
+      "width": 32,
+      "height": 64,
+      "changedAlphaPixels": 0
+    },
+    "jigger": {
+      "width": 28,
+      "height": 48,
+      "changedAlphaPixels": 0
+    },
+    "mixing": {
+      "width": 72,
+      "height": 104,
+      "changedAlphaPixels": 0
+    },
+    "rocks": {
+      "width": 56,
+      "height": 56,
+      "changedAlphaPixels": 0
+    },
+    "cocktail": {
+      "width": 80,
+      "height": 88,
+      "changedAlphaPixels": 0
+    },
+    "shaker": {
+      "width": 66,
+      "height": 92,
+      "changedAlphaPixels": 0
+    },
+    "spoon": {
+      "width": 104,
+      "height": 75,
+      "changedAlphaPixels": 0
+    },
+    "ice": {
+      "width": 26,
+      "height": 24,
+      "changedAlphaPixels": 0
+    }
+  }
+}

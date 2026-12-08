@@ -1,0 +1,15 @@
+NVIDIA GeForce RTX 3070
+Intro
+before 1280x720 offscreen submission+readback ms, n=32 after 8 warmups, p50 1.925, p95 10.236
+before 1920x1080 offscreen submission+readback ms, n=32 after 8 warmups, p50 3.090, p95 14.399
+before enabled renderers = 230
+after 1280x720 offscreen submission+readback ms, n=32 after 8 warmups, p50 2.036, p95 8.658
+after 1920x1080 offscreen submission+readback ms, n=32 after 8 warmups, p50 2.763, p95 11.886
+after enabled renderers = 230
+Same simulation frame, camera and encoded state. Published checkpoint byte-identical.
+Floor 308x196 Point, mips 1, estimated object bytes 423472
+Panels 248x28 Point, mips 1, estimated object bytes 49504
+Rear 308x66 Point, mips 1, estimated object bytes 143192
+ReturnTop 35x118 Point, mips 1, estimated object bytes 29806
+SidePanels 115x28 Point, mips 1, estimated object bytes 23436
+Top 256x34 Point, mips 1, estimated object bytes 61824

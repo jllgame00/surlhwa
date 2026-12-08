@@ -1,0 +1,32 @@
+# The room before V0
+
+The strongest existing image is the Prince outside the counter, with his scarf against the dark wood and the bartender visible behind him. The weakest transition is into the campaign's focused view. The guest remains in the room, but the shelf, method strip and text occupy three distant parts of the frame while the held object is small. The separate workbench has already solved much of that interaction problem. It gives the tool and the receiving vessel enough screen area to show the transfer. These observations inform two separate comparisons.
+
+## Which version was inspected
+
+The starting branch was `production-rebuild`, HEAD `567912814574f56e95f61c115acc91b52f2e5523`, with an empty index. Its five most recent commits were 5679128, 983b7b3, e558504, 72ee053 and ac3aaf3. The first is a review checkpoint. The installed Final Player uses the final candidate scene and art from the preceding implementation. The current checkout also contains unstaged changes to ServiceEvaluation and SliceInputAdapter, the untracked BartendingPrototype source, scene and tools, and the project-local PixelCore installation and skills lock.
+
+* **Campaign.** The final builder selects `Bar_Q1_Final.unity` with the ACT 7 bundle and FinalArt bindings. The default Editor build list points to `Bar_Q1.unity`. The final campaign has 47 services across 20 nights, nine recipes and seven memories. V0 tests the final scene directly.
+* **Workbench.** The 4E acceptance review exercised the 4D executable using OS mouse input. Its WorkbenchPlayer and brew session belong to a separate project-local scene. The final campaign still uses CampaignUi, SliceWorkbenchView and SliceInputAdapter. The two applications have different camera and input contracts. See the [UX baseline](../../Validation/Evidence/UX_Audit_Baseline/UX_BASELINE_AUDIT.md) and [4E record](../../Validation/Evidence/UX_Renewal_Phase4E/FINAL_BARTENDING_ACCEPTANCE.md).
+* **Design authority.** Canon 10–12 and 14 govern the room, cast and reading hierarchy. Architecture 10–13 governs depth, contact, actual liquid and native UI. Their source locations are recorded in the [expansion plan](../../Validation/PRODUCTION_EXPANSION_PLAN.md). The [Q1 ruling](../../Validation/Q1_OWNER_CONFIRMATION.md) fixes the camera and Prince's seated pose. [Presentation debt](../../Validation/PRESENTATION_DEBT.md) carries the PD01–11 dispositions. The older rebuild roadmap concerns the frozen project.
+
+## What the player sees
+
+| Subsystem | Disposition | Observation and consequence |
+|---|---|---|
+| Fixed Q1 / U-counter / walk-in path | KEEP | The near return separates guest space from work space. Both counter ends and the exterior survive a dialogue exchange. Moving the camera would invalidate seat and memory comparisons. |
+| Exterior and trees | REFINE | The large cold plane makes the hut legible. Long regions of one middle blue and evenly separated tree/rock groups offer few depth cues. Snow lips and a shallow footprint trail can indicate wind and approach without filling the empty field. |
+| Rear wall, shelving, stools | REFINE | Bottle necks and lamp pools establish scale. The dark shelf interiors merge with wide wood faces at 720p. Vary silhouette and reflectance before adding bottle count. |
+| Counter, floor and contact | REFINE | Amber top edges identify the counter, but grain competes at oblique angles. The bartender has a conspicuous dark rectangular foot contact in the unobscured Q1 view. Retain the anchor and evaluate a smaller feathered pixel cluster. |
+| Memory objects and late room | KEEP | The empty chair, paired cup, windmill, stage/skull, circle/glass, lotus and hull are spatial reminders. At full-room distance later marks compete with bottles. Preserve receipt, depth, appearance order and reserved positions. Review silhouette against the wood. |
+| Title, dialogue, action hints | REFINE | Korean type has a calm backing and faces stay visible. The title, chrome and continuation controls have similar dark boxes and outlines. Give the speaker, sentence and one advance action distinct weights. |
+| Codex, recipe details, settings | REFINE | The knowledge-specific detail is valuable. Dense controls and long rules give the recipe index similar emphasis to the text itself. Known, partial and unknown entries need separate state fixtures. Retain large text, contrast settings and focus return. |
+| Campaign focused HUD | INVESTIGATE | Real quantities, methods and choices are available, but the ingredient list, controls and world vessel are far apart. Pixel borders alone cannot repair that separation. |
+| Physical workbench | REFINE | The larger silhouettes and nearby ml display expose the jigger and receiving vessel. At 720p the strainer handle crosses the stream, and slow/fast Stir differ by only 1–2 screen pixels at the surface in the 4E measurement. Ice and spoon motion carry additional information. Preserve direct manipulation. |
+| Feedback, garnish and result | KEEP | The workbench records accepted amount, method, garnish and history. The result should feature the actual served glass. A static beauty render would lose distinctions such as an inside cherry versus a rim garnish. |
+| Ordinary / special / bartender | KEEP | Hat, shoulder and clothing values carry identity even in a small scene. The cropped Prince is seated with a tilt and uneven legs. Maintain the anonymous coat, retained costumes and seat geometry. Side poses, foot contact and held-frame motion need a scale-matched study. |
+| Snow, light, transitions and end | INVESTIGATE | The late room already communicates accumulation through changed objects. A stronger or larger lamp pool can erase their contrast. The focused transition and diagonal movement warrant temporal checks alongside still images. |
+
+## Evidence
+
+The [opening captures](../../Validation/PixelCoreV0/Baseline/) are fresh runs of the installed campaign Player. The environment pair uses the actual current-source Play Mode scene. A separate [historical contact sheet](../../Validation/PixelCoreV0/Baseline/campaign-index.jpg) includes representative special guests, methods, result, settings and ending. Full original [campaign images](../../Validation/Evidence/UX_Audit_Baseline/Screenshots/) and [physical workbench images](../../Validation/Evidence/UX_Renewal_Phase4E/Screenshots/) remain available locally. The [review page](../../Validation/review-pixelcore-v0.html) distinguishes their evidence tiers.

@@ -1,0 +1,14 @@
+{
+  "unity": "6000.3.7f1",
+  "target": "StandaloneWindows64",
+  "result": "Succeeded",
+  "reportedBuildBytes": 129484718,
+  "graphics": "NVIDIA GeForce RTX 3070 / Direct3D 11",
+  "studyAssemblySha256": "34F036120FE15B5E2C9E1D384C0FCB3C019D9908604418FE3A01D9DCB1235FE3",
+  "physicalAssemblySha256": "32F6B79540BA586F7F3DDDA800038CCF85FC2D8B38A9D866E9E9C8D93BA34AFE",
+  "rooms": [
+    "WorkbenchStudy",
+    "Bar_Q1_Final"
+  ],
+  "sourceEntry": "Surlhwa.VisualRenewal.Editor.InterfaceStudy.Build"
+}

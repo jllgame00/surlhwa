@@ -1,0 +1,215 @@
+{
+  "720": {
+    "width": 1280,
+    "height": 720,
+    "artCount": 9,
+    "contactMl": 0,
+    "frameSamplesPerSkin": 36,
+    "acceptedMl": 9.500909805297852,
+    "beforeMedianMs": 16.66729736328125,
+    "beforeP95Ms": 16.69729995727539,
+    "afterMedianMs": 16.666793823242188,
+    "afterP95Ms": 16.67010498046875,
+    "ingredient": "rye_whiskey",
+    "mouseOpenedBook": true,
+    "keyboardOpenedRecipe": true,
+    "releaseStable": true
+  },
+  "1080": {
+    "width": 1920,
+    "height": 1080,
+    "artCount": 9,
+    "contactMl": 0,
+    "frameSamplesPerSkin": 36,
+    "acceptedMl": 9.503999710083008,
+    "beforeMedianMs": 16.666900634765625,
+    "beforeP95Ms": 16.66939353942871,
+    "afterMedianMs": 16.66699981689453,
+    "afterP95Ms": 16.669904708862305,
+    "ingredient": "rye_whiskey",
+    "mouseOpenedBook": true,
+    "keyboardOpenedRecipe": true,
+    "releaseStable": true
+  },
+  "sceneDependencies": [
+    "Surlhwa/SliceAssets/NotoSansKR-Regular.ttf",
+    "Surlhwa/VisualRenewalV0/ToolsArt/ice.png",
+    "Surlhwa/VisualRenewalV0/Interface/recipe-leaf.png",
+    "Surlhwa/VisualRenewalV0/Interface/icon-turn.png",
+    "Surlhwa/VisualRenewalV0/Interface/ledger.png",
+    "Surlhwa/SliceAssets/Ice.wav",
+    "Surlhwa/FinalArt/Audio/ShakeContact.wav",
+    "Surlhwa/SliceAssets/Strain.wav",
+    "Surlhwa/VisualRenewalV0/ToolsArt/spoon.png",
+    "Surlhwa/VisualRenewalV0/Interface/control-idle.png",
+    "Surlhwa/VisualRenewalV0/Interface/control-selected.png",
+    "Surlhwa/VisualRenewalV0/ToolsArt/cocktail.png",
+    "Surlhwa/VisualRenewalV0/ToolsArt/jigger.png",
+    "Surlhwa/VisualRenewalV0/Interface/control-disabled.png",
+    "Surlhwa/VisualRenewalV0/Interface/cloth-strip.png",
+    "Surlhwa/VisualRenewalV0/Interface/rocks-study.png",
+    "Surlhwa/SliceAssets/RoomTone.wav",
+    "Surlhwa/VisualRenewalV0/Interface/control-pressed.png",
+    "Surlhwa/VisualRenewalV0/ToolsArt/rye_whiskey.png",
+    "Surlhwa/SliceAssets/Pour.wav",
+    "Surlhwa/VisualRenewalV0/Interface/icon-book.png",
+    "Surlhwa/VisualRenewalV0/Interface/control-focus.png",
+    "GeneratedContent/act7-content.json",
+    "Surlhwa/SliceAssets/Stir.wav",
+    "Surlhwa/VisualRenewalV0/ToolsArt/mixing.png",
+    "Surlhwa/VisualRenewalV0/Interface/InterfaceWorkbenchStudy.cs",
+    "Surlhwa/SliceAssets/SliceKorean.asset",
+    "Surlhwa/VisualRenewalV0/Interface/icon-glass.png",
+    "Surlhwa/SliceAssets/GlassSet.wav",
+    "Surlhwa/VisualRenewalV0/ToolsArt/rocks.png",
+    "Surlhwa/VisualRenewalV0/ToolsArt/shaker.png",
+    "Surlhwa/VisualRenewalV0/ToolsArt/workbench.png"
+  ],
+  "imports": {
+    "Cast/CastStudy.png": [
+      864,
+      300,
+      29167
+    ],
+    "Environment/Floor.png": [
+      308,
+      196,
+      7470
+    ],
+    "Environment/Panels.png": [
+      248,
+      28,
+      1636
+    ],
+    "Environment/Rear.png": [
+      308,
+      66,
+      3405
+    ],
+    "Environment/ReturnTop.png": [
+      35,
+      118,
+      1147
+    ],
+    "Environment/SidePanels.png": [
+      115,
+      28,
+      908
+    ],
+    "Environment/Top.png": [
+      256,
+      34,
+      1578
+    ],
+    "Interface/cloth-strip.png": [
+      160,
+      46,
+      392
+    ],
+    "Interface/control-disabled.png": [
+      53,
+      14,
+      160
+    ],
+    "Interface/control-focus.png": [
+      53,
+      14,
+      162
+    ],
+    "Interface/control-idle.png": [
+      53,
+      14,
+      139
+    ],
+    "Interface/control-pressed.png": [
+      53,
+      14,
+      141
+    ],
+    "Interface/control-selected.png": [
+      53,
+      14,
+      163
+    ],
+    "Interface/icon-book.png": [
+      12,
+      8,
+      113
+    ],
+    "Interface/icon-glass.png": [
+      12,
+      8,
+      114
+    ],
+    "Interface/icon-turn.png": [
+      12,
+      8,
+      97
+    ],
+    "Interface/ledger.png": [
+      264,
+      142,
+      1109
+    ],
+    "Interface/recipe-leaf.png": [
+      176,
+      124,
+      702
+    ],
+    "Interface/rocks-study.png": [
+      64,
+      60,
+      740
+    ],
+    "ToolsArt/cocktail.png": [
+      80,
+      88,
+      1120
+    ],
+    "ToolsArt/ice.png": [
+      26,
+      24,
+      332
+    ],
+    "ToolsArt/jigger.png": [
+      28,
+      48,
+      573
+    ],
+    "ToolsArt/liquid-material.png": [
+      36,
+      30,
+      294
+    ],
+    "ToolsArt/mixing.png": [
+      72,
+      104,
+      1142
+    ],
+    "ToolsArt/rocks.png": [
+      56,
+      56,
+      724
+    ],
+    "ToolsArt/rye_whiskey.png": [
+      32,
+      64,
+      452
+    ],
+    "ToolsArt/shaker.png": [
+      66,
+      92,
+      2522
+    ],
+    "ToolsArt/spoon.png": [
+      104,
+      75,
+      871
+    ],
+    "ToolsArt/workbench.png": [
+      480,
+      270,
+      29705
+    ]
+  }
+}
