@@ -90,11 +90,11 @@ namespace Surlhwa.Presentation
             // camera override or future-revisit animation; the adjacent place stays empty.
             lovers=new GameObject("MEM-02 swing and empty place"); lovers.transform.SetParent(transform,false);
             lovers.transform.position=new Vector3(3.45f,.995f,2.40f); lovers.transform.rotation=presentationFacing;
-            LoversSwing=Part("Swing",new Vector3(-.18f,0,0),new Color(.52f,.34f,.19f),new[]{
+            LoversSwing=Part("Swing",new Vector3(-.18f,0,0),RefineSurfaces ? new Color(.70f,.49f,.28f) : new Color(.52f,.34f,.19f),new[]{
                 new Rect(-.27f,0,.055f,.72f),new Rect(.215f,0,.055f,.72f),new Rect(-.29f,.68f,.58f,.055f),
                 new Rect(-.17f,.24f,.34f,.045f),new Rect(-.15f,.28f,.018f,.39f),new Rect(.132f,.28f,.018f,.39f),
                 new Rect(-.31f,0,.62f,.028f)});
-            LoversEmptyPlace=Part("Adjacent empty place",new Vector3(.40f,0,0),new Color(.38f,.31f,.23f),new[]{
+            LoversEmptyPlace=Part("Adjacent empty place",new Vector3(.40f,0,0),RefineSurfaces ? new Color(.58f,.44f,.31f) : new Color(.38f,.31f,.23f),new[]{
                 new Rect(-.17f,0,.34f,.022f),new Rect(-.17f,.12f,.34f,.022f),
                 new Rect(-.17f,.022f,.022f,.10f),new Rect(.148f,.022f,.022f,.10f)});
         }
@@ -143,7 +143,7 @@ namespace Surlhwa.Presentation
             FaustCircle.localRotation=Quaternion.Euler(90,0,0);
             // An interrupted bowl with unequal jagged edges and a fallen shard,
             // rather than an intact cup silhouette with a painted crack.
-            FaustGlass=Part(faust.transform,"MEM05_","Broken glass",Vector3.zero,new Color(.52f,.54f,.53f),new[]{
+            FaustGlass=Part(faust.transform,"MEM05_","Broken glass",Vector3.zero,RefineSurfaces ? new Color(.62f,.70f,.69f) : new Color(.52f,.54f,.53f),new[]{
                 new Rect(-.070f,0,.140f,.018f),new Rect(-.012f,.018f,.024f,.055f),new Rect(-.048f,.073f,.096f,.017f),
                 new Rect(-.065f,.085f,.018f,.074f),new Rect(-.081f,.146f,.018f,.039f),new Rect(-.081f,.185f,.032f,.018f),
                 new Rect(.045f,.085f,.018f,.045f),new Rect(.060f,.118f,.018f,.035f),new Rect(.060f,.153f,.029f,.018f),
@@ -187,7 +187,7 @@ namespace Surlhwa.Presentation
             // bases supported through focus without completing the future ship.
             odysseus=new GameObject("MEM-07 anchor and ship fragment"); odysseus.transform.SetParent(transform,false);
             odysseus.transform.position=new Vector3(.65f,.005f,3.10f); odysseus.transform.rotation=Quaternion.identity;
-            OdysseusAnchor=Part(odysseus.transform,"MEM07_","Small weathered anchor",new Vector3(-.21f,0,0),new Color(.43f,.47f,.44f),new[]{
+            OdysseusAnchor=Part(odysseus.transform,"MEM07_","Small weathered anchor",new Vector3(-.21f,0,0),RefineSurfaces ? new Color(.54f,.61f,.58f) : new Color(.43f,.47f,.44f),new[]{
                 new Rect(-.013f,.015f,.026f,.265f),new Rect(-.075f,.23f,.15f,.022f),
                 new Rect(-.03f,.28f,.016f,.044f),new Rect(.014f,.28f,.016f,.044f),new Rect(-.03f,.324f,.06f,.016f),new Rect(-.03f,.264f,.06f,.016f),
                 new Rect(-.035f,0,.07f,.02f),new Rect(-.07f,.015f,.045f,.02f),new Rect(.025f,.015f,.045f,.02f),
@@ -224,14 +224,17 @@ namespace Surlhwa.Presentation
             for(int side=0;side<2;side++) {
                 var points=new System.Collections.Generic.List<Vector3>(); var indices=new System.Collections.Generic.List<int>();
                 foreach(var r in rectangles) {
-                    float edge=Mathf.Min(.004f,Mathf.Min(r.width,r.height)*.18f); if(edge<.0005f) continue;
+                    // One output pixel at 720p on a broad face. Keep the centre of thin traces intact.
+                    float edge=Mathf.Min(.014f,Mathf.Min(r.width,r.height)*.27f); if(edge<.0005f) continue;
                     var band=side==0 ? new Rect(r.xMin,r.yMax-edge,r.width,edge) : new Rect(r.xMin,r.yMin,edge,r.height-edge);
                     int n=points.Count; points.Add(new Vector3(band.xMin,band.yMin,-.001f)); points.Add(new Vector3(band.xMin,band.yMax,-.001f));
                     points.Add(new Vector3(band.xMax,band.yMax,-.001f)); points.Add(new Vector3(band.xMax,band.yMin,-.001f)); indices.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
                 }
                 var detail=new GameObject(side==0 ? "Worn upper edge" : "Quiet material edge"); detail.transform.SetParent(parent,false);
                 var geometry=new Mesh{vertices=points.ToArray(),triangles=indices.ToArray()}; geometry.RecalculateBounds();
-                var material=new Material(Shader.Find("Universal Render Pipeline/Unlit")); material.SetColor("_BaseColor",Color.Lerp(color,side==0 ? new Color(.86f,.79f,.65f) : new Color(.16f,.17f,.16f),side==0 ? .22f : .25f)); material.SetFloat("_Cull",0);
+                var material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                material.SetColor("_BaseColor",Color.Lerp(color,side==0 ? new Color(.94f,.82f,.64f) : new Color(.16f,.15f,.18f),side==0 ? .47f : .38f));
+                material.SetFloat("_Cull",0);
                 detail.AddComponent<MeshFilter>().sharedMesh=geometry; var surface=detail.AddComponent<MeshRenderer>(); surface.sharedMaterial=material;
                 surface.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off; surface.receiveShadows=false; loversOwned.Add(geometry); loversOwned.Add(material);
             }

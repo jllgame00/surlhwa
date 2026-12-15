@@ -146,8 +146,15 @@ namespace Surlhwa.SpatialTests
 
         [TestCase(1280,720)] [TestCase(1920,1080)]
         public void AllSevenMemoriesRemainVisibleThroughActualRoomDepth(int width,int height)
+            => MeasureMemories(width,height,false);
+
+        [TestCase(1280,720)] [TestCase(1920,1080)]
+        public void AllSevenMemoriesSurviveRenewedRoomAndTheirOwnEdgeBands(int width,int height)
+            => MeasureMemories(width,height,true);
+
+        private static void MeasureMemories(int width,int height,bool final)
         {
-            EditorSceneManager.OpenScene(Surlhwa.Editor.ActSixExpansionBuilder.ScenePath);
+            EditorSceneManager.OpenScene(final ? Surlhwa.Editor.CampaignFinalArtBuilder.ScenePath : Surlhwa.Editor.ActSixExpansionBuilder.ScenePath);
             var originals=new Dictionary<Renderer,Material[]>(); var copies=new Dictionary<Material,Material>();
             GameObject fixture=null; RenderTexture target=null; Texture2D readback=null; var previous=RenderTexture.active;
             try {
@@ -157,7 +164,13 @@ namespace Surlhwa.SpatialTests
                     }).ToArray();
                 }
                 var c=Object.FindFirstObjectByType<CampaignController>(); var camera=c.Camera; camera.aspect=width/(float)height;
-                fixture=new GameObject("ACT 7 diagnostic memory render"); var memory=fixture.AddComponent<CampaignMemoryView>(); memory.Refresh(Memories(),c.Ordinary.transform.position); memory.SetPresentationFacing(camera.transform.rotation);
+                fixture=new GameObject("ACT 7 diagnostic memory render"); var memory=fixture.AddComponent<CampaignMemoryView>();
+                if(final) {
+                    Assert.That(c.Art.RefineMemorySurfaces,Is.True);
+                    memory.RefineSurfaces=true;
+                    Object.FindFirstObjectByType<Q1ProductionView>().ApplyView(false);
+                }
+                memory.Refresh(Memories(),c.Ordinary.transform.position); memory.SetPresentationFacing(camera.transform.rotation);
                 var parts=new[]{fixture.transform.Find("MEM-01 small star"),memory.LoversSwing,memory.LoversEmptyPlace,memory.WindmillFragment,memory.WindmillWing,memory.HamletStage,memory.HamletSkull,memory.HamletShadow,
                     memory.FaustCircle,memory.FaustGlass,memory.FaustGlow,memory.SimCheongLotus,memory.SimCheongWater,memory.SimCheongRipples,Member<Transform>(memory,"OdysseusAnchor"),Member<Transform>(memory,"OdysseusShipFragment")};
                 target=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32); target.Create(); readback=new Texture2D(width,height,TextureFormat.RGB24,false);

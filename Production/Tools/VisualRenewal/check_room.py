@@ -1,6 +1,7 @@
 """Audit the final scene against the V0 handoff, including the two coplanar worktop joins."""
 from pathlib import Path
 import re
+import struct
 import subprocess
 
 from PIL import Image
@@ -19,14 +20,29 @@ def guid(path):
 
 
 materials = {guid(path): path for path in room.glob('*.mat')}
+planes = {}
+for side, left, right in [('West', -2.6, .75), ('East', -.75, 2.6)]:
+    original = art / 'Act1Assets/ProductionArt' / (side + '_winter_pineMesh.asset')
+    plane = room / (side + 'Grove.asset')
+    data = bytes.fromhex(re.search(r'_typelessdata: (\w+)', plane.read_text())[1])
+    vertices = list(struct.iter_unpack('<8f', data))
+    assert len(vertices) == 4
+    for (x, y, z, nx, ny, nz, u, v), (s, t) in zip(vertices, [(0, 0), (0, 1), (1, 1), (1, 0)]):
+        assert (z, nx, ny, nz, u, v) == (0, 0, 0, -1, s, t)
+        assert abs(x - (right if s else left)) < 1e-5 and y == 2.625*t
+    planes[guid(original)] = guid(plane)
 changes = []
 for old, new in zip(before, after, strict=True):
     if old == new:
         continue
+    mesh = re.fullmatch(r'  m_Mesh: \{fileID: 4300000, guid: (\w+), type: 2\}', old)
+    if mesh:
+        assert old.replace(mesh[1], planes.pop(mesh[1])) == new
+        continue
     match = re.fullmatch(r'  - \{fileID: 2100000, guid: (\w+), type: 2\}', new)
     assert match and match[1] in materials and re.sub('guid: [a-f0-9]+', 'guid: '+match[1], old) == new, (old, new)
     changes.append(match[1])
-assert set(changes) == set(materials) and len(changes) >= 28
+assert not planes and set(changes) == set(materials) and len(changes) == 116
 assert len(materials) == len(list(room.glob('*.png')))
 total = 0
 for path in materials.values():
