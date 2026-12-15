@@ -120,6 +120,13 @@ if($LiveTiming){
 }
 $arguments+=@('-logFile',(Join-Path $outputPath 'Player.log'))
 if(-not $Performance){$arguments=@('-batchmode')+$arguments}
+$buffered=$DirectBuild -and -not ($Performance -or $Media -or $DetailedMedia)
+if($buffered){
+ # Keep periodic observation.json writes out of timed gestures. The probe adds sustained room samples.
+ $arguments+=@('-campaignPerformanceRoot',$outputPath)
+ $tier='Simulated production InputSystem in batchmode, camera readback at checkpoints. No OS input or foreground measurement.'
+ if(-not $PSBoundParameters.ContainsKey('TimeoutSeconds')){$TimeoutSeconds=3600}
+}
 $arguments+=@('-campaignHistoryRoot',$historyPath,'-campaignLegacySaveRoot',$legacyPath)
 if($Media){$arguments+=@('-campaignMedia','1')}
 if($DetailedMedia){$arguments+=@('-campaignDetailedMedia','1')}
@@ -194,6 +201,12 @@ try {
 & python $validator verify-inventory (Join-Path $outputPath 'inventory.json') --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw 'Source/Player changed during proof; preserve this attempt as incomplete evidence.'}
 if($playerProcess.ExitCode -ne 0 -or $timedOut){throw "ACT $Act proof incomplete: exit $($playerProcess.ExitCode), timeout $timedOut. Evidence: $outputPath"}
+if($buffered){
+ $meta=Get-Content -LiteralPath (Join-Path $outputPath 'performance-metadata.json') -Encoding utf8 -Raw | ConvertFrom-Json
+ if(-not ($meta.batchMode -and $meta.finalized -and $meta.samples -gt 0 -and $meta.droppedSamples -eq 0 -and $meta.evidenceProbeEnabledAtStart -eq $false)){
+  throw 'Batch sampling incomplete or periodic observation still enabled.'
+ }
+}
 if($LiveTiming){
  if($arguments -contains '-campaignProof' -or (Test-Path (Join-Path $outputPath 'simulated-input.jsonl'))){throw 'Unexpected simulated input'}
  & python -B (Join-Path $PSScriptRoot 'summarize_campaign_performance.py') $outputPath --output (Join-Path $outputPath 'performance-summary.json')
