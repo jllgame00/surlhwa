@@ -138,6 +138,10 @@ namespace Surlhwa.SpatialTests
                 IEnumerator Tilt(float x,float y,float toX,float toY,float seconds,float angle=84,float rise=0) {
                     yield return Frame(x,y,true);
                     yield return Align(toX,toY);
+                    var measure=f.Ui.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Single(t=>t.name=="Live measure");
+                    Canvas.ForceUpdateCanvases();
+                    Assert.That(measure.rectTransform.anchoredPosition.x,Is.GreaterThan(toX+55),"Clear the strainer handle");
+                    Assert.That(measure.isTextOverflowing,Is.False);
                     float end=Time.unscaledTime+seconds;
                     do { yield return Frame(toX+angle,toY-rise,true); } while(Time.unscaledTime<end);
                     yield return Frame(toX+angle,toY-rise,false);

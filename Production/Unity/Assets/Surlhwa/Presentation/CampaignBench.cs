@@ -163,9 +163,9 @@ namespace Surlhwa.Presentation
             tools=(RectTransform)ui.Panel(root,new Rect(0,0,1280,720),Color.clear).transform;
             tools.name="Tools and liquid";
             tools.GetComponent<Image>().raycastTarget=false;
-            ui.Panel(root,new Rect(270,479,740,38),Opacity(Ink,.94f));
             guidance=LabelAt(new Rect(280,480,720,36),"",16,Cream);
             badge=LabelAt(new Rect(0,0,165,58),"",15,Cream);
+            badge.name="Live measure";
             Surface.SetActive(false);
         }
 

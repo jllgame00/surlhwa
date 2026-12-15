@@ -126,14 +126,19 @@ namespace Surlhwa.Presentation
             }
             guidance.text=Guidance();
             badge.gameObject.SetActive(IsMetering);
+            var hint=R(270,203,740,38);
             if(IsMetering) {
-                float y=Floating ? SurfaceY(aligned) : Mouth(aligned).y;
-                var area=Box(Mouth(aligned).x+93,Mathf.Max(276,y-44),174,58);
+                // Keep the hand, strainer handle and receiving lip clear at every tilt.
+                float x=Mouth(aligned).x;
+                var area=Box(x+150,226,174,50);
+                hint=x<640 ? R(area.xMax+6,201,1258-area.xMax,50) : R(16,201,x-180,50);
                 Paint(area,Opacity(Ink,.96f));
                 CampaignUi.Position(badge.rectTransform,new Rect(area.x,720-area.yMax,area.width,area.height));
                 decimal received=vessels[aligned].TotalMl-initialMl;
                 badge.text=Label(aligned)+"  "+Amount(vessels[aligned].TotalMl)+"\n+"+Amount(received);
             }
+            Paint(hint,Opacity(Ink,.94f));
+            CampaignUi.Position(guidance.rectTransform,new Rect(hint.x+8,720-hint.yMax,hint.width-16,hint.height));
             for(int i=layer;i<layers.Count;i++) layers[i].enabled=false;
         }
 
