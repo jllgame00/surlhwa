@@ -25,6 +25,10 @@ namespace Surlhwa.Presentation
         // The earned empty chair stays in its accepted location. Only later visits use other stools.
         public bool PrinceChairReserved => Session!=null && Content!=null && Content.ActAt(Session.State.SlotIndex)>1 && Session.State.Memories.Any(x=>x.Id=="mem_01");
         public Vector3 SoloGuestSeatPosition => seatPosition+(PrinceChairReserved ? Vector3.left*1.65f : Vector3.zero);
+        // The final service stays in history. The bartender has a separate empty glass in the coda.
+        internal ServiceSnapshot PresentedService => Session==null || (Content?.Ending!=null &&
+            (Session.State.Phase>=CampaignPhase.EndingReady || Session.State.Phase==CampaignPhase.Complete))
+            ? null : Session.State.CurrentService?.Snapshot;
         public bool LegacyContinuationPending { get; private set; }
         public CampaignLoadResult Saved { get; private set; } public bool Busy { get; private set; }
         public string StartupError { get; private set; } public string StorageRoot { get; private set; }
@@ -176,8 +180,7 @@ namespace Surlhwa.Presentation
                 Input.ZestAvailable=Session.State.SlotIndex>=17 && Content.Catalog.Recipes.Values.Any(r=>r.RequiredGarnish=="orange_zest");
                 Input.ShakerStrainAvailable=Content.ActAt(Session.State.SlotIndex)>=4;
                 Input.Step(Time.unscaledDeltaTime); AnimateGuest();
-                bool ending=Content.Ending!=null && (Session.State.Phase>=CampaignPhase.EndingReady || Session.State.Phase==CampaignPhase.Complete);
-                Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,ending ? null : Session.State.CurrentService?.Snapshot); Audio.Refresh(Input,Session.CanInteract);
+                Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,PresentedService); Audio.Refresh(Input,Session.CanInteract);
                 Ui.Refresh(); Memory.Refresh(Session.State,seatPosition); await Session.TickAsync(Math.Min(Time.unscaledDeltaTime,.25f));
             }
             else { Cast?.Hide(); Workbench.Refresh(null,null,0); Audio.Refresh(Input,false); Memory.Refresh(null,seatPosition); Ui.Refresh(); }
@@ -203,7 +206,7 @@ namespace Surlhwa.Presentation
             }
             Cast?.Hide();
             Vector3 activeSeat=SoloGuestSeatPosition;
-            if(PrinceChairReserved && phase!=CampaignPhase.Brewing && Session.State.CurrentService?.Snapshot!=null)
+            if(PrinceChairReserved && phase!=CampaignPhase.Brewing && PresentedService!=null)
                 Workbench?.SetServingPresentationPosition(new Vector3(activeSeat.x+.1714286f,1.055f,-.65f));
             CharacterView actor=SelectGuestActor(Session.CurrentEncounter.GuestId);
             if(presentedSolo!=actor) { presentedSolo?.Show(false,true); presentedSolo=actor; }

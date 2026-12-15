@@ -167,6 +167,13 @@ namespace Surlhwa.Editor
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var pose=owner.Camera.worldToCameraMatrix;
             Capture(owner,label);
+            if(owner.Content.Ending!=null && (state.Phase>=CampaignPhase.EndingReady || state.Phase==CampaignPhase.Complete)) {
+                var residual=owner.Workbench.GetComponentsInChildren<Renderer>().FirstOrDefault(r=>r.enabled && !r.forceRenderingOff);
+                if(residual!=null) throw new InvalidDataException("Departed service still visible: "+residual.name);
+                var resident=owner.transform.Find("Ending empty cleaning glass");
+                if(resident==null || !resident.gameObject.activeInHierarchy || resident.GetComponent<Renderer>().forceRenderingOff)
+                    throw new InvalidDataException("Resident cleaning glass missing.");
+            }
             if(ui && state.Phase==CampaignPhase.Complete) Pages(owner,label);
             if(!File.ReadAllBytes(copy).SequenceEqual(published) ||
                encoded!=CampaignSaveCodec.Encode(state,owner.Content) || state!=owner.Session.State || pose!=owner.Camera.worldToCameraMatrix)

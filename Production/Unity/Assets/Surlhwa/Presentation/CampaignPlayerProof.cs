@@ -670,6 +670,8 @@ namespace Surlhwa.Presentation
             if(act7 && state!=null && (state.Phase>=CampaignPhase.EndingReady || state.Phase==CampaignPhase.Complete)) {
                 Check(!actors.Any(a=>a!=owner.Bartender),"departed guests remain absent during the ending "+label);
                 Check(owner.Workbench.ServingFillMl==0,"departed service cleared during ending "+label);
+                Check(!owner.Workbench.GetComponentsInChildren<Renderer>().Any(r=>r.enabled && !r.forceRenderingOff),
+                    "no departed service shell during ending "+label);
                 if(text!=null) Check(owner.Ui.DisplayedSpeaker==(text.Role=="spoken" ? "기억 속 어린왕자" : ""),"ending narrator and remembered speaker "+label);
             }
             if(act7 && state!=null && !state.Memories.Any(x=>x.Id=="mem_07")) Check(!owner.Memory.OdysseusVisible,"MEM-07 absent before earned departure "+label);

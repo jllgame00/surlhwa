@@ -68,7 +68,7 @@ namespace Surlhwa.Presentation
             if(firstContact || secondContact) owner.Audio?.Cue("foot");
             if(owner.Workbench!=null) {
                 Vector3? at=null;
-                if(phase!=CampaignPhase.Brewing && owner.Session?.State.CurrentService?.Snapshot!=null) {
+                if(phase!=CampaignPhase.Brewing && owner.PresentedService!=null) {
                     Vector3 seat=chunhyang ? first : second;
                     at=Paired && SharedCupAnchor!=null ? SharedCupAnchor.position : new Vector3(seat.x+.1714286f,1.055f,-.65f);
                 }
