@@ -1,0 +1,322 @@
+{
+  "scene": "Bar_Q1_Final",
+  "presentationSha256": "36727849b3acb152fc499e54f36347b6fa44000ff4d1214be61ac9f0f33b3c34",
+  "records": [
+    {
+      "name": "vr-native-service-04",
+      "source": {
+        "origin": "rc-performance-1080-20261121-01/checkpoints/before-service-24",
+        "files": {
+          "current.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215",
+          "previous.json": "9f6d428103e7242bfd03eaa97bd410d1d71ae988c0b81bdf95130e798cda7226"
+        }
+      },
+      "sha256AtCheck": {
+        "current.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215",
+        "previous.json": "9f6d428103e7242bfd03eaa97bd410d1d71ae988c0b81bdf95130e798cda7226"
+      },
+      "watchSha256": "33455bdab2231e625839ea0e3e4caaed3122b137ebfe633a63b6dfef1632cf29",
+      "observationSha256": "43e2d7eec504c139fd76bd359189ef244d33ccfc85e287d3572b5577134435f5",
+      "samples": 1754,
+      "foregroundSinceArmed": 1477,
+      "missedSinceArmed": 0,
+      "preArmTitleSamples": 277,
+      "interrupted": false,
+      "keyObservations": [],
+      "states": [
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          332
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Jigger",
+          0.49995,
+          0.0,
+          0.0,
+          0.0,
+          101
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Jigger",
+          0.9999,
+          0.0,
+          0.0,
+          0.0,
+          80
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Mixing",
+          0.9999,
+          0.0,
+          0.0,
+          0.0,
+          99
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Mixing",
+          0.33322,
+          0.66668,
+          0.0,
+          0.0,
+          127
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Mixing",
+          0.0,
+          0.9999,
+          0.0,
+          0.0,
+          242
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "dry_vermouth",
+          "Mixing",
+          0.0,
+          0.9999,
+          0.0,
+          0.0,
+          117
+        ],
+        [
+          "Brewing",
+          266,
+          "",
+          "dry_vermouth",
+          "Mixing",
+          0.0,
+          1.49985,
+          0.0,
+          0.0,
+          144
+        ]
+      ]
+    },
+    {
+      "name": "vr-native-reload-05",
+      "source": {
+        "origin": "rc-performance-1080-20261121-01/checkpoints/before-service-24",
+        "files": {
+          "current.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215",
+          "previous.json": "9f6d428103e7242bfd03eaa97bd410d1d71ae988c0b81bdf95130e798cda7226"
+        }
+      },
+      "sha256AtCheck": {
+        "current.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215",
+        "previous.json": "9f6d428103e7242bfd03eaa97bd410d1d71ae988c0b81bdf95130e798cda7226"
+      },
+      "watchSha256": "e8c569223b203cbaf4dd220663500f8e78b08550ce09e49a20eed247115a294e",
+      "observationSha256": "e6283bdd602e8f38d4c95e3d588bfe35bbc4f07272b0e390d5e7712b929847a3",
+      "samples": 1442,
+      "foregroundSinceArmed": 1167,
+      "missedSinceArmed": 0,
+      "preArmTitleSamples": 275,
+      "interrupted": false,
+      "keyObservations": [],
+      "states": [
+        [
+          "Brewing",
+          266,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1040
+        ]
+      ]
+    },
+    {
+      "name": "vr-native-result-03",
+      "source": {
+        "origin": "rc-performance-1080-20261121-01/checkpoints/after-service-24",
+        "files": {
+          "current.json": "297f5ba782125449dafb6f03688711d16b0a32315eb00593e31464189932bd33",
+          "previous.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215"
+        }
+      },
+      "sha256AtCheck": {
+        "current.json": "4f576a9e102626f0e28112b8df0b845a2effa65f657c6aa0a0362b073fceb532",
+        "previous.json": "297f5ba782125449dafb6f03688711d16b0a32315eb00593e31464189932bd33"
+      },
+      "watchSha256": "80b3f1ec4fd6635f145330f368feb9f6eb6e69c774a2e2336b0e6f3e28a6f077",
+      "observationSha256": "28ba93f0198249b5251d7333394f8a172d8bf51e48eb3d0cd9cb9264c74e88a4",
+      "samples": 6260,
+      "foregroundSinceArmed": 2723,
+      "missedSinceArmed": 1995,
+      "preArmTitleSamples": 1542,
+      "interrupted": true,
+      "keyObservations": [],
+      "states": [
+        [
+          "Reaction",
+          267,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          1092
+        ],
+        [
+          "Result",
+          268,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          78
+        ],
+        [
+          "Result",
+          268,
+          "settings",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          369
+        ],
+        [
+          "Result",
+          268,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          550
+        ],
+        [
+          "Result",
+          268,
+          "codex",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          320
+        ],
+        [
+          "Result",
+          268,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          122
+        ]
+      ],
+      "reading": {
+        "largeText": true,
+        "highContrast": true
+      },
+      "visibleMl": 69.8382,
+      "display": "69.84 ml",
+      "servingProfile": 0
+    },
+    {
+      "name": "vr-native-result-reload-06",
+      "source": {
+        "origin": "rc-performance-1080-20261121-01/checkpoints/after-service-24",
+        "files": {
+          "current.json": "297f5ba782125449dafb6f03688711d16b0a32315eb00593e31464189932bd33",
+          "previous.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215"
+        }
+      },
+      "sha256AtCheck": {
+        "current.json": "4f576a9e102626f0e28112b8df0b845a2effa65f657c6aa0a0362b073fceb532",
+        "previous.json": "297f5ba782125449dafb6f03688711d16b0a32315eb00593e31464189932bd33"
+      },
+      "watchSha256": "b417add374c3a5bb90691396739260833b990c8b768a84622424561ee83ba2fb",
+      "observationSha256": "d27085a7745ab1decbd0c5f3f72fd53977410458598d24fef9c9701dc9c435b6",
+      "samples": 755,
+      "foregroundSinceArmed": 507,
+      "missedSinceArmed": 0,
+      "preArmTitleSamples": 248,
+      "interrupted": false,
+      "keyObservations": [],
+      "states": [
+        [
+          "Result",
+          268,
+          "",
+          "whiskey",
+          "Jigger",
+          0.0,
+          0.0,
+          69.8382,
+          0.0,
+          381
+        ]
+      ],
+      "reading": {
+        "largeText": true,
+        "highContrast": true
+      },
+      "visibleMl": 69.8382,
+      "display": "69.84 ml",
+      "servingProfile": 0
+    }
+  ],
+  "input": "Windows pointer via Computer Use, 1280 by 720, D3D11. Separate Player processes with private save roots. No in-game simulation. State polling near 10 Hz. Armed once both Unity and OS focus are present.",
+  "caveat": "03 lost ownership at the title and is supplemental only. Continue restores the published snapshot. In-progress tool contents and selected glass profile are transient. Empty key observations give no physical keyboard certification.",
+  "stateOrder": [
+    "phase",
+    "sequence",
+    "modal",
+    "ingredient",
+    "target",
+    "jiggerMl",
+    "mixingMl",
+    "servingMl",
+    "shakerMl",
+    "observations"
+  ]
+}

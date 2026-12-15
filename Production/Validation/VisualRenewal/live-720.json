@@ -1,0 +1,59 @@
+{
+  "run": "vr-live-b02-720-01",
+  "build": "ae8711f97ca24077948145a463c572f8",
+  "height": 720,
+  "source": "before-service-24",
+  "sequence": 266,
+  "generationsSha256": {
+    "current.json": "2c79e477c0f1c5df3ad427d27a21ca4d8e707b76041bde27e3a5c29c00024215",
+    "previous.json": "9f6d428103e7242bfd03eaa97bd410d1d71ae988c0b81bdf95130e798cda7226"
+  },
+  "firstPairedFrame": 1228,
+  "lastPairedFrame": 12036,
+  "inventorySha256": "bd4e05e413a3ce742a9cb247e65696eaf2122dff6821bbf44a3383543e677923",
+  "summarySha256": "400e4845639d4e8615e6e439ecb224f4c017c83a649c0c7d039c4f11543d97e6",
+  "phases": {
+    "Brewing": 10809
+  },
+  "panels": {
+    "room": 6404,
+    "codex": 1458,
+    "settings": 2075,
+    "guide": 872
+  },
+  "tools": {
+    "pour": 1
+  },
+  "unityFocused": {
+    "count": 11823,
+    "missing": 0,
+    "invalid": 0,
+    "p50": 16.6663,
+    "p95": 16.7774,
+    "p99": 16.9177,
+    "worst": 128.2525
+  },
+  "hitchesAbove50ms": [
+    {
+      "frame": 1229,
+      "frameMs": 128.2525,
+      "phase": "Brewing",
+      "modal": "",
+      "tool": "",
+      "saving": false
+    }
+  ],
+  "windowsPairedSeconds": 180.308,
+  "windowsPaired": {
+    "count": 10809,
+    "missing": 0,
+    "invalid": 0,
+    "p50": 16.6662,
+    "p95": 16.7781,
+    "p99": 16.9045,
+    "worst": 128.2525
+  },
+  "windowsPairedAbove33_34ms": 2,
+  "maxTextureBytes": 14038147,
+  "peakWorkingSetBytes": 813465600
+}

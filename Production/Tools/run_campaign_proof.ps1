@@ -19,10 +19,16 @@ param(
  [switch]$DetailedMedia,
  [switch]$SeekChoice,
  [switch]$Performance,
+ [switch]$LiveTiming,
  [ValidateRange(60,7200)][int]$TimeoutSeconds=1800
 )
 $ErrorActionPreference='Stop'
 if($VisualRenewal){$FinalCandidate=$true}
+if($LiveTiming -and (-not $VisualRenewal -or -not $Performance -or $Start -ne 'Checkpoint' -or $SeekChoice -or
+    $FailHanky -or $FailFrench -or $FailLastWord -or $EarlyLastWord -or $QuixoteMismatch -or $HamletMismatch -or
+    $FaustMismatch -or $SimCheongMismatch -or $OdysseusMismatch)){
+ throw 'Live timing requires an isolated Visual Renewal performance checkpoint without a proof scenario.'
+}
 if(($FinalCandidate -or $DetailedMedia -or $SeekChoice) -and $Act -ne 7){throw 'Final presentation evidence uses the complete ACT 7 campaign.'}
 if($Performance -and ($Media -or $DetailedMedia -or -not $FinalCandidate)){throw 'Performance requires the final candidate without motion/audio capture.'}
 if($Act -eq 2 -and ($Start -eq 'Prior' -or $QuixoteMismatch)){throw 'ACT 2 uses Legacy or Checkpoint; Quixote is ACT 3 only.'}
@@ -98,7 +104,15 @@ if($EarlyLastWord){$fixture+='-early-last-word'}
 if($OdysseusMismatch){$fixture+='-odysseus-mismatch'}
 $width=[int]($Height*16/9)
 $arguments=@('-force-d3d11','-screen-fullscreen','0','-screen-width',[string]$width,'-screen-height',[string]$Height,
- '-campaignEvidenceRoot',$outputPath,'-campaignSaveRoot',$savePath,'-campaignProof',$fixture,'-logFile',(Join-Path $outputPath 'Player.log'))
+ '-campaignEvidenceRoot',$outputPath,'-campaignSaveRoot',$savePath)
+if($LiveTiming){
+ $fixture='live-timing'
+ $tier='External controls, normal camera. Supplemental timing only.'
+}else{
+ $arguments+=@('-campaignProof',$fixture)
+ $tier='Simulated production InputSystem; actual Player camera/UI rendering; NOT native OS input'
+}
+$arguments+=@('-logFile',(Join-Path $outputPath 'Player.log'))
 if(-not $Performance){$arguments=@('-batchmode')+$arguments}
 $arguments+=@('-campaignHistoryRoot',$historyPath,'-campaignLegacySaveRoot',$legacyPath)
 if($Media){$arguments+=@('-campaignMedia','1')}
@@ -139,7 +153,7 @@ public static bool Matches(int player) {
 if($LASTEXITCODE -ne 0){throw "ACT $Act source/Player inventory failed"}
 # Performance is an explicitly interactive foreground benchmark. Other proof runs remain hidden.
 $launchWindowStyle=if($Performance){'Normal'}else{'Hidden'}
-[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('o');width=$width;height=$Height;act=$Act;start=$Start;fixture=$fixture;finalCandidate=[bool]$FinalCandidate;visualRenewal=[bool]$VisualRenewal;windowStyle=$launchWindowStyle;executableSha256=(Get-FileHash -LiteralPath $executablePath).Hash;arguments=$arguments;tier='Simulated production InputSystem; actual Player camera/UI rendering; NOT native OS input'}|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $outputPath 'expected-run.json') -Encoding utf8
+[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('o');width=$width;height=$Height;act=$Act;start=$Start;fixture=$fixture;finalCandidate=[bool]$FinalCandidate;visualRenewal=[bool]$VisualRenewal;windowStyle=$launchWindowStyle;executableSha256=(Get-FileHash -LiteralPath $executablePath).Hash;arguments=$arguments;tier=$tier}|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $outputPath 'expected-run.json') -Encoding utf8
 $quotedArguments=$arguments|ForEach-Object {'"'+($_ -replace '(\\*)"','$1$1\"' -replace '(\\+)$','$1$1')+'"'}
 $foregroundLog=$null
 try {
@@ -170,6 +184,13 @@ try {
 & python $validator verify-inventory (Join-Path $outputPath 'inventory.json') --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw 'Source/Player changed during proof; preserve this attempt as incomplete evidence.'}
 if($playerProcess.ExitCode -ne 0 -or $timedOut){throw "ACT $Act proof incomplete: exit $($playerProcess.ExitCode), timeout $timedOut. Evidence: $outputPath"}
+if($LiveTiming){
+ if($arguments -contains '-campaignProof' -or (Test-Path (Join-Path $outputPath 'simulated-input.jsonl'))){throw 'Unexpected simulated input'}
+ & python -B (Join-Path $PSScriptRoot 'summarize_campaign_performance.py') $outputPath --output (Join-Path $outputPath 'performance-summary.json')
+ if($LASTEXITCODE -ne 0){throw 'Interactive timing data incomplete'}
+ Write-Output "External timing collected for separate review: $outputPath"
+ return
+}
 & python $validator verify $outputPath --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw "ACT $Act evidence completeness failed: $outputPath"}
 Write-Output "ACT $Act simulated-input proof verified: $outputPath"

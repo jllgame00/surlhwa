@@ -1,0 +1,48 @@
+{
+  "run": "vr-live-b02-1080-01",
+  "build": "ae8711f97ca24077948145a463c572f8",
+  "height": 1080,
+  "source": "after-service-24",
+  "sequence": 268,
+  "generationsSha256": {
+    "current.json": "4f576a9e102626f0e28112b8df0b845a2effa65f657c6aa0a0362b073fceb532",
+    "previous.json": "297f5ba782125449dafb6f03688711d16b0a32315eb00593e31464189932bd33"
+  },
+  "firstPairedFrame": 1610,
+  "lastPairedFrame": 15376,
+  "inventorySha256": "bd4e05e413a3ce742a9cb247e65696eaf2122dff6821bbf44a3383543e677923",
+  "summarySha256": "84bee6819cb9482eea5a41128a04f41c7f3680c8268bce1e905b18c5b2f3a45f",
+  "phases": {
+    "Reaction": 500,
+    "Result": 13267
+  },
+  "panels": {
+    "room": 2159,
+    "settings": 10726,
+    "codex": 882
+  },
+  "tools": {},
+  "unityFocused": {
+    "count": 15159,
+    "missing": 0,
+    "invalid": 0,
+    "p50": 16.6658,
+    "p95": 16.7744,
+    "p99": 16.8912,
+    "worst": 31.653
+  },
+  "hitchesAbove50ms": [],
+  "windowsPairedSeconds": 229.479,
+  "windowsPaired": {
+    "count": 13767,
+    "missing": 0,
+    "invalid": 0,
+    "p50": 16.6658,
+    "p95": 16.7737,
+    "p99": 16.8834,
+    "worst": 31.653
+  },
+  "windowsPairedAbove33_34ms": 0,
+  "maxTextureBytes": 14038147,
+  "peakWorkingSetBytes": 685838336
+}

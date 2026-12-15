@@ -186,6 +186,17 @@ class ActSevenProofTests(unittest.TestCase):
         self.assertTrue(proof.validate_records(**c))
 
     @unittest.skipUnless(shutil.which('powershell'),'Windows launcher preflight')
+    def test_live_timing_requires_isolated_review_checkpoint_and_excludes_proof_scenarios(self):
+        launcher=Path(__file__).with_name('run_campaign_proof.ps1')
+        for flags in (['-VisualRenewal','-Performance'],['-VisualRenewal','-Start','Checkpoint'],
+                      ['-Performance','-Start','Checkpoint'],
+                      ['-VisualRenewal','-Performance','-Start','Checkpoint','-FailHanky']):
+            result=subprocess.run(['powershell','-NoProfile','-File',str(launcher),'-Act','7','-EvidenceName',
+                                   'validator-preflight-no-player','-LiveTiming']+flags,capture_output=True)
+            self.assertNotEqual(0,result.returncode)
+            self.assertIn(b'Live timing requires an isolated Visual Renewal',result.stdout+result.stderr)
+
+    @unittest.skipUnless(shutil.which('powershell'),'Windows launcher preflight')
     def test_odysseus_launcher_rejects_other_acts_and_combined_fixtures_before_player_launch(self):
         launcher=Path(__file__).with_name('run_campaign_proof.ps1')
         for flags in (['-Act','6'],['-Act','7','-FailHanky']):
