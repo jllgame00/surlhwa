@@ -48,6 +48,8 @@ namespace Surlhwa.SpatialTests
             var source=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(shippedFont ? "Assets/Surlhwa/FinalArt/FinalKorean.asset" : "Assets/Surlhwa/Act7Assets/Act7Korean.asset");
             Assert.That(source,Is.Not.Null,"Use the adopted Korean font, not a test replacement.");
             if(shippedFont) {
+                Owner.Art=AssetDatabase.LoadAssetAtPath<CampaignArtSet>("Assets/Surlhwa/FinalArt/FinalArt.asset");
+                Assert.That(Owner.Art.Linen,Is.Not.Null,"Use the final reading surfaces with the shipped font.");
                 // Preserve the shipped asset's serialized metrics and settings, while
                 // keeping dynamic glyph additions out of the source asset and atlas.
                 font=Object.Instantiate(source); font.atlasTextures=source.atlasTextures.Select(x=>Object.Instantiate(x)).ToArray();
@@ -237,17 +239,73 @@ namespace Surlhwa.SpatialTests
         private P09UiFixture f;
         [SetUp] public void Setup() { f=new P09UiFixture(true); }
         [TearDown] public void Teardown() { f?.Dispose(); }
+        [Test] public void PageMarksReadOnlyDisclosedFactsAndLeaveButtonsInCharge()
+        {
+            const string id="recipe_last_word";
+            var art=f.Owner.Art;
+            void Check(Sprite mark) {
+                f.Show("codex",id);
+                var control=f.RecipeButton(id);
+                Assert.That(control.image.sprite,Is.SameAs(art.Picked));
+                Assert.That(control.image.raycastTarget,Is.True);
+                Assert.That(control.transition,Is.EqualTo(Selectable.Transition.SpriteSwap));
+                Assert.That(control.spriteState.pressedSprite,Is.SameAs(art.Down));
+                Assert.That(control.spriteState.disabledSprite,Is.SameAs(art.Off));
+                var images=control.GetComponentsInChildren<Image>(true);
+                Assert.That(images.Count(x=>x.sprite==mark),Is.EqualTo(1));
+                Assert.That(images.Single(x=>x.sprite==art.Brackets).type,Is.EqualTo(Image.Type.Sliced));
+                Assert.That(images.Where(x=>x!=control.image).All(x=>!x.raycastTarget),Is.True);
+            }
+            var ledger=f.Owner.Session.Knowledge;
+            Check(art.BlankPage);
+            ledger.GrantFact(id,"method"); Check(art.HeardPage);
+            Assert.That(ledger.Project(id).Known,Is.False);
+            Assert.That(f.Words(),Does.Not.Contain("라스트 워드").And.Not.Contain("22.5 ml"));
+            ledger.SeedKnown(id,"ui_fixture"); Check(art.KeptPage);
+        }
+        private static void AssertGlyphs(TextMeshProUGUI text,string context)
+        {
+            text.ForceMeshUpdate(true); var rect=text.rectTransform.rect;
+            Assert.That(text.isTextOverflowing,Is.False,context+" TMP layout overflow: "+text.text+" size="+text.fontSize+" rect="+rect.size+" preferred="+text.GetPreferredValues());
+            foreach(var glyph in text.textInfo.characterInfo.Take(text.textInfo.characterCount).Where(x=>x.isVisible))
+                Assert.That(glyph.bottomLeft.x>=rect.xMin-1 && glyph.topRight.x<=rect.xMax+1 && glyph.bottomLeft.y>=rect.yMin-1 && glyph.topRight.y<=rect.yMax+1,
+                    Is.True,context+" visible glyph outside text surface: "+text.text);
+        }
         private void AssertReadingSurface(string context)
         {
             f.Render();
             foreach(var text in f.Ui.GetComponentsInChildren<TextMeshProUGUI>().Where(x=>x.isActiveAndEnabled && !string.IsNullOrWhiteSpace(x.text))) {
-                text.ForceMeshUpdate(true); var rect=text.rectTransform.rect;
-                Assert.That(text.isTextOverflowing,Is.False,context+" TMP layout overflow: "+text.text+" size="+text.fontSize+" rect="+rect.size+" preferred="+text.GetPreferredValues());
-                foreach(var glyph in text.textInfo.characterInfo.Take(text.textInfo.characterCount).Where(x=>x.isVisible))
-                    Assert.That(glyph.bottomLeft.x>=rect.xMin-1 && glyph.topRight.x<=rect.xMax+1 && glyph.bottomLeft.y>=rect.yMin-1 && glyph.topRight.y<=rect.yMax+1,
-                        Is.True,context+" visible glyph outside text surface: "+text.text);
+                AssertGlyphs(text,context);
                 if(f.Ui.VisibleModal=="codex" && text.transform.parent==f.Modal.transform.GetChild(0) && text.rectTransform.anchoredPosition.x>=300)
                     Assert.That(text.rectTransform.anchoredPosition.y,Is.GreaterThanOrEqualTo(78),context+" must clear the journal footer and Close action.");
+            }
+        }
+        [TestCase(1280,720)][TestCase(1920,1080)]
+        public void ShippedFontFitsEveryCampaignLineNightAndRequest(int width,int height)
+        {
+            f.Resolution(width,height);
+            TextMeshProUGUI Field(string key)=>(TextMeshProUGUI)typeof(CampaignUi).GetField(key,P09UiFixture.Hidden).GetValue(f.Ui);
+            foreach(bool large in new[]{false,true}) {
+                f.At(5,CampaignPhase.Choice); f.Settings(large,large);
+                AssertReadingSurface("Prince choice");
+                foreach(string id in f.Content.PrinceChoices.Values) {
+                    var reply=(RectTransform)f.Button(f.Content.Texts[id].Value).transform;
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(Field("body").transform.parent,reply);
+                    Assert.That(bounds.min.y,Is.GreaterThan(42),"Clear the preceding Continue action.");
+                    Assert.That(bounds.max.y,Is.LessThan(Field("body").rectTransform.anchoredPosition.y),"Keep the Prince and the prompt visible.");
+                }
+                f.At(40,CampaignPhase.Intro);
+                var body=Field("body");
+                foreach(var line in f.Content.Texts.Values.Where(x=>x.Role!="display")) {
+                    body.text=line.Value;
+                    AssertGlyphs(body,line.Id);
+                }
+                for(int i=0;i<f.Content.Slots.Count;i++) {
+                    f.At(i);
+                    Canvas.ForceUpdateCanvases();
+                    AssertGlyphs(Field("title"),"slot "+i);
+                    AssertGlyphs(Field("request"),"slot "+i);
+                }
             }
         }
         [TestCase(1280,720,false,false)][TestCase(1280,720,true,false)][TestCase(1280,720,false,true)][TestCase(1280,720,true,true)]
@@ -274,8 +332,23 @@ namespace Surlhwa.SpatialTests
                 Assert.That(f.Owner.Session.Knowledge.Project(recipe.Id).Known,Is.False,"Layout must not manufacture a discovery receipt.");
             }
         }
-        [TestCase(17,1280,720)][TestCase(21,1280,720)]
-        [TestCase(17,1920,1080)][TestCase(21,1920,1080)]
+        [Test] public void ShelfRevealsTheSelectedIngredientAcrossReflowAndStillAllowsBrowsing()
+        {
+            f.At(42); f.Owner.Session.ReleaseHeldInput();
+            f.Settings(true,false);
+            f.Button("다음 재료").onClick.Invoke(); f.Button("다음 재료").onClick.Invoke();
+            string last=f.Owner.Session.Supply.Last();
+            f.Button(f.Content.IngredientNames[last]).onClick.Invoke(); f.Ui.Refresh();
+            Assert.That(f.Owner.Input.SelectedIngredient,Is.EqualTo(last));
+            f.Settings(false,false);
+            Assert.That(f.Button(f.Content.IngredientNames[last]).image.sprite,Is.SameAs(f.Owner.Art.Picked));
+            f.Settings(true,false);
+            Assert.That(f.Button(f.Content.IngredientNames[last]).image.sprite,Is.SameAs(f.Owner.Art.Picked));
+            f.Owner.Input.SelectIngredient(f.Owner.Session.Supply.First()); f.Ui.Refresh();
+            Assert.That(f.Button("이전 재료").IsInteractable(),Is.False);
+        }
+        [TestCase(17,1280,720)][TestCase(21,1280,720)][TestCase(42,1280,720)]
+        [TestCase(17,1920,1080)][TestCase(21,1920,1080)][TestCase(42,1920,1080)]
         public void ShippedFontExpandedShelfKeepsEverySuppliedLabelInsideItsButton(int slot,int width,int height)
         {
             f.Resolution(width,height);
@@ -307,7 +380,7 @@ namespace Surlhwa.SpatialTests
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             yield return new EnterPlayMode();
-            using(var f=new P09UiFixture()) {
+            foreach(bool final in new[]{false,true}) using(var f=new P09UiFixture(final)) {
                 var caller=f.Button("도감  Tab"); EventSystem.current.SetSelectedGameObject(caller.gameObject);
                 long sequence=f.Owner.Session.State.Sequence;
                 f.Owner.OpenModal("codex"); f.Ui.Refresh();

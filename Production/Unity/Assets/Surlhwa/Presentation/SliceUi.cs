@@ -193,11 +193,16 @@ namespace Surlhwa.Presentation
     public sealed class SliceFocusOutline : MonoBehaviour,ISelectHandler,IDeselectHandler
     {
         private Button button; private GameObject marker;
-        public void Initialize(Button value)
+        public void Initialize(Button value,Sprite brackets=null)
         {
             button=value; marker=new GameObject("Focus outline",typeof(RectTransform));
             var rect=marker.GetComponent<RectTransform>(); rect.SetParent(transform,false);
             rect.anchorMin=Vector2.zero; rect.anchorMax=Vector2.one; rect.offsetMin=rect.offsetMax=Vector2.zero;
+            if(brackets!=null) {
+                var image=marker.AddComponent<Image>(); image.sprite=brackets;
+                image.type=Image.Type.Sliced; image.raycastTarget=false;
+                RefreshFocus(); return;
+            }
             Edge("Top",new Vector2(0,1),Vector2.one,new Vector2(0,-1),new Vector2(0,2));
             Edge("Bottom",Vector2.zero,new Vector2(1,0),new Vector2(0,1),new Vector2(0,2));
             Edge("Left",Vector2.zero,new Vector2(0,1),new Vector2(1,0),new Vector2(2,0));

@@ -28,6 +28,7 @@ namespace Surlhwa.Editor
         static string checkpoints;
         static string[] gallery;
         static int index,settled;
+        static bool ui,startedUi;
 
         static RenewalCapture()
         {
@@ -69,6 +70,7 @@ namespace Surlhwa.Editor
                         int list=Array.IndexOf(args,"-renewalGallery");
                         if(list<0) throw new ArgumentException("Expected an earned checkpoint list.");
                         gallery=args[list+1].Split(',');
+                        ui=args.Contains("-renewalUi");
                     }
                 }
                 if(EditorApplication.timeSinceStartup-start>180) throw new TimeoutException("Final campaign capture");
@@ -129,8 +131,17 @@ namespace Surlhwa.Editor
             if(label.Length==0 || label.Any(c=>!char.IsLetterOrDigit(c) && c!='-')) throw new ArgumentException(label);
             var slot=Path.Combine(output,"save","slot1");
             bool prepare=label.StartsWith("brew-",StringComparison.Ordinal);
-            string original=Path.Combine(checkpoints,prepare ? label.Substring(5) : label,"slot1","current.json");
+            bool choice=label.StartsWith("choice-",StringComparison.Ordinal);
+            string original=Path.Combine(checkpoints,prepare ? label.Substring(5) : choice ? label.Substring(7) : label,"slot1","current.json");
             string copy=Path.Combine(slot,"current.json");
+            if(ui && !startedUi) {
+                var args=Environment.GetCommandLineArgs();
+                if(owner.StorageRoot!=Path.Combine(output,"save")) throw new InvalidDataException("Unisolated UI settings.");
+                owner.ChangeSettings(owner.MasterVolume,args.Contains("-renewalLarge"),args.Contains("-renewalContrast"));
+                owner.Ui.Refresh();
+                Capture(owner,"opening"); Pages(owner,"opening");
+                startedUi=true; return;
+            }
             if(!opened) {
                 Directory.CreateDirectory(slot);
                 File.Copy(original,copy,true);
@@ -145,35 +156,59 @@ namespace Surlhwa.Editor
             }
             if(owner.Session.IsSaving) return;
             var state=owner.Session.State;
-            if(prepare && state.Phase!=CampaignPhase.Brewing) {
+            if((prepare && state.Phase!=CampaignPhase.Brewing) || (choice && state.Phase!=CampaignPhase.Choice)) {
                 if(state.Phase!=CampaignPhase.Intro && state.Phase!=CampaignPhase.Request)
-                    throw new InvalidOperationException("Use an introduction without a choice. Reached "+state.Phase);
+                    throw new InvalidOperationException(label+" reached "+state.Phase);
                 owner.Advance();
                 return;
             }
             if(++settled<(prepare ? 45 : 8)) return;
-            var published=File.ReadAllBytes(prepare ? copy : original);
+            var published=File.ReadAllBytes(prepare || choice ? copy : original);
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
-            var camera=owner.Camera;
-            var pose=camera.worldToCameraMatrix;
-            var canvas=owner.Ui.GetComponentInChildren<Canvas>();
-            var previous=camera.targetTexture;
-            foreach(int height in Heights) {
-                var target=RenderTexture.GetTemporary(height*16/9,height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
-                try {
-                    camera.targetTexture=target;
-                    canvas.enabled=false;
-                    Draw(camera,target);
-                    Save(target,new Rect(0,0,target.width,height),$"{label}-{height}");
-                } finally { canvas.enabled=true; camera.targetTexture=previous; RenderTexture.ReleaseTemporary(target); }
-            }
+            var pose=owner.Camera.worldToCameraMatrix;
+            Capture(owner,label);
+            if(ui && state.Phase==CampaignPhase.Complete) Pages(owner,label);
             if(!File.ReadAllBytes(copy).SequenceEqual(published) ||
-               encoded!=CampaignSaveCodec.Encode(state,owner.Content) || state!=owner.Session.State || pose!=camera.worldToCameraMatrix)
+               encoded!=CampaignSaveCodec.Encode(state,owner.Content) || state!=owner.Session.State || pose!=owner.Camera.worldToCameraMatrix)
                 throw new InvalidOperationException("Capture changed camera or checkpoint.");
             File.AppendAllText(Path.Combine(output,"rooms.tsv"),$"{label}\t{state.SlotIndex}\t{state.Phase}\t{state.Memories.Count}\t{state.Sequence}\n");
             if(++index<gallery.Length) { settled=0; opened=false; return; }
             SessionState.EraseString(Active);
             EditorApplication.Exit(0);
+        }
+
+        static void Pages(CampaignController owner,string label)
+        {
+            foreach(var kind in new[]{"settings","guide","codex"}) {
+                owner.OpenModal(kind); owner.Ui.Refresh();
+                Capture(owner,label+"-"+kind);
+                owner.CloseModal(); owner.Ui.Refresh();
+            }
+        }
+
+        static void Capture(CampaignController owner,string label)
+        {
+            var camera=owner.Camera;
+            var canvas=owner.Ui.GetComponentInChildren<Canvas>();
+            float scale=canvas.scaleFactor;
+            var previous=camera.targetTexture;
+            foreach(int height in Heights) {
+                var target=RenderTexture.GetTemporary(height*16/9,height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
+                try {
+                    camera.targetTexture=target;
+                    canvas.enabled=ui;
+                    if(ui) {
+                        // Editor Game View resolution is independent of each camera target.
+                        canvas.scaleFactor=height/720f;
+                        Canvas.ForceUpdateCanvases();
+                    }
+                    Draw(camera,target);
+                    Save(target,new Rect(0,0,target.width,height),$"{label}-{height}");
+                    if(ui) foreach(var text in canvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>())
+                        if(text.isActiveAndEnabled && !string.IsNullOrWhiteSpace(text.text) && text.isTextOverflowing)
+                            throw new InvalidDataException($"Text overflow at {label}/{height}: "+text.text);
+                } finally { canvas.enabled=true; canvas.scaleFactor=scale; camera.targetTexture=previous; RenderTexture.ReleaseTemporary(target); }
+            }
         }
 
         static void Draw(Camera camera,RenderTexture target) =>

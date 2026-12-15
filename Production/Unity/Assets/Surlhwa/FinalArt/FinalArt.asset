@@ -44,3 +44,20 @@ MonoBehaviour:
   - {fileID: 2100000, guid: bf86dcfffebd91040bad81765aa036e9, type: 2}
   - {fileID: 2100000, guid: f8add2f7d568f9840b4206ddf3b62b28, type: 2}
   - {fileID: 2100000, guid: 32f37ff7198592c42b612cb0703d4975, type: 2}
+  BlankPage: {fileID: 21300000, guid: 988067d1e3c31d3f6e4a4b7e9a60a5a9, type: 3}
+  BookMark: {fileID: 21300000, guid: 9ec6155e94c003dd5947a6a3a577fe2d, type: 3}
+  Brackets: {fileID: 21300000, guid: f332b43fe692fe50165062e0a4bd7ad7, type: 3}
+  Call: {fileID: 21300000, guid: 4d6da5b11370902f7da75d48278330ea, type: 3}
+  Down: {fileID: 21300000, guid: 8e6b4ee350ad5151e3807272ef31b809, type: 3}
+  Facing: {fileID: 21300000, guid: 0527b35bcadd0fc2a326e9ad887f1596, type: 3}
+  HeardPage: {fileID: 21300000, guid: faf46bace9e1ee865df3a067602c57d5, type: 3}
+  Hem: {fileID: 21300000, guid: 1ec50f0e293dacdd2a6a2efe0d1996fc, type: 3}
+  KeptPage: {fileID: 21300000, guid: a229bad5f55cbb6c0b623d1c52872335, type: 3}
+  Key: {fileID: 21300000, guid: cea23fa6325688c72cfba018eb500a97, type: 3}
+  Leaf: {fileID: 21300000, guid: dc99a927775ff66bad2e2ba65c7c5649, type: 3}
+  Linen: {fileID: 21300000, guid: 98ee8f61bc1cc68807da8cfcc4db51ba, type: 3}
+  Off: {fileID: 21300000, guid: 0561bce156fa794da8b50f402c3f1735, type: 3}
+  Over: {fileID: 21300000, guid: a85f7e751da28fc7b8cf3aeaf3429cfd, type: 3}
+  Picked: {fileID: 21300000, guid: 05bd99bb8e85d854ad58405176b52678, type: 3}
+  Plate: {fileID: 21300000, guid: 2f6318a19fce7af8b7dc93ac36efcc07, type: 3}
+  Row: {fileID: 21300000, guid: 1909809b541611b6b572e621f5992e98, type: 3}

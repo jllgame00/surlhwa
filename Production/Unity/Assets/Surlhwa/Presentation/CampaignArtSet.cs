@@ -13,5 +13,8 @@ namespace Surlhwa.Presentation
         public Material[] BartenderIdle;
         public Material[] OrdinaryCoat;
         public Material[] OrdinaryBun;
+        public Sprite Linen, Facing, Leaf, Plate, BookMark, Hem;
+        public Sprite Key, Call, Row, Picked, Over, Down, Off, Brackets;
+        public Sprite BlankPage, HeardPage, KeptPage;
     }
 }
