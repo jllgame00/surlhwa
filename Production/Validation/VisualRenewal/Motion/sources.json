@@ -1,0 +1,374 @@
+{
+  "method": "Excerpt times in seconds on the source video timeline, except the coda which uses the Unity audio clock. Variable frame intervals retained. All clip audio is the game only, with original gain. Only measure uses Windows pointer input. Window capture samples may repeat or skip a render. These films are separate from the benchmark.",
+  "films": [
+    {
+      "file": "arrival-720.mp4",
+      "source": "vr-film-first-b02-06",
+      "content": "Opening, approach and first pour",
+      "input": "simulated InputSystem",
+      "timing": "Live HWND capture and per-process WASAPI. Unscaled excerpts with cuts only between listed intervals. Original gain.",
+      "sourceSpans": [
+        [
+          6.07,
+          8.95
+        ],
+        [
+          15.06,
+          21.47
+        ]
+      ],
+      "rawAudio": {
+        "peak": 0.05896,
+        "rms": 0.0051342,
+        "peakSampleStep": 0.0113525,
+        "seconds": 44.66,
+        "channels": 2,
+        "rate": 48000,
+        "clipped": 0
+      },
+      "audioStartOffset": 0.530101,
+      "clockEstimateP95Seconds": 0.00379,
+      "qpcPairs": 1982,
+      "sourceFrames": 2066,
+      "windowsOwnedRows": 0,
+      "totalRows": 374,
+      "hashes": {
+        "result.json": "0ad94d6fc13cd48f6d356dddd2f5591434a53712ff2b420e73c8cf79e41a0586",
+        "watch.jsonl": "e3c2c70b115815294ebca63590f710169f9d749691db4f50f1e70597f8af2b92",
+        "live.mp4": "6f4200415a7998168a132f58692b07ff9bc052374949ad18ba51731d2ccd73c4",
+        "mix.wav": "bec38e0f0252536d0d945886f51908af2282830a149491633a6efca3690f90cf",
+        "video.txt": "159e599e5f3b7dab66dc4a7b35f16e650d4a2fa39beed361c82405ea323d24e0",
+        "audio.txt": "c35876f77fda2eb39c7fc64499969d3a5ff14c09bf3ab0d5a8607d0727b88306"
+      },
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "start_time": "0.013000",
+        "duration": "9.314583",
+        "nb_frames": "425"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "9.314000",
+        "nb_frames": "438"
+      },
+      "sha256": "e3d51f26c9d26a6321259ed495696277a81a8de6e41019eff1159068e97bbe4e",
+      "bytes": 1017983,
+      "decodedAudio": {
+        "peak": 0.0589574,
+        "samplesPerChannel": 447488,
+        "clipped": 0
+      }
+    },
+    {
+      "file": "measure-720.mp4",
+      "source": "vr-native-service-04",
+      "content": "Private Continue, two grips, two transfers, second ingredient",
+      "input": "Windows pointer",
+      "timing": "Live HWND capture and per-process WASAPI. Unscaled excerpts with cuts only between listed intervals. Original gain.",
+      "sourceSpans": [
+        [
+          58.75,
+          61.5
+        ],
+        [
+          97.1,
+          99.6
+        ],
+        [
+          109.2,
+          111.6
+        ],
+        [
+          129.85,
+          132.35
+        ],
+        [
+          144.7,
+          147.2
+        ],
+        [
+          172.9,
+          175.2
+        ],
+        [
+          187.35,
+          189.85
+        ]
+      ],
+      "rawAudio": {
+        "peak": 0.0358582,
+        "rms": 0.0027298,
+        "peakSampleStep": 0.0112915,
+        "seconds": 206.02,
+        "channels": 2,
+        "rate": 48000,
+        "clipped": 0
+      },
+      "audioStartOffset": 0.486866,
+      "clockEstimateP95Seconds": 0.00373,
+      "qpcPairs": 9446,
+      "sourceFrames": 9844,
+      "windowsOwnedRows": 1477,
+      "totalRows": 1754,
+      "hashes": {
+        "result.json": "b1279498d7ad890ca7ea3df6dacf08a32ad5dbba311fb71c1971762c7ba0db82",
+        "watch.jsonl": "33455bdab2231e625839ea0e3e4caaed3122b137ebfe633a63b6dfef1632cf29",
+        "live.mp4": "c53df2d70afb348f7bcdca33f9d68e7b8e39ed85a6d17f69bc6caa34745c2be6",
+        "mix.wav": "2e37cbc8fd52b977c18ecfa87df577731878fe1586e6983b74400e216abb0e78",
+        "video.txt": "5236eb79946a8f834a3c75f0b59187a5c60a1075b0c564a2c7ca33bc46cb368d",
+        "audio.txt": "0d674a4ea816bfa8b332d45851738a327ca11632e8cc10d2b27d26850e58aef7"
+      },
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "start_time": "0.000000",
+        "duration": "17.462167",
+        "nb_frames": "869"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "17.479000",
+        "nb_frames": "821"
+      },
+      "sha256": "26b23e8fe276f0648914432f54d4830b3ac6f115496151e561a6b7ab2321f21a",
+      "bytes": 1587500,
+      "decodedAudio": {
+        "peak": 0.0202124,
+        "samplesPerChannel": 839680,
+        "clipped": 0
+      }
+    },
+    {
+      "file": "prince-720.mp4",
+      "source": "vr-film-prince-b02-05",
+      "content": "Prince, Manwol layers and next visit",
+      "input": "simulated InputSystem",
+      "timing": "Live HWND capture and per-process WASAPI. Unscaled excerpts with cuts only between listed intervals. Original gain.",
+      "sourceSpans": [
+        [
+          0.52,
+          41.32
+        ]
+      ],
+      "rawAudio": {
+        "peak": 0.0794983,
+        "rms": 0.0058238,
+        "peakSampleStep": 0.011322,
+        "seconds": 43.1,
+        "channels": 2,
+        "rate": 48000,
+        "clipped": 0
+      },
+      "audioStartOffset": 0.500509,
+      "clockEstimateP95Seconds": 0.003211,
+      "qpcPairs": 1934,
+      "sourceFrames": 2016,
+      "windowsOwnedRows": 0,
+      "totalRows": 367,
+      "hashes": {
+        "result.json": "84eef7cde51a227b63d84e3e67c30d88038ecf0273acb762d5832f505f7c00cf",
+        "watch.jsonl": "f6b710254cef3fdf6d4ad2ea9c5f8b6b72de4fdf1a0b282eb8e6e3d8572fa825",
+        "live.mp4": "9784d68d95daeae815f76cdb537ea654b3bbd9d042c388339fbbeb712a43df2b",
+        "mix.wav": "f1626adc738872b488d66110d8240586e491d1872b7672cb03d4d72aa566bb83",
+        "video.txt": "b30aa31e2d496472fe1114f0d0b4ebb31ff61a875a0e805cf481bce76aa4275e",
+        "audio.txt": "8bf65ccc02915345b2b57810a014033442a0c628a30726b140d4a9cc7c77370b"
+      },
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "start_time": "0.013000",
+        "duration": "40.800000",
+        "nb_frames": "1938"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "40.800000",
+        "nb_frames": "1914"
+      },
+      "sha256": "0da70f0f5bbc7a670ee3e2806e13836f707f588226dffc5e88347f86f0db4af7",
+      "bytes": 4311171,
+      "decodedAudio": {
+        "peak": 0.0794217,
+        "samplesPerChannel": 1958912,
+        "clipped": 0
+      }
+    },
+    {
+      "file": "pair-1080.mp4",
+      "source": "vr-film-pair-b02-04",
+      "content": "Gin Fizz, arrival, Martini and departure",
+      "input": "simulated InputSystem",
+      "timing": "Live HWND capture and per-process WASAPI. Unscaled excerpts with cuts only between listed intervals. Original gain.",
+      "sourceSpans": [
+        [
+          1.25,
+          62.25
+        ]
+      ],
+      "rawAudio": {
+        "peak": 0.0739136,
+        "rms": 0.0052951,
+        "peakSampleStep": 0.0131836,
+        "seconds": 64.34,
+        "channels": 2,
+        "rate": 48000,
+        "clipped": 0
+      },
+      "audioStartOffset": 0.532795,
+      "clockEstimateP95Seconds": 0.00374,
+      "qpcPairs": 2835,
+      "sourceFrames": 2957,
+      "windowsOwnedRows": 0,
+      "totalRows": 543,
+      "hashes": {
+        "result.json": "7da4544eb6cefb321c1e79c0fe1c06b1e3fbc82db72c364cafa1d97a097340e9",
+        "watch.jsonl": "38b5a4c3f9c46cb5ec92994ce3ee0ddc75718f2e2b393395bfe99d93bcd13190",
+        "live.mp4": "99ba423c691ffafc52870540f2045b4889d0497661f9e19bd1e95c7673de9957",
+        "mix.wav": "d35675808965157604b8ba66afe824e48116ecebd15ecc42e53b18e27b743fb6",
+        "video.txt": "603be242f1593b9b84928377edd90cfe4edca55a0c53cd62044efd3f2d04d80f",
+        "audio.txt": "0ba1ce22c48028cdcc30f483dc3b5ee3e78f47d2b2a72cf08752cf93706fce64"
+      },
+      "video": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "start_time": "0.000000",
+        "duration": "60.966667",
+        "nb_frames": "2853"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "61.000000",
+        "nb_frames": "2861"
+      },
+      "sha256": "64406374303ead880afc408fb60a6ecbf6cec28caa0aec720fbbd38900003305",
+      "bytes": 9366950,
+      "decodedAudio": {
+        "peak": 0.0736736,
+        "samplesPerChannel": 2928640,
+        "clipped": 0
+      }
+    },
+    {
+      "file": "coda-720.mp4",
+      "source": "vr-coda-b02-720-01",
+      "content": "Last departure, ending reading and seven memories",
+      "input": "simulated InputSystem",
+      "timing": "AudioRenderer clock. Keep the last observed image for each sample frontier. Variable frame intervals, no interpolation. Sparse sampling in the completed room.",
+      "sourceSpans": [
+        [
+          1.1733332872390747,
+          57.685333251953125
+        ]
+      ],
+      "rawAudio": {
+        "peak": 0.0558777,
+        "rms": 0.0017307,
+        "peakSampleStep": 0.0023804,
+        "seconds": 82.26133,
+        "channels": 2,
+        "rate": 48000,
+        "clipped": 0
+      },
+      "firstFrame": 5,
+      "lastFrame": 826,
+      "withinSpan": 822,
+      "retained": 821,
+      "hashes": {
+        "player-result.json": "f1510743526941822238603f2bd28ebfaa391676f543386c6287f8fc29390bae",
+        "motion-times.jsonl": "acdc5ce2bd0d4776f338325f535fc963716406ffa4a69db3cc932b7402c555dc",
+        "capture-times.csv": "8d1fa0cedb51575202a7709fed62fbf6608a593f5e2a6134ae06e75e120735f3",
+        "unity-mix.wav": "59eefbb91c185948a695c68265c88d903cb65caf9256c6805f41c97b4baf9745"
+      },
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "start_time": "0.000000",
+        "duration": "56.511583",
+        "nb_frames": "821"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "56.512000",
+        "nb_frames": "2650"
+      },
+      "sha256": "5b7dfc552657305124aa51497925f0995962e28e87e161b32c6e0fca24b72852",
+      "bytes": 2827209,
+      "decodedAudio": {
+        "peak": 0.0557275,
+        "samplesPerChannel": 2712576,
+        "clipped": 0
+      }
+    }
+  ],
+  "auditions": {
+    "Control": {
+      "measuredLufs": -24.8,
+      "auditionGainDb": 0.0,
+      "sha256": "5b61f141e8b7e077e0db1bd6f0e307039a662865cf489d90c337bdbbd9bdba86",
+      "seconds": 4.0,
+      "channels": 1,
+      "peak": 0.584716796875,
+      "rms": 0.046255970870611625,
+      "dc": -0.00016407585144042968,
+      "clippedSamples": 0
+    },
+    "Body": {
+      "measuredLufs": -28.9,
+      "auditionGainDb": 4.099999999999998,
+      "sha256": "e0c30ecf8c34c77205943507f1400d53a274c0291a525a115c7c50cba7df8633",
+      "seconds": 4.0,
+      "channels": 1,
+      "peak": 0.47895955925783756,
+      "rms": 0.04128402089706023,
+      "dc": -1.02171704546482e-05,
+      "clippedSamples": 0
+    },
+    "Roll": {
+      "measuredLufs": -28.0,
+      "auditionGainDb": 3.1999999999999993,
+      "sha256": "8f0fcb929aeeabda6303f910f4498986f91cb8a7d09221ed7188dafe88febeb8",
+      "seconds": 4.0,
+      "channels": 1,
+      "peak": 0.45877194576842806,
+      "rms": 0.04634624076049946,
+      "dc": 0.00014017530557499985,
+      "clippedSamples": 0
+    }
+  },
+  "footstepInGame": "FootGroundedFinal.wav",
+  "comparison": "Original footstep sources. Four seconds each, audition gains matched using EBU R128. Playback gains in the campaign are unchanged.",
+  "standalone": {
+    "file": "Service/standalone-strain-720.mp4",
+    "sha256": "1c1aa31f17906b0db8b1dd529aa994305909314b919dd273e440880e476c7c94",
+    "video": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "start_time": "0.000000",
+      "duration": "5.880000",
+      "nb_frames": "138"
+    },
+    "content": "Separate original 4D Player. Silent 4E review excerpt from 30.48 to 36.36 seconds. OS pointer strain. See Service/standalone.json."
+  }
+}
