@@ -78,7 +78,7 @@ namespace Surlhwa.Presentation
                 }
                 // The motion sample's facing and the accepted Q1 contact have one
                 // final composition; LateUpdate must not erase the walking turn.
-                actor.ComposePresentation(Focused ? FocusAngle : WorldAngle,scale,depth);
+                actor.ComposePresentation(Focused ? FocusAngle : WorldAngle,scale,depth,Owner.Camera);
             }
             Owner.Cast?.ApplyView(Focused);
             Owner.GetComponent<CampaignCharacterArt>()?.ApplyPresentation();

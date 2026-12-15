@@ -1,0 +1,40 @@
+{
+  "720": {
+    "before": {
+      "frames": 62,
+      "held_pairs": 55,
+      "max_fractional_error_px": 0.4896,
+      "max_axis_offset_px": 0.0,
+      "median_changed_percent": 32.0286,
+      "worst_changed_percent": 67.9148
+    },
+    "after": {
+      "frames": 62,
+      "held_pairs": 55,
+      "max_fractional_error_px": 0.0003,
+      "max_axis_offset_px": 0.4897,
+      "median_changed_percent": 0.0,
+      "worst_changed_percent": 0.0
+    },
+    "identical_foot_track": true
+  },
+  "1080": {
+    "before": {
+      "frames": 62,
+      "held_pairs": 55,
+      "max_fractional_error_px": 0.5,
+      "max_axis_offset_px": 0.0,
+      "median_changed_percent": 24.0631,
+      "worst_changed_percent": 43.1222
+    },
+    "after": {
+      "frames": 62,
+      "held_pairs": 55,
+      "max_fractional_error_px": 0.0005,
+      "max_axis_offset_px": 0.4998,
+      "median_changed_percent": 0.0,
+      "worst_changed_percent": 0.0
+    },
+    "identical_foot_track": true
+  }
+}

@@ -99,11 +99,10 @@ namespace Surlhwa.Presentation
                 if(!Ready(actor)) continue;
                 float scale=focused ? 1 : Q1ProductionView.CharacterScale;
                 // Match Q1's seated cutout surface thickness, along the camera ray only.
-                // Physical root/seat and the projected pelvis stay fixed. Focused tools and
-                // standing/walking poses retain their exact existing plane placement.
+                // Physical roots and projected pelvis stay fixed for both actors.
                 Vector3 forward=owner.Camera!=null ? owner.Camera.transform.forward : Q1ProductionView.WorldAngle*Vector3.forward;
                 actor.ComposePresentation(focused ? Q1ProductionView.FocusAngle : Q1ProductionView.WorldAngle,scale,
-                    focused ? Vector3.zero : Quaternion.Inverse(actor.transform.rotation)*forward*.14f);
+                    focused ? Vector3.zero : Quaternion.Inverse(actor.transform.rotation)*forward*.14f,owner.Camera);
             }
         }
         public void Hide()

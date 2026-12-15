@@ -135,6 +135,58 @@ namespace Surlhwa.SpatialTests
             Assert.That(owner.Session.State.Phase,Is.EqualTo(CampaignPhase.Intro));
         }
 
+        [TestCase(1280,720)]
+        [TestCase(1920,1080)]
+        public void WalkingArtUsesWholeOutputPixelsWhileTheFeetFollowTheirAuthoredPath(int width,int height)
+        {
+            var target=new RenderTexture(width,height,16);
+            var camera=owner.Camera;
+            camera.targetTexture=target;
+            try {
+                var actor=owner.Ordinary;
+                for(int frame=1;frame<=20;frame++) {
+                    Pose(frame/30f);
+                    var artPixel=camera.WorldToScreenPoint(actor.Plane.transform.position);
+                    var footPixel=camera.WorldToScreenPoint(actor.FeetAnchor.position);
+                    Assert.That(artPixel.x,Is.EqualTo(Mathf.Round(artPixel.x)).Within(.002f));
+                    Assert.That(artPixel.y,Is.EqualTo(Mathf.Round(artPixel.y)).Within(.002f));
+                    Assert.That(Mathf.Abs(artPixel.x-footPixel.x),Is.LessThanOrEqualTo(.502f));
+                    Assert.That(Mathf.Abs(artPixel.y-footPixel.y),Is.LessThanOrEqualTo(.502f));
+                }
+            } finally { camera.targetTexture=null; Object.DestroyImmediate(target); }
+        }
+
+        [TestCase(1280,720)]
+        [TestCase(1920,1080)]
+        public void SoloAndPairedWalkingCutoutsRespectBothProjectionAndGround(int width,int height)
+        {
+            var target=new RenderTexture(width,height,16);
+            var camera=owner.Camera;
+            var previous=camera.targetTexture;
+            camera.targetTexture=target;
+            try {
+                var seen=new HashSet<CharacterView>();
+                foreach(int slot in Enumerable.Range(0,content.Slots.Count))
+                foreach(var phase in new[]{CampaignPhase.Arriving,CampaignPhase.Departing}) {
+                    At(slot,phase,reserved:slot>=17);
+                    Pose(.53f);
+                    var visible=Guests().Where(a=>a.Renderer.enabled).ToArray();
+                    Assert.That(visible.Length,Is.EqualTo(owner.Session.CurrentEncounter.GuestIds.Count));
+                    foreach(var actor in visible) {
+                        seen.Add(actor);
+                        var pixel=camera.WorldToScreenPoint(actor.Plane.transform.position);
+                        var foot=camera.WorldToScreenPoint(actor.FeetAnchor.position);
+                        Assert.That(pixel.x,Is.EqualTo(Mathf.Round(foot.x)).Within(.002f),actor.name);
+                        Assert.That(pixel.y,Is.EqualTo(Mathf.Round(foot.y)).Within(.002f),actor.name);
+                        Assert.That(pixel.z,Is.EqualTo(foot.z).Within(.0001f),actor.name);
+                        Assert.That(actor.FeetAnchor.position,Is.EqualTo(actor.transform.position));
+                    }
+                    Assert.That(store.Writes,Is.Zero);
+                }
+                Assert.That(seen,Is.EquivalentTo(Guests()));
+            } finally { camera.targetTexture=previous; Object.DestroyImmediate(target); }
+        }
+
         [Test] public void DepartureStandsBeforeTravelAndLeavesTheActualQ1FrameWithinTheLogicalBoundary()
         {
             At(0,CampaignPhase.Departing); var actor=owner.Ordinary;

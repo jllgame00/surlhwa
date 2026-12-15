@@ -63,12 +63,12 @@ namespace Surlhwa.Presentation
         public Mesh[] WalkMeshes;
         public Material[] WalkMaterials;
         public bool PoseReady => isActiveAndEnabled && Plane!=null && Renderer!=null && Contact!=null && StandingMesh!=null && SeatedMesh!=null && StandingMaterial!=null && SeatedMaterial!=null;
-        private bool mirrored,warnedWalk;
+        private bool mirrored,walking,warnedWalk;
         private int observedFrame=-1;
         private bool HasWalkFrame(int frame) => WalkMeshes!=null && WalkMaterials!=null && WalkMeshes.Length>0 && WalkMaterials.Length>0 &&
             WalkMeshes[frame%WalkMeshes.Length]!=null && WalkMaterials[frame%WalkMaterials.Length]!=null;
 
-        public void ResetMotion() { observedFrame=-1; mirrored=false; }
+        public void ResetMotion() { observedFrame=-1; mirrored=walking=false; }
         public void Present(CharacterMotionSample sample)
         {
             if(!PoseReady) { Show(false,false); return; }
@@ -79,6 +79,7 @@ namespace Surlhwa.Presentation
                 Show(true,sample.Seated);
             }
             mirrored=!sample.Seated && sample.Mirrored;
+            walking=sample.Walking;
         }
         public bool ObserveFootContact(CharacterMotionSample sample,bool active)
         {
@@ -89,7 +90,7 @@ namespace Surlhwa.Presentation
             // observes only the current frame; absent art never invents a step.
             return sample.Frame%2==0 && HasWalkFrame(sample.Frame);
         }
-        public void ComposePresentation(Quaternion rotation,float scale,Vector3 seatedDepth)
+        public void ComposePresentation(Quaternion rotation,float scale,Vector3 seatedDepth,Camera camera)
         {
             if(Plane==null || SeatAnchor==null) return;
             bool seated=Plane.sharedMesh==SeatedMesh && SeatedMesh!=StandingMesh;
@@ -98,6 +99,13 @@ namespace Surlhwa.Presentation
             plane.localScale=new Vector3(!seated && mirrored ? -scale : scale,scale,scale);
             Vector3 hip=Quaternion.Inverse(Q1ProductionView.FocusAngle)*SeatAnchor.localPosition;
             plane.localPosition=seated ? SeatAnchor.localPosition-rotation*(hip*scale)-seatedDepth : Vector3.zero;
+            if(walking && !seated && camera!=null && camera.orthographic) {
+                // Align only the moving cutout. The floor path, seat, depth and foot cues stay continuous.
+                var pixel=camera.WorldToScreenPoint(plane.position);
+                pixel.x=Mathf.Round(pixel.x);
+                pixel.y=Mathf.Round(pixel.y);
+                plane.position=camera.ScreenToWorldPoint(pixel);
+            }
         }
         public void ShowWalkFrame(int frame)
         {
@@ -108,7 +116,7 @@ namespace Surlhwa.Presentation
         }
         public void Show(bool visible, bool seated)
         {
-            mirrored=false;
+            mirrored=walking=false;
             if(Plane!=null) Plane.sharedMesh = seated ? SeatedMesh : StandingMesh;
             if(Renderer!=null) { Renderer.sharedMaterial = seated ? SeatedMaterial : StandingMaterial; Renderer.enabled = visible && PoseReady; }
             if(Contact!=null) Contact.enabled = visible && PoseReady;
