@@ -1,0 +1,22 @@
+{
+  "run": "vr-route-b02-720-02",
+  "reference": "rc-performance-1080-20261121-01",
+  "services": 47,
+  "traceEvents": 501,
+  "orderedActions": 373,
+  "worstIngredientErrorMl": 0.116985,
+  "spillageMl": 0,
+  "matched": "Each input and serving component equals its published amount. Ordered actions coalesce adjacent portions of the same pour or splash. Recognition, preparation, quality, fit and discoveries match.",
+  "shakeCounters": "[reversals, stable reversals]. Counts are preserved separately from the outcome.",
+  "shakeTuning": {
+    "revision": "shake_v1",
+    "howReversals": 4,
+    "qualityReversals": 8,
+    "endpoint": 0.7,
+    "minInterval": 250000,
+    "maxInterval": 1000000,
+    "stableFraction": 0.75
+  },
+  "differentShakeCounters": [],
+  "saveSha256": "39b9c855295d73fcd88ad01289f7c2c5d905a77d03c378e6814de360e8a17cbe"
+}

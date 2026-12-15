@@ -1,0 +1,2420 @@
+{
+  "method": "Final camera, instrumented Windows builds, simulated input. Nearest-rank frame times in ms. Exclude warmup and capture guards. Separate Windows column estimates full frames between positive 500 ms foreground polls, with no negative poll or gap of a second or more. Aligned to probe UTC start. Unavailable for archive. Process peak sampled externally every 500 ms. Texture.currentTextureMemory sampled at 1 Hz. 50 ms lists stalls for inspection and is not a hardware acceptance threshold.",
+  "association": "Compare the click log timestamp with the beginning of a long frame. Clock offset bounds intersect the 376 paired capture intervals with 1 ms rounding allowance. A match means the possible time range overlaps \u00b12 ms of frame start. Timing proximity does not establish cause. No stall removed.",
+  "hardwareAccepted": false,
+  "runs": [
+    {
+      "run": "rc-performance-1080-20261121-01",
+      "settings": {
+        "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+        "gpuName": "NVIDIA GeForce RTX 3070",
+        "graphicsApi": "Direct3D 11.0 [level 11.1]",
+        "unityVersion": "6000.3.7f1",
+        "scene": "Bar_Q1_Final",
+        "renderPath": "normal camera",
+        "vSyncCount": 0,
+        "targetFrameRate": 60,
+        "inputTier": "simulated production InputSystem",
+        "captureGuardFrames": 8,
+        "sampleBufferManagedBytes": 50114560,
+        "driver": "32.0.16.1088"
+      },
+      "os": "Windows 11  (10.0.26200)",
+      "start": "2026-11-21T13:50:03.3453114Z",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1715.087,
+      "raw": 101490,
+      "captureExcluded": 4546,
+      "warmupExcluded": 153,
+      "eligible": 96791,
+      "unityFocused": {
+        "count": 96784,
+        "missing": 0,
+        "invalid": 0,
+        "p50": 16.6653,
+        "p95": 16.8222,
+        "p99": 17.2269,
+        "worst": 807.384
+      },
+      "above33_34ms": 6,
+      "hitchesAbove50ms": [
+        {
+          "frame": 20659,
+          "timeSeconds": 347.7209494,
+          "frameMs": 377.8097,
+          "mainThreadMs": 377.4723,
+          "slot": 8,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 17615.0,
+          "windowsBracket": null,
+          "nearInputLog": "5  \uc2a4\uc704\ud2b8 \ub808\ub4dc \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -45.652,
+            0.739
+          ]
+        },
+        {
+          "frame": 49471,
+          "timeSeconds": 832.0211512,
+          "frameMs": 807.384,
+          "mainThreadMs": 806.9535,
+          "slot": 21,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 22323.0,
+          "windowsBracket": null,
+          "nearInputLog": "5  \uc2a4\uc704\ud2b8 \ub808\ub4dc \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -45.679,
+            0.711
+          ]
+        },
+        {
+          "frame": 75306,
+          "timeSeconds": 1269.6645625,
+          "frameMs": 388.486,
+          "mainThreadMs": 388.3276,
+          "slot": 35,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 26919.0,
+          "windowsBracket": null,
+          "nearInputLog": "6  \uc559\uace0\uc2a4\ud22c\ub77c \ube44\ud130\uc2a4",
+          "possibleStartDeltaMs": [
+            -45.388,
+            1.002
+          ]
+        },
+        {
+          "frame": 77755,
+          "timeSeconds": 1311.4362683,
+          "frameMs": 83.0005,
+          "mainThreadMs": 82.901,
+          "slot": 37,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 28465.0,
+          "windowsBracket": null,
+          "nearInputLog": "5  \uc2a4\uc704\ud2b8 \ub808\ub4dc \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -45.58,
+            0.811
+          ]
+        },
+        {
+          "frame": 82465,
+          "timeSeconds": 1391.7969846,
+          "frameMs": 221.7767,
+          "mainThreadMs": 221.7108,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 30071.0,
+          "windowsBracket": null,
+          "nearInputLog": "\uc2ec\ud50c \uc2dc\ub7fd",
+          "possibleStartDeltaMs": [
+            -45.52,
+            0.871
+          ]
+        },
+        {
+          "frame": 82510,
+          "timeSeconds": 1392.6898964,
+          "frameMs": 159.3028,
+          "mainThreadMs": 159.5585,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 30801.0,
+          "windowsBracket": null,
+          "nearInputLog": "2  \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -45.905,
+            0.485
+          ]
+        }
+      ],
+      "proofLogTiming": {
+        "entries": 1022,
+        "offsetSeconds": [
+          2.0949212999999864,
+          2.141311899999915
+        ],
+        "nearFrameStart": 6,
+        "inputSha256": "2cd507908d8e672d93b77b12ee3dcb792e783244d187a33641be4d3e531948b4"
+      },
+      "unavailable": [],
+      "windowsCodexCycles": null,
+      "windowsOwnerPolls": 0,
+      "windowsPlayerOwned": 0,
+      "windowsFirstOwnedSeconds": null,
+      "windowsFalseAfterFirstOwned": null,
+      "withAdjacentWindowsOwnerSamples": null,
+      "foreground": {
+        "gpuMs": {
+          "count": 84419,
+          "missing": 12365,
+          "invalid": 0,
+          "p50": 0.201728,
+          "p95": 0.582656,
+          "p99": 0.75264,
+          "worst": 2.102272
+        },
+        "timingMainMs": {
+          "count": 84422,
+          "missing": 12362,
+          "invalid": 0,
+          "p50": 1.106,
+          "p95": 1.4871,
+          "p99": 2.1098,
+          "worst": 388.3196
+        },
+        "gcAllocatedBytes": {
+          "count": 96784,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 13488.0,
+          "p95": 28582.0,
+          "p99": 5852844.0,
+          "worst": 9136786.0
+        },
+        "totalUsedBytes": {
+          "count": 96784,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 281260416.0,
+          "p95": 300585676.0,
+          "p99": 308265883.0,
+          "worst": 322588640.0
+        },
+        "gfxUsedBytes": {
+          "count": 96784,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 66009377.0,
+          "p95": 66090745.0,
+          "p99": 66102173.0,
+          "worst": 66102199.0
+        },
+        "probeMs": {
+          "count": 96784,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 0.005699999999999999,
+          "p95": 0.0076,
+          "p99": 0.16349999999999998,
+          "worst": 0.7327
+        }
+      },
+      "peakWorkingSetBytes": 751308800,
+      "texture": null,
+      "longestWindows": {
+        "room-0-memories-solo": {
+          "seconds": 62.0056,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6662,
+            "p95": 16.7984,
+            "p99": 17.2096,
+            "worst": 18.6316
+          }
+        },
+        "prepared-stir": {
+          "seconds": 9.884,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6668,
+            "p95": 16.7858,
+            "p99": 17.1616,
+            "worst": 17.2197
+          }
+        },
+        "prepared-float": {
+          "seconds": 9.8842,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.666,
+            "p95": 16.8303,
+            "p99": 17.1828,
+            "worst": 17.4142
+          }
+        },
+        "prepared-build": {
+          "seconds": 9.885,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6664,
+            "p95": 16.8161,
+            "p99": 17.1632,
+            "worst": 17.5803
+          }
+        },
+        "prepared-shake": {
+          "seconds": 9.8845,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6668,
+            "p95": 16.8073,
+            "p99": 17.1093,
+            "worst": 18.1718
+          }
+        },
+        "room-1-memories-solo": {
+          "seconds": 62.0085,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6651,
+            "p95": 16.8115,
+            "p99": 17.1353,
+            "worst": 17.6284
+          }
+        },
+        "room-1-memories-paired": {
+          "seconds": 62.0036,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6652,
+            "p95": 16.7951,
+            "p99": 17.1612,
+            "worst": 17.4578
+          }
+        },
+        "complete-seven-memory-room": {
+          "seconds": 61.8892,
+          "frames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.665,
+            "p95": 16.7837,
+            "p99": 17.119,
+            "worst": 19.7283
+          }
+        },
+        "large-korean-codex": {
+          "seconds": 10.0172,
+          "frames": {
+            "count": 601,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6658,
+            "p95": 16.794,
+            "p99": 17.1613,
+            "worst": 19.7771
+          }
+        }
+      },
+      "codexCycles": 20,
+      "sourceSummarySha256": "a4ad18b8dadbca4c13d2edfa9d8675ab181d5bcaafeedaf9e206d103c228c59f"
+    },
+    {
+      "run": "vr-route-b02-1080-02",
+      "settings": {
+        "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+        "gpuName": "NVIDIA GeForce RTX 3070",
+        "graphicsApi": "Direct3D 11.0 [level 11.1]",
+        "unityVersion": "6000.3.7f1",
+        "scene": "Bar_Q1_Final",
+        "renderPath": "normal camera",
+        "vSyncCount": 0,
+        "targetFrameRate": 60,
+        "inputTier": "simulated production InputSystem",
+        "captureGuardFrames": 8,
+        "sampleBufferManagedBytes": 50114560,
+        "driver": "32.0.16.1088"
+      },
+      "os": "Windows 11  (10.0.26300)",
+      "start": "2026-12-15T05:20:31.7447378Z",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1782.702,
+      "raw": 105445,
+      "captureExcluded": 4546,
+      "warmupExcluded": 150,
+      "eligible": 100749,
+      "unityFocused": {
+        "count": 100742,
+        "missing": 0,
+        "invalid": 0,
+        "p50": 16.6651,
+        "p95": 16.7783,
+        "p99": 16.95,
+        "worst": 883.1278
+      },
+      "above33_34ms": 25,
+      "hitchesAbove50ms": [
+        {
+          "frame": 4637,
+          "timeSeconds": 79.3544058,
+          "frameMs": 306.473,
+          "mainThreadMs": 306.3935,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 12297.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.85,
+            0.712
+          ]
+        },
+        {
+          "frame": 4697,
+          "timeSeconds": 80.5028162,
+          "frameMs": 132.2536,
+          "mainThreadMs": 132.3382,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11741.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.84,
+            0.723
+          ]
+        },
+        {
+          "frame": 4853,
+          "timeSeconds": 83.4030403,
+          "frameMs": 257.7969,
+          "mainThreadMs": 257.7456,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11859.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -42.84,
+            0.722
+          ]
+        },
+        {
+          "frame": 4966,
+          "timeSeconds": 85.3686585,
+          "frameMs": 62.0599,
+          "mainThreadMs": 62.0573,
+          "slot": 0,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 6508.0,
+          "windowsBracket": true
+        },
+        {
+          "frame": 13403,
+          "timeSeconds": 226.5857624,
+          "frameMs": 277.8243,
+          "mainThreadMs": 277.7192,
+          "slot": 4,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 15251.0,
+          "windowsBracket": true,
+          "nearInputLog": "7  \uc9c4",
+          "possibleStartDeltaMs": [
+            -42.665,
+            0.897
+          ]
+        },
+        {
+          "frame": 15377,
+          "timeSeconds": 259.966677,
+          "frameMs": 295.7291,
+          "mainThreadMs": 295.6165,
+          "slot": 5,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "float",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 15149.0,
+          "windowsBracket": true,
+          "nearInputLog": "Float",
+          "possibleStartDeltaMs": [
+            -42.875,
+            0.687
+          ]
+        },
+        {
+          "frame": 22715,
+          "timeSeconds": 382.7168153,
+          "frameMs": 167.4837,
+          "mainThreadMs": 167.062,
+          "slot": 9,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 16721.0,
+          "windowsBracket": true,
+          "nearInputLog": "6  \uc559\uace0\uc2a4\ud22c\ub77c \ube44\ud130\uc2a4",
+          "possibleStartDeltaMs": [
+            -42.859,
+            0.704
+          ]
+        },
+        {
+          "frame": 27951,
+          "timeSeconds": 470.2997718,
+          "frameMs": 68.3411,
+          "mainThreadMs": 68.2733,
+          "slot": 12,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 17647.0,
+          "windowsBracket": true,
+          "nearInputLog": "Build",
+          "possibleStartDeltaMs": [
+            -42.858,
+            0.705
+          ]
+        },
+        {
+          "frame": 32841,
+          "timeSeconds": 552.0816358,
+          "frameMs": 60.6207,
+          "mainThreadMs": 60.7232,
+          "slot": 15,
+          "phase": "Request",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 15317.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uacc4\uc18d  Enter",
+          "possibleStartDeltaMs": [
+            -42.842,
+            0.72
+          ]
+        },
+        {
+          "frame": 33104,
+          "timeSeconds": 557.3317831,
+          "frameMs": 883.1278,
+          "mainThreadMs": 882.8014,
+          "slot": 15,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "shake",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 19749.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub808\ubaac \uc8fc\uc2a4",
+          "possibleStartDeltaMs": [
+            -42.782,
+            0.78
+          ]
+        },
+        {
+          "frame": 34774,
+          "timeSeconds": 585.6178844,
+          "frameMs": 349.9735,
+          "mainThreadMs": 349.7273,
+          "slot": 16,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 19547.0,
+          "windowsBracket": true,
+          "nearInputLog": "7  \uc9c4",
+          "possibleStartDeltaMs": [
+            -42.838,
+            0.724
+          ]
+        },
+        {
+          "frame": 51645,
+          "timeSeconds": 870.0376716,
+          "frameMs": 254.0412,
+          "mainThreadMs": 253.904,
+          "slot": 21,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 21577.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.857,
+            0.705
+          ]
+        },
+        {
+          "frame": 66759,
+          "timeSeconds": 1124.6221415,
+          "frameMs": 60.35,
+          "mainThreadMs": 59.9648,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 24093.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.818,
+            0.744
+          ]
+        },
+        {
+          "frame": 67083,
+          "timeSeconds": 1130.3481929,
+          "frameMs": 194.399,
+          "mainThreadMs": 194.319,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 24089.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -42.821,
+            0.741
+          ]
+        },
+        {
+          "frame": 73059,
+          "timeSeconds": 1230.9414733,
+          "frameMs": 123.2298,
+          "mainThreadMs": 123.0648,
+          "slot": 32,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 25929.0,
+          "windowsBracket": true,
+          "nearInputLog": "8  \ub4dc\ub77c\uc774 \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -43.27,
+            0.292
+          ]
+        },
+        {
+          "frame": 86236,
+          "timeSeconds": 1453.4738524,
+          "frameMs": 415.3883,
+          "mainThreadMs": 415.3185,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29305.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -42.491,
+            1.071
+          ]
+        },
+        {
+          "frame": 86687,
+          "timeSeconds": 1461.7094735,
+          "frameMs": 585.3915,
+          "mainThreadMs": 585.1995,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "shake",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 28535.0,
+          "windowsBracket": true,
+          "nearInputLog": "7  \uc9c4",
+          "possibleStartDeltaMs": [
+            -43.109,
+            0.453
+          ]
+        },
+        {
+          "frame": 102547,
+          "timeSeconds": 1730.3862761,
+          "frameMs": 456.1813,
+          "mainThreadMs": 456.2107,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 12537.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -43.122,
+            0.44
+          ]
+        },
+        {
+          "frame": 103442,
+          "timeSeconds": 1747.2736412,
+          "frameMs": 561.1955,
+          "mainThreadMs": 560.9376,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-0",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11697.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.473,
+            1.09
+          ]
+        },
+        {
+          "frame": 103814,
+          "timeSeconds": 1753.7697654,
+          "frameMs": 310.8305,
+          "mainThreadMs": 310.7902,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-6",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11693.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.962,
+            0.6
+          ]
+        },
+        {
+          "frame": 104124,
+          "timeSeconds": 1759.519555,
+          "frameMs": 599.6364,
+          "mainThreadMs": 599.3207,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-11",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11697.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.946,
+            0.617
+          ]
+        },
+        {
+          "frame": 104340,
+          "timeSeconds": 1763.4975046,
+          "frameMs": 393.6569,
+          "mainThreadMs": 393.687,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "codex",
+          "scenario": "codex-lifecycle-15",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11693.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -42.875,
+            0.688
+          ]
+        },
+        {
+          "frame": 105298,
+          "timeSeconds": 1780.1428421,
+          "frameMs": 694.0706,
+          "mainThreadMs": 693.9857,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11757.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -42.798,
+            0.764
+          ]
+        }
+      ],
+      "proofLogTiming": {
+        "entries": 1022,
+        "offsetSeconds": [
+          2.090464700000188,
+          2.1340269000000043
+        ],
+        "nearFrameStart": 22,
+        "inputSha256": "4b68275f44142154c8a8638feaf7b4de848bdacd9559b6eb5677e18279da953a"
+      },
+      "unavailable": [],
+      "windowsCodexCycles": 20,
+      "windowsOwnerPolls": 3498,
+      "windowsPlayerOwned": 3465,
+      "windowsFirstOwnedSeconds": 13.596108198165894,
+      "windowsFalseAfterFirstOwned": 0,
+      "withAdjacentWindowsOwnerSamples": {
+        "count": 100254,
+        "missing": 0,
+        "invalid": 0,
+        "p50": 16.6651,
+        "p95": 16.7783,
+        "p99": 16.9478,
+        "worst": 883.1278
+      },
+      "foreground": {
+        "gpuMs": {
+          "count": 87859,
+          "missing": 12883,
+          "invalid": 0,
+          "p50": 0.493568,
+          "p95": 0.60416,
+          "p99": 0.784384,
+          "worst": 7.195648
+        },
+        "timingMainMs": {
+          "count": 87861,
+          "missing": 12881,
+          "invalid": 0,
+          "p50": 1.0363,
+          "p95": 1.4152,
+          "p99": 1.6157,
+          "worst": 693.9799
+        },
+        "gcAllocatedBytes": {
+          "count": 100742,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 13212.0,
+          "p95": 29212.0,
+          "p99": 5760516.0,
+          "worst": 9067920.0
+        },
+        "totalUsedBytes": {
+          "count": 100742,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 268745755.0,
+          "p95": 298093094.0,
+          "p99": 312721217.0,
+          "worst": 323070794.0
+        },
+        "gfxUsedBytes": {
+          "count": 100742,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 58997793.0,
+          "p95": 59082925.0,
+          "p99": 59097829.0,
+          "worst": 59097881.0
+        },
+        "probeMs": {
+          "count": 100742,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 0.005699999999999999,
+          "p95": 0.0072,
+          "p99": 0.1733,
+          "worst": 0.7364
+        }
+      },
+      "peakWorkingSetBytes": 725442560,
+      "texture": {
+        "textureSamples": 1764,
+        "minTextureBytes": 14038147,
+        "maxTextureBytes": 14038147,
+        "maxNonStreamingTextureBytes": 14038147
+      },
+      "longestWindows": {
+        "room-0-memories-solo": {
+          "seconds": 62.0061,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7669,
+            "p99": 16.897,
+            "worst": 17.6963
+          },
+          "windowsSeconds": 62.00609669999993,
+          "windowsFrames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7669,
+            "p99": 16.897,
+            "worst": 17.6963
+          }
+        },
+        "prepared-stir": {
+          "seconds": 9.8842,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7437,
+            "p99": 16.8668,
+            "worst": 17.7872
+          },
+          "windowsSeconds": 9.88421870000001,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7437,
+            "p99": 16.8668,
+            "worst": 17.7872
+          }
+        },
+        "prepared-float": {
+          "seconds": 9.8848,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.666,
+            "p95": 16.764,
+            "p99": 16.8903,
+            "worst": 19.7035
+          },
+          "windowsSeconds": 9.884843299999996,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.666,
+            "p95": 16.764,
+            "p99": 16.8903,
+            "worst": 19.7035
+          }
+        },
+        "prepared-build": {
+          "seconds": 9.8841,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6638,
+            "p95": 16.7543,
+            "p99": 16.8754,
+            "worst": 17.0772
+          },
+          "windowsSeconds": 9.88412429999999,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6638,
+            "p95": 16.7543,
+            "p99": 16.8754,
+            "worst": 17.0772
+          }
+        },
+        "prepared-shake": {
+          "seconds": 9.8848,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6659,
+            "p95": 16.7747,
+            "p99": 16.8698,
+            "worst": 17.2274
+          },
+          "windowsSeconds": 9.884754199999984,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6659,
+            "p95": 16.7747,
+            "p99": 16.8698,
+            "worst": 17.2274
+          }
+        },
+        "room-1-memories-solo": {
+          "seconds": 62.0042,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6655,
+            "p95": 16.7621,
+            "p99": 16.8731,
+            "worst": 17.6445
+          },
+          "windowsSeconds": 62.004199399999834,
+          "windowsFrames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6655,
+            "p95": 16.7621,
+            "p99": 16.8731,
+            "worst": 17.6445
+          }
+        },
+        "room-1-memories-paired": {
+          "seconds": 62.0041,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6663,
+            "p95": 16.7496,
+            "p99": 16.8382,
+            "worst": 19.7386
+          },
+          "windowsSeconds": 62.00410129999994,
+          "windowsFrames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6663,
+            "p95": 16.7496,
+            "p99": 16.8382,
+            "worst": 19.7386
+          }
+        },
+        "complete-seven-memory-room": {
+          "seconds": 61.8872,
+          "frames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6656,
+            "p95": 16.7592,
+            "p99": 16.8465,
+            "worst": 17.3003
+          },
+          "windowsSeconds": 61.88721540000013,
+          "windowsFrames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6656,
+            "p95": 16.7592,
+            "p99": 16.8465,
+            "worst": 17.3003
+          }
+        },
+        "large-korean-codex": {
+          "seconds": 10.0008,
+          "frames": {
+            "count": 600,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6677,
+            "p95": 16.7514,
+            "p99": 16.8245,
+            "worst": 17.2261
+          },
+          "windowsSeconds": 10.0007557,
+          "windowsFrames": {
+            "count": 600,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6677,
+            "p95": 16.7514,
+            "p99": 16.8245,
+            "worst": 17.2261
+          }
+        }
+      },
+      "codexCycles": 20,
+      "sourceSummarySha256": "1183a8a1edefb05268e8db82377f32c88a2a3331a848f1f070c58a0c2a3c1b20"
+    },
+    {
+      "run": "vr-route-b02-720-02",
+      "settings": {
+        "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+        "gpuName": "NVIDIA GeForce RTX 3070",
+        "graphicsApi": "Direct3D 11.0 [level 11.1]",
+        "unityVersion": "6000.3.7f1",
+        "scene": "Bar_Q1_Final",
+        "renderPath": "normal camera",
+        "vSyncCount": 0,
+        "targetFrameRate": 60,
+        "inputTier": "simulated production InputSystem",
+        "captureGuardFrames": 8,
+        "sampleBufferManagedBytes": 50114560,
+        "driver": "32.0.16.1088"
+      },
+      "os": "Windows 11  (10.0.26300)",
+      "start": "2026-12-15T04:45:42.1734021Z",
+      "width": 1280,
+      "height": 720,
+      "seconds": 1874.984,
+      "raw": 110257,
+      "captureExcluded": 4546,
+      "warmupExcluded": 150,
+      "eligible": 105561,
+      "unityFocused": {
+        "count": 105554,
+        "missing": 0,
+        "invalid": 0,
+        "p50": 16.6652,
+        "p95": 16.7771,
+        "p99": 16.9337,
+        "worst": 1507.6911
+      },
+      "above33_34ms": 58,
+      "hitchesAbove50ms": [
+        {
+          "frame": 202,
+          "timeSeconds": 5.2484859,
+          "frameMs": 338.0318,
+          "mainThreadMs": 16.6525,
+          "slot": 0,
+          "phase": "Welcome",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 2284.0,
+          "windowsBracket": false
+        },
+        {
+          "frame": 4786,
+          "timeSeconds": 84.3762289,
+          "frameMs": 1507.6911,
+          "mainThreadMs": 1507.6006,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11843.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.51,
+            0.736
+          ]
+        },
+        {
+          "frame": 4798,
+          "timeSeconds": 85.0293768,
+          "frameMs": 469.8516,
+          "mainThreadMs": 469.8505,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11839.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -22.508,
+            0.739
+          ]
+        },
+        {
+          "frame": 4822,
+          "timeSeconds": 86.0121508,
+          "frameMs": 599.3506,
+          "mainThreadMs": 599.1859,
+          "slot": 0,
+          "phase": "Request",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11721.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.513,
+            0.734
+          ]
+        },
+        {
+          "frame": 4913,
+          "timeSeconds": 87.5822174,
+          "frameMs": 55.5233,
+          "mainThreadMs": 55.4521,
+          "slot": 0,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 6508.0,
+          "windowsBracket": true
+        },
+        {
+          "frame": 9222,
+          "timeSeconds": 160.3152357,
+          "frameMs": 886.6087,
+          "mainThreadMs": 886.535,
+          "slot": 1,
+          "phase": "Departing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 12073.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uacc4\uc18d  Enter",
+          "possibleStartDeltaMs": [
+            -22.52,
+            0.727
+          ]
+        },
+        {
+          "frame": 9954,
+          "timeSeconds": 172.5635717,
+          "frameMs": 63.6266,
+          "mainThreadMs": 63.5419,
+          "slot": 2,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 14753.0,
+          "windowsBracket": true,
+          "nearInputLog": "2  \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -22.538,
+            0.709
+          ]
+        },
+        {
+          "frame": 11268,
+          "timeSeconds": 194.5280402,
+          "frameMs": 57.2314,
+          "mainThreadMs": 57.2606,
+          "slot": 2,
+          "phase": "Farewell",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11989.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uacc4\uc18d  Enter",
+          "possibleStartDeltaMs": [
+            -22.501,
+            0.745
+          ]
+        },
+        {
+          "frame": 18274,
+          "timeSeconds": 312.3902348,
+          "frameMs": 550.6916,
+          "mainThreadMs": 550.5163,
+          "slot": 6,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 16517.0,
+          "windowsBracket": true,
+          "nearInputLog": "5  \uc2a4\uc704\ud2b8 \ub808\ub4dc \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -22.536,
+            0.711
+          ]
+        },
+        {
+          "frame": 24856,
+          "timeSeconds": 422.3570254,
+          "frameMs": 163.4235,
+          "mainThreadMs": 163.2679,
+          "slot": 10,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 17167.0,
+          "windowsBracket": true,
+          "nearInputLog": "6  \uc559\uace0\uc2a4\ud22c\ub77c \ube44\ud130\uc2a4",
+          "possibleStartDeltaMs": [
+            -22.495,
+            0.752
+          ]
+        },
+        {
+          "frame": 42542,
+          "timeSeconds": 717.923161,
+          "frameMs": 76.0426,
+          "mainThreadMs": 76.0017,
+          "slot": 18,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 20147.0,
+          "windowsBracket": true,
+          "nearInputLog": "Stir",
+          "possibleStartDeltaMs": [
+            -22.511,
+            0.736
+          ]
+        },
+        {
+          "frame": 44747,
+          "timeSeconds": 755.6044682,
+          "frameMs": 832.0207,
+          "mainThreadMs": 831.7727,
+          "slot": 19,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 21157.0,
+          "windowsBracket": true,
+          "nearInputLog": "7  \uc9c4",
+          "possibleStartDeltaMs": [
+            -22.44,
+            0.807
+          ]
+        },
+        {
+          "frame": 46078,
+          "timeSeconds": 777.8820873,
+          "frameMs": 77.6706,
+          "mainThreadMs": 77.7231,
+          "slot": 19,
+          "phase": "Result",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 15179.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uacc4\uc18d  Enter",
+          "possibleStartDeltaMs": [
+            -22.509,
+            0.738
+          ]
+        },
+        {
+          "frame": 50517,
+          "timeSeconds": 852.620907,
+          "frameMs": 683.7919,
+          "mainThreadMs": 683.6351,
+          "slot": 20,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 21375.0,
+          "windowsBracket": true,
+          "nearInputLog": "4  \ub77c\uc774 \uc704\uc2a4\ud0a4",
+          "possibleStartDeltaMs": [
+            -22.508,
+            0.739
+          ]
+        },
+        {
+          "frame": 60973,
+          "timeSeconds": 1027.978921,
+          "frameMs": 410.6439,
+          "mainThreadMs": 410.4832,
+          "slot": 25,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 23111.0,
+          "windowsBracket": true,
+          "nearInputLog": "4  \ub77c\uc774 \uc704\uc2a4\ud0a4",
+          "possibleStartDeltaMs": [
+            -22.67,
+            0.577
+          ]
+        },
+        {
+          "frame": 68076,
+          "timeSeconds": 1148.3027635,
+          "frameMs": 1031.3224,
+          "mainThreadMs": 1030.7118,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 24087.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uae00\uc790 \ud06c\uae30 \ubc14\uafb8\uae30",
+          "possibleStartDeltaMs": [
+            -22.834,
+            0.413
+          ]
+        },
+        {
+          "frame": 68266,
+          "timeSeconds": 1151.6396374,
+          "frameMs": 156.0363,
+          "mainThreadMs": 155.9412,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 25591.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -21.994,
+            1.253
+          ]
+        },
+        {
+          "frame": 68335,
+          "timeSeconds": 1153.7842913,
+          "frameMs": 1011.3838,
+          "mainThreadMs": 1011.2959,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 25697.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.3,
+            0.947
+          ]
+        },
+        {
+          "frame": 68483,
+          "timeSeconds": 1156.5654354,
+          "frameMs": 330.9354,
+          "mainThreadMs": 330.9144,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 26319.0,
+          "windowsBracket": true,
+          "nearInputLog": "2  \ubc84\ubb34\uc2a4",
+          "possibleStartDeltaMs": [
+            -22.893,
+            0.354
+          ]
+        },
+        {
+          "frame": 68588,
+          "timeSeconds": 1158.4470483,
+          "frameMs": 147.9634,
+          "mainThreadMs": 147.8962,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "codex",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29621.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.478,
+            0.769
+          ]
+        },
+        {
+          "frame": 68834,
+          "timeSeconds": 1163.94154,
+          "frameMs": 320.1829,
+          "mainThreadMs": 16.6592,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 14514.0,
+          "windowsBracket": true
+        },
+        {
+          "frame": 69282,
+          "timeSeconds": 1172.2012972,
+          "frameMs": 791.0477,
+          "mainThreadMs": 790.8127,
+          "slot": 29,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "shake",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 26135.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.642,
+            0.605
+          ]
+        },
+        {
+          "frame": 76738,
+          "timeSeconds": 1297.0014703,
+          "frameMs": 81.2128,
+          "mainThreadMs": 81.2234,
+          "slot": 33,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 25621.0,
+          "windowsBracket": true,
+          "nearInputLog": "Stir",
+          "possibleStartDeltaMs": [
+            -22.65,
+            0.597
+          ]
+        },
+        {
+          "frame": 83930,
+          "timeSeconds": 1418.5925858,
+          "frameMs": 1292.1709,
+          "mainThreadMs": 1291.8509,
+          "slot": 37,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "build",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 27993.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uce84\ud30c\ub9ac",
+          "possibleStartDeltaMs": [
+            -22.808,
+            0.439
+          ]
+        },
+        {
+          "frame": 89077,
+          "timeSeconds": 1505.53617,
+          "frameMs": 709.7983,
+          "mainThreadMs": 709.7526,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 30261.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.764,
+            0.483
+          ]
+        },
+        {
+          "frame": 89124,
+          "timeSeconds": 1507.2564457,
+          "frameMs": 953.6397,
+          "mainThreadMs": 953.4256,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29579.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.199,
+            1.048
+          ]
+        },
+        {
+          "frame": 89226,
+          "timeSeconds": 1509.1812215,
+          "frameMs": 241.4761,
+          "mainThreadMs": 241.4779,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29761.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ud504\ub808\uc2dc \ub77c\uc784 \uc8fc\uc2a4",
+          "possibleStartDeltaMs": [
+            -22.138,
+            1.109
+          ]
+        },
+        {
+          "frame": 89296,
+          "timeSeconds": 1510.7904846,
+          "frameMs": 459.2664,
+          "mainThreadMs": 459.2293,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29973.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uadf8\ub9b0 \uc0e4\ub974\ud2b8\ub8b0\uc988",
+          "possibleStartDeltaMs": [
+            -22.611,
+            0.636
+          ]
+        },
+        {
+          "frame": 89354,
+          "timeSeconds": 1512.3750113,
+          "frameMs": 634.5288,
+          "mainThreadMs": 634.429,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 30267.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub2e4\uc74c \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.875,
+            0.372
+          ]
+        },
+        {
+          "frame": 89389,
+          "timeSeconds": 1513.2547236,
+          "frameMs": 290.0835,
+          "mainThreadMs": 290.1665,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 30031.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -23.033,
+            0.214
+          ]
+        },
+        {
+          "frame": 89458,
+          "timeSeconds": 1514.440261,
+          "frameMs": 52.0277,
+          "mainThreadMs": 52.1458,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 29815.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc774\uc804 \uc7ac\ub8cc",
+          "possibleStartDeltaMs": [
+            -22.626,
+            0.621
+          ]
+        },
+        {
+          "frame": 89621,
+          "timeSeconds": 1517.8746572,
+          "frameMs": 725.3374,
+          "mainThreadMs": 725.0981,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 27969.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -22.712,
+            0.534
+          ]
+        },
+        {
+          "frame": 89645,
+          "timeSeconds": 1518.315879,
+          "frameMs": 58.1114,
+          "mainThreadMs": 58.0884,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "codex",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 33789.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.16,
+            1.087
+          ]
+        },
+        {
+          "frame": 89741,
+          "timeSeconds": 1520.1133914,
+          "frameMs": 196.0959,
+          "mainThreadMs": 195.9276,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "stir",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 27973.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.688,
+            0.559
+          ]
+        },
+        {
+          "frame": 89966,
+          "timeSeconds": 1523.9681969,
+          "frameMs": 64.1543,
+          "mainThreadMs": 63.8364,
+          "slot": 40,
+          "phase": "Brewing",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "shake",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 28515.0,
+          "windowsBracket": true,
+          "nearInputLog": "7  \uc9c4",
+          "possibleStartDeltaMs": [
+            -22.435,
+            0.812
+          ]
+        },
+        {
+          "frame": 107324,
+          "timeSeconds": 1816.1269055,
+          "frameMs": 165.2013,
+          "mainThreadMs": 165.2302,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11737.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.097,
+            1.15
+          ]
+        },
+        {
+          "frame": 107577,
+          "timeSeconds": 1821.6883694,
+          "frameMs": 327.8102,
+          "mainThreadMs": 327.6878,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11737.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -22.952,
+            0.295
+          ]
+        },
+        {
+          "frame": 107787,
+          "timeSeconds": 1826.8600533,
+          "frameMs": 1445.6214,
+          "mainThreadMs": 16.6545,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 2182.0,
+          "windowsBracket": true
+        },
+        {
+          "frame": 108221,
+          "timeSeconds": 1836.3989123,
+          "frameMs": 140.4297,
+          "mainThreadMs": 140.4129,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "codex",
+          "scenario": "codex-lifecycle-0",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11673.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.875,
+            0.372
+          ]
+        },
+        {
+          "frame": 108655,
+          "timeSeconds": 1843.9511159,
+          "frameMs": 335.0813,
+          "mainThreadMs": 335.0656,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "codex",
+          "scenario": "codex-lifecycle-7",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11673.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.427,
+            0.82
+          ]
+        },
+        {
+          "frame": 108686,
+          "timeSeconds": 1844.8072251,
+          "frameMs": 356.1561,
+          "mainThreadMs": 356.0785,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-7",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11677.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.462,
+            0.785
+          ]
+        },
+        {
+          "frame": 108748,
+          "timeSeconds": 1847.0529086,
+          "frameMs": 1229.0508,
+          "mainThreadMs": 1228.9252,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-8",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11677.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.25,
+            0.997
+          ]
+        },
+        {
+          "frame": 108934,
+          "timeSeconds": 1850.242203,
+          "frameMs": 106.0133,
+          "mainThreadMs": 105.7747,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-11",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11677.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.582,
+            0.665
+          ]
+        },
+        {
+          "frame": 108996,
+          "timeSeconds": 1851.3260825,
+          "frameMs": 67.4236,
+          "mainThreadMs": 67.4033,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-12",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11677.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.052,
+            1.195
+          ]
+        },
+        {
+          "frame": 109089,
+          "timeSeconds": 1853.7402987,
+          "frameMs": 880.5739,
+          "mainThreadMs": 880.4339,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "codex",
+          "scenario": "codex-lifecycle-14",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11673.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.117,
+            1.129
+          ]
+        },
+        {
+          "frame": 109182,
+          "timeSeconds": 1855.9837127,
+          "frameMs": 710.1503,
+          "mainThreadMs": 709.8235,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "codex-lifecycle-15",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11677.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -22.955,
+            0.292
+          ]
+        },
+        {
+          "frame": 109337,
+          "timeSeconds": 1858.9814888,
+          "frameMs": 409.2792,
+          "mainThreadMs": 409.243,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "codex",
+          "scenario": "codex-lifecycle-18",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11669.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3c4\uac10  Tab",
+          "possibleStartDeltaMs": [
+            -22.602,
+            0.645
+          ]
+        },
+        {
+          "frame": 110110,
+          "timeSeconds": 1872.3151711,
+          "frameMs": 466.5821,
+          "mainThreadMs": 466.46,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11741.0,
+          "windowsBracket": true,
+          "nearInputLog": "\ub3cc\uc544\uac00\uae30  Esc",
+          "possibleStartDeltaMs": [
+            -21.982,
+            1.265
+          ]
+        },
+        {
+          "frame": 110158,
+          "timeSeconds": 1873.2896841,
+          "frameMs": 191.3015,
+          "mainThreadMs": 191.1803,
+          "slot": 46,
+          "phase": "Complete",
+          "modal": "settings",
+          "scenario": "unlabelled",
+          "method": "",
+          "tool": "",
+          "saving": false,
+          "gcAllocatedBytes": 11737.0,
+          "windowsBracket": true,
+          "nearInputLog": "\uc124\uc815  Esc",
+          "possibleStartDeltaMs": [
+            -22.775,
+            0.472
+          ]
+        }
+      ],
+      "proofLogTiming": {
+        "entries": 1022,
+        "offsetSeconds": [
+          2.087145700000041,
+          2.110392600000092
+        ],
+        "nearFrameStart": 45,
+        "inputSha256": "a795d781ca243d50ed54ab2f9b4933290c0e7f08fde90f08462012edc980571f"
+      },
+      "unavailable": [],
+      "windowsCodexCycles": 20,
+      "windowsOwnerPolls": 3682,
+      "windowsPlayerOwned": 3640,
+      "windowsFirstOwnedSeconds": 18.136659860610962,
+      "windowsFalseAfterFirstOwned": 0,
+      "withAdjacentWindowsOwnerSamples": {
+        "count": 104867,
+        "missing": 0,
+        "invalid": 0,
+        "p50": 16.6652,
+        "p95": 16.7769,
+        "p99": 16.9303,
+        "worst": 1507.6911
+      },
+      "foreground": {
+        "gpuMs": {
+          "count": 92656,
+          "missing": 12898,
+          "invalid": 0,
+          "p50": 0.288768,
+          "p95": 0.365568,
+          "p99": 0.41984,
+          "worst": 2.88256
+        },
+        "timingMainMs": {
+          "count": 92670,
+          "missing": 12884,
+          "invalid": 0,
+          "p50": 1.0326,
+          "p95": 1.408,
+          "p99": 1.6052,
+          "worst": 1507.5944
+        },
+        "gcAllocatedBytes": {
+          "count": 105554,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 13016.0,
+          "p95": 29118.0,
+          "p99": 5625995.0,
+          "worst": 9407794.0
+        },
+        "totalUsedBytes": {
+          "count": 105554,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 245375168.0,
+          "p95": 276611176.0,
+          "p99": 282780865.0,
+          "worst": 300599565.0
+        },
+        "gfxUsedBytes": {
+          "count": 105554,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 35957793.0,
+          "p95": 36042899.0,
+          "p99": 36057829.0,
+          "worst": 36057881.0
+        },
+        "probeMs": {
+          "count": 105554,
+          "missing": 0,
+          "invalid": 0,
+          "p50": 0.0056,
+          "p95": 0.0069,
+          "p99": 0.1696,
+          "worst": 0.4646
+        }
+      },
+      "peakWorkingSetBytes": 706637824,
+      "texture": {
+        "textureSamples": 1846,
+        "minTextureBytes": 14038147,
+        "maxTextureBytes": 14038147,
+        "maxNonStreamingTextureBytes": 14038147
+      },
+      "longestWindows": {
+        "room-0-memories-solo": {
+          "seconds": 60.7856,
+          "frames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7511,
+            "p99": 16.8694,
+            "worst": 19.9652
+          },
+          "windowsSeconds": 60.52182220000001,
+          "windowsFrames": {
+            "count": 3631,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6661,
+            "p95": 16.7501,
+            "p99": 16.8682,
+            "worst": 17.3844
+          }
+        },
+        "prepared-stir": {
+          "seconds": 9.8844,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6663,
+            "p95": 16.7516,
+            "p99": 16.9057,
+            "worst": 17.4307
+          },
+          "windowsSeconds": 9.884426600000003,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6663,
+            "p95": 16.7516,
+            "p99": 16.9057,
+            "worst": 17.4307
+          }
+        },
+        "prepared-float": {
+          "seconds": 9.885,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6688,
+            "p95": 16.7802,
+            "p99": 16.9102,
+            "worst": 17.1215
+          },
+          "windowsSeconds": 9.884964199999997,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6688,
+            "p95": 16.7802,
+            "p99": 16.9102,
+            "worst": 17.1215
+          }
+        },
+        "prepared-build": {
+          "seconds": 9.8841,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6643,
+            "p95": 16.7665,
+            "p99": 16.8851,
+            "worst": 17.2875
+          },
+          "windowsSeconds": 9.884085100000004,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6643,
+            "p95": 16.7665,
+            "p99": 16.8851,
+            "worst": 17.2875
+          }
+        },
+        "prepared-shake": {
+          "seconds": 9.8842,
+          "frames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6653,
+            "p95": 16.7486,
+            "p99": 16.9273,
+            "worst": 19.7422
+          },
+          "windowsSeconds": 9.884249399999991,
+          "windowsFrames": {
+            "count": 593,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6653,
+            "p95": 16.7486,
+            "p99": 16.9273,
+            "worst": 19.7422
+          }
+        },
+        "room-1-memories-solo": {
+          "seconds": 62.0054,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.665,
+            "p95": 16.7507,
+            "p99": 16.8311,
+            "worst": 19.0932
+          },
+          "windowsSeconds": 62.005438599999906,
+          "windowsFrames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.665,
+            "p95": 16.7507,
+            "p99": 16.8311,
+            "worst": 19.0932
+          }
+        },
+        "room-1-memories-paired": {
+          "seconds": 62.0052,
+          "frames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6658,
+            "p95": 16.7605,
+            "p99": 16.8394,
+            "worst": 19.686
+          },
+          "windowsSeconds": 62.005186799999926,
+          "windowsFrames": {
+            "count": 3720,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6658,
+            "p95": 16.7605,
+            "p99": 16.8394,
+            "worst": 19.686
+          }
+        },
+        "complete-seven-memory-room": {
+          "seconds": 61.8868,
+          "frames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6633,
+            "p95": 16.7616,
+            "p99": 16.8345,
+            "worst": 20.057
+          },
+          "windowsSeconds": 61.88683960000004,
+          "windowsFrames": {
+            "count": 3713,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.6633,
+            "p95": 16.7616,
+            "p99": 16.8345,
+            "worst": 20.057
+          }
+        },
+        "large-korean-codex": {
+          "seconds": 10.0169,
+          "frames": {
+            "count": 601,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.664,
+            "p95": 16.7785,
+            "p99": 16.8516,
+            "worst": 17.7397
+          },
+          "windowsSeconds": 10.016937299999991,
+          "windowsFrames": {
+            "count": 601,
+            "missing": 0,
+            "invalid": 0,
+            "p50": 16.664,
+            "p95": 16.7785,
+            "p99": 16.8516,
+            "worst": 17.7397
+          }
+        }
+      },
+      "codexCycles": 20,
+      "sourceSummarySha256": "6fd326f0105f47418af0ff7a4b55088255a27ada2a8a6a5c0d4c7c258da588d7"
+    }
+  ]
+}

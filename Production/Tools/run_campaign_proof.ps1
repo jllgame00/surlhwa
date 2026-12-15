@@ -120,6 +120,20 @@ if($Performance){
  try {$hostInfo['powerScheme']=(& powercfg /getactivescheme | Out-String).Trim();if($LASTEXITCODE -ne 0){throw 'Power scheme query failed.'}}
  catch {$hostInfo.errors+=('powerScheme: '+$_.Exception.Message)}
  $hostInfo | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputPath 'performance-host.json') -Encoding utf8
+ if($VisualRenewal){
+  # Unity can report focus at startup even when Windows kept a different window in front.
+  if(-not ('SurlhwaReview.Foreground' -as [type])){
+   Add-Type -Namespace SurlhwaReview -Name Foreground -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("user32.dll")] static extern System.IntPtr GetForegroundWindow();
+[System.Runtime.InteropServices.DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(System.IntPtr window, out uint pid);
+public static bool Matches(int player) {
+    uint pid;
+    return GetWindowThreadProcessId(GetForegroundWindow(), out pid) != 0 && pid == player;
+}
+'@
+  }
+  $ownership=Join-Path $outputPath 'foreground.csv'
+ }
 }
 & python $validator inventory (Join-Path $outputPath 'inventory.json') --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw "ACT $Act source/Player inventory failed"}
@@ -127,15 +141,31 @@ if($LASTEXITCODE -ne 0){throw "ACT $Act source/Player inventory failed"}
 $launchWindowStyle=if($Performance){'Normal'}else{'Hidden'}
 [ordered]@{startedUtc=[DateTime]::UtcNow.ToString('o');width=$width;height=$Height;act=$Act;start=$Start;fixture=$fixture;finalCandidate=[bool]$FinalCandidate;visualRenewal=[bool]$VisualRenewal;windowStyle=$launchWindowStyle;executableSha256=(Get-FileHash -LiteralPath $executablePath).Hash;arguments=$arguments;tier='Simulated production InputSystem; actual Player camera/UI rendering; NOT native OS input'}|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $outputPath 'expected-run.json') -Encoding utf8
 $quotedArguments=$arguments|ForEach-Object {'"'+($_ -replace '(\\*)"','$1$1\"' -replace '(\\+)$','$1$1')+'"'}
-$playerProcess=Start-Process -FilePath $executablePath -ArgumentList $quotedArguments -WindowStyle $launchWindowStyle -PassThru
-Write-Output "ACT $Act $fixture ${Height}p PID $($playerProcess.Id)"
-$clock=[Diagnostics.Stopwatch]::StartNew();$samples=@();$timedOut=$false
-while(-not $playerProcess.HasExited){
- $playerProcess.Refresh();if(-not $playerProcess.HasExited){$samples+=$playerProcess.WorkingSet64}
- if($clock.Elapsed.TotalSeconds -gt $TimeoutSeconds){$timedOut=$true;$playerProcess.Kill();break}
- Start-Sleep -Milliseconds 500
+$foregroundLog=$null
+try {
+ if($Performance -and $VisualRenewal){
+  # Keep one stream open. Avoid opening and closing a disk file on every working-set poll.
+  $foregroundLog=[IO.StreamWriter]::new($ownership,$false,[Text.Encoding]::ASCII)
+  $foregroundLog.WriteLine('utc,playerOwnsForeground')
+  $lastOwner=$null
+ }
+ $playerProcess=Start-Process -FilePath $executablePath -ArgumentList $quotedArguments -WindowStyle $launchWindowStyle -PassThru
+ Write-Output "ACT $Act $fixture ${Height}p PID $($playerProcess.Id)"
+ $clock=[Diagnostics.Stopwatch]::StartNew();$samples=@();$timedOut=$false
+ while(-not $playerProcess.HasExited){
+  $playerProcess.Refresh();if(-not $playerProcess.HasExited){$samples+=$playerProcess.WorkingSet64}
+  if($foregroundLog){
+   $owns=[SurlhwaReview.Foreground]::Matches($playerProcess.Id)
+   $foregroundLog.WriteLine([DateTime]::UtcNow.ToString('o')+','+$owns)
+   if($lastOwner -ne $owns){$foregroundLog.Flush();$lastOwner=$owns}
+  }
+  if($clock.Elapsed.TotalSeconds -gt $TimeoutSeconds){$timedOut=$true;$playerProcess.Kill();break}
+  Start-Sleep -Milliseconds 500
+ }
+ $playerProcess.WaitForExit()
+} finally {
+ if($foregroundLog){$foregroundLog.Dispose()}
 }
-$playerProcess.WaitForExit()
 [ordered]@{exitCode=$playerProcess.ExitCode;timedOut=$timedOut;seconds=$clock.Elapsed.TotalSeconds;maxWorkingSetBytes=($samples|Measure-Object -Maximum).Maximum}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $outputPath 'process.json') -Encoding utf8
 & python $validator verify-inventory (Join-Path $outputPath 'inventory.json') --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw 'Source/Player changed during proof; preserve this attempt as incomplete evidence.'}
