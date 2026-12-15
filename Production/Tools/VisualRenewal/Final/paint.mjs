@@ -17,13 +17,15 @@ export function mix(a,b,t) {
 }
 export function paint(group,name,pb,alpha=false) {
     const dir=resolve(root,'Renewal',group);
-    mkdirSync(dir,{recursive:true});
+    const verify=process.argv.includes('--check');
+    if(!verify) mkdirSync(dir,{recursive:true});
     const asset=resolve(dir,name+'.png'), pixels=image(pb,alpha);
     const colors=new Set(new Uint32Array(pixels.data.buffer));
     assert.ok(colors.size>1 && colors.size<=256,name+' '+colors.size);
     const buffer=encodePNG(pixels);
-    if(!existsSync(asset)||!readFileSync(asset).equals(buffer)) writeFileSync(asset,buffer);
+    if(verify) assert.ok(readFileSync(asset).equals(buffer),'Source mismatch: '+asset);
+    else if(!existsSync(asset)||!readFileSync(asset).equals(buffer)) writeFileSync(asset,buffer);
     const imported=decodePNG(readFileSync(asset));
     assert.deepEqual(Buffer.from(imported.data),Buffer.from(pixels.data));
-    console.log(name,pb.w+'x'+pb.h,colors.size,buffer.length);
+    console.log(verify ? group+'/'+name+'.png' : name,pb.w+'x'+pb.h,colors.size,buffer.length);
 }
