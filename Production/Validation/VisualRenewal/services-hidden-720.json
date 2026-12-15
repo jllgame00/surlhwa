@@ -1,0 +1,35 @@
+{
+  "run": "vr-passage-b02-720-01",
+  "reference": "rc-performance-1080-20261121-01",
+  "services": 47,
+  "traceEvents": 507,
+  "orderedActions": 373,
+  "worstIngredientErrorMl": 0.18773,
+  "spillageMl": 0,
+  "matched": "Each input and serving component equals its published amount. Ordered actions coalesce adjacent portions of the same pour or splash. Recognition, preparation, quality, fit and discoveries match.",
+  "shakeCounters": "[reversals, stable reversals]. Counts are preserved separately from the outcome.",
+  "shakeTuning": {
+    "revision": "shake_v1",
+    "howReversals": 4,
+    "qualityReversals": 8,
+    "endpoint": 0.7,
+    "minInterval": 250000,
+    "maxInterval": 1000000,
+    "stableFraction": 0.75
+  },
+  "differentShakeCounters": [
+    {
+      "slot": 13,
+      "recipe": "recipe_gin_fizz",
+      "archive": [
+        14,
+        14
+      ],
+      "measured": [
+        12,
+        11
+      ]
+    }
+  ],
+  "saveSha256": "54b26871fbd24e0236c8e845aff84fe971136536a97c65bd6ff234764d129259"
+}
