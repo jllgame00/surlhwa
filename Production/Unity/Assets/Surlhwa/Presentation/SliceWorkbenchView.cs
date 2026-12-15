@@ -35,6 +35,9 @@ namespace Surlhwa.Presentation
         private CampaignArtSet art; private GameObject rocksShell,cocktailShell,tallShell,fluteShell; private Transform floatSpoon,strainer;
         private Material bottleSurface; private string picturedIngredient;
         private LineRenderer spoonRunoff;
+        private MeshFilter tipped; private Vector3 lip; private Quaternion tip;
+        private Transform tongs; private BrewingSession actionBatch;
+        private ContainerRole actionTarget; private bool placingIce; private float actionTime;
         private MeshFilter servingIceArt,jiggerIceArt,mixingIceArt,shakerIceArt;
         private Renderer[] presentationRenderers;
         private int presentationOwnedCount=-1;
@@ -79,12 +82,13 @@ namespace Surlhwa.Presentation
             if(art.TallGlass!=null) tallShell=Shell(serving,"Authored tall glass",new Rect(-.18f,0,.36f,.66f),art.TallGlass);
             if(art.Flute!=null) fluteShell=Shell(serving,"Authored flute",new Rect(-.11f,0,.22f,.77f),art.Flute);
             foreach(var child in spoon.GetComponentsInChildren<Renderer>()) child.enabled=false;
-            Shell(spoon,"Authored stir spoon",new Rect(-.027f,-.035f,.054f,.48f),art.Spoon);
+            Shell(spoon,"Authored stir spoon",art.LiquidShader!=null ? new Rect(-.044f,-.035f,.088f,.68f) : new Rect(-.027f,-.035f,.054f,.48f),art.Spoon);
             floatSpoon=Node("Float spoon support",new Vector3(1.5f,.52f,-.06f));
-            Shell(floatSpoon,"Authored float spoon",new Rect(-.035f,-.045f,.70f,.09f),art.FloatSpoon);
+            Shell(floatSpoon,"Authored float spoon",art.LiquidShader!=null ? new Rect(-.066f,-.041f,.528f,.082f) : new Rect(-.035f,-.045f,.70f,.09f),art.FloatSpoon);
+            if(art.LiquidShader!=null) floatSpoon.localRotation=Quaternion.Euler(0,0,9);
             // Preserve a readable one-pixel metal handle when the source's narrow
             // stem falls between Point-sampled pixels at the 720p camera scale.
-            Outline(floatSpoon,new[]{new Vector3(.04f,0,-.05f),new Vector3(.62f,0,-.05f)},Mat(new Color(.68f,.72f,.70f)),false,.014f);
+            if(art.LiquidShader==null) Outline(floatSpoon,new[]{new Vector3(.04f,0,-.05f),new Vector3(.62f,0,-.05f)},Mat(new Color(.68f,.72f,.70f)),false,.014f);
             spoonRunoff=Outline(transform,new[]{Vector3.zero,Vector3.zero},liquid,false,.010f);
             spoonRunoff.gameObject.name="Accepted spoon runoff"; spoonRunoff.enabled=false;
             strainer=Node("Strainer on source",new Vector3(0,.53f,-.05f),mixing);
@@ -97,6 +101,11 @@ namespace Surlhwa.Presentation
             }
             if(art.LiquidShader!=null)
                 jiggerIceArt=Shell(jigger,"Measured cup ice",new Rect(-.06f,.25f,.12f,.10f),art.Ice).GetComponent<MeshFilter>();
+            if(art.Tongs!=null) {
+                tongs=Node("Ice tongs",Vector3.zero);
+                Shell(tongs,"Silver tongs",new Rect(-.09f,0,.18f,.44f),art.Tongs);
+                tongs.gameObject.SetActive(false);
+            }
         }
         private GameObject Shell(Transform parent,string name,Rect rect,Texture2D texture,Rect? sourcePixels=null)
         {
@@ -195,11 +204,33 @@ namespace Surlhwa.Presentation
             foreach(var a in amounts) sum+=IngredientColor(a.Key)*(float)(a.Value/total);
             sum.a=1; return sum;
         }
-        private static void FrustumFill(MeshFilter f,float bottomWidth,float topWidth,float bottom,float height,float fraction,float z=.015f)
+        private void FrustumFill(MeshFilter f,float bottomWidth,float topWidth,float bottom,float height,float fraction,float z=.015f)
         {
             float width=Mathf.Pow(Mathf.Lerp(bottomWidth*bottomWidth*bottomWidth,topWidth*topWidth*topWidth,fraction),1f/3);
             float top=bottom+height*(width-bottomWidth)/(topWidth-bottomWidth);
-            FillBand(f,bottomWidth,width,bottom,top,z);
+            if(f!=tipped) { FillBand(f,bottomWidth,width,bottom,top,z); return; }
+
+            // Preserve the projected area. The level through the lip cuts either the base or the far wall.
+            float area=(bottomWidth+width)*Mathf.Clamp(top-bottom,0,height);
+            float side=f==shakerFill ? -1 : 1;
+            lip=new Vector3(side*topWidth,bottom+height,z);
+            var heel=new Vector3(side*bottomWidth,bottom,z);
+            Vector3 other;
+            var m=f.sharedMesh; m.Clear();
+            if(area<bottomWidth*height) {
+                other=new Vector3(side*(bottomWidth-2*area/height),bottom,z);
+                m.vertices=new[]{other,lip,heel};
+                m.uv=new[]{Vector2.up,Vector2.one,new Vector2(.5f,0)};
+                m.triangles=new[]{0,1,2};
+            } else {
+                float drop=Mathf.Max(0,((bottomWidth+topWidth)*height-area)/topWidth);
+                other=new Vector3(-side*Mathf.Lerp(topWidth,bottomWidth,drop/height),lip.y-drop,z);
+                m.vertices=new[]{new Vector3(-heel.x,bottom,z),other,lip,heel};
+                m.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
+                m.triangles=new[]{0,1,2,0,2,3};
+            }
+            m.RecalculateBounds();
+            tip=Quaternion.Euler(0,0,-side*Mathf.Atan2(lip.y-other.y,Mathf.Abs(lip.x-other.x))*Mathf.Rad2Deg);
         }
         private static void FillBand(MeshFilter f,float bottomWidth,float width,float bottom,float top,float z)
         {
@@ -208,7 +239,13 @@ namespace Surlhwa.Presentation
             m.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
             m.triangles=new[]{0,1,2,0,2,3}; m.RecalculateBounds();
         }
-        public void Refresh(BrewingSession brew,SliceInputAdapter adapter,float seconds,ServiceSnapshot served=null)
+        public void ShowAction(string command,ContainerRole target,BrewingSession batch)
+        {
+            placingIce=command=="ice";
+            actionBatch=tongs!=null && (placingIce || command=="gentle") ? batch : null;
+            actionTarget=target; actionTime=0;
+        }
+        public void Refresh(BrewingSession brew,SliceInputAdapter adapter,float seconds,ServiceSnapshot served=null,bool canInteract=true)
         {
             if(!initialized) return;
             if(ExtendedTools && shaker==null) BuildExtendedTools();
@@ -219,8 +256,13 @@ namespace Surlhwa.Presentation
             }
             foreach(var d in depth) d.gameObject.SetActive(!FlatTools);
             var zero=brew==null;
-            if(brew!=lastBrew || served!=lastServed || lastRevision!=(brew?.Revision ?? -1) || lastGlass!=ServingProfile)
+            bool renewed=art?.LiquidShader!=null;
+            string tool=adapter?.ActiveTool;
+            var source=!renewed ? null : tool=="transfer" || tool=="float" ? jiggerFill :
+                tool=="strain" ? mixingFill : tool=="shaker_transfer" || tool=="shaker_strain" ? shakerFill : null;
+            if(brew!=lastBrew || served!=lastServed || lastRevision!=(brew?.Revision ?? -1) || lastGlass!=ServingProfile || source!=tipped)
             {
+                tipped=source;
                 lastBrew=brew; lastServed=served;
                 lastRevision=brew?.Revision ?? -1; lastGlass=ServingProfile;
                 decimal j=brew?.Container(ContainerRole.Jigger).TotalMl ?? 0,m=brew?.Container(ContainerRole.Mixing).TotalMl ?? 0;
@@ -265,21 +307,40 @@ namespace Surlhwa.Presentation
                 if(!zero) { jiggerFill.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(brew.Container(ContainerRole.Jigger))); mixingFill.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(brew.Container(ContainerRole.Mixing))); servingFill.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(brew.Container(ContainerRole.Serving))); }
                 else if(served!=null) servingFill.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(served.Amounts,served.TotalMl));
             }
-            string tool=adapter?.ActiveTool; bottle.localRotation=Quaternion.Euler(0,0,tool=="pour" || tool=="splash" ? -45 : 0);
+            bottle.localRotation=Quaternion.Euler(0,0,tool=="pour" || tool=="splash" ? -45 : 0);
             if(art!=null) {
                 rocksShell.SetActive(ServingProfile==0); cocktailShell.SetActive(ServingProfile==1);
                 if(tallShell!=null) tallShell.SetActive(ServingProfile==2); if(fluteShell!=null) fluteShell.SetActive(ServingProfile==3);
                 floatSpoon.gameObject.SetActive(tool=="float"); strainer.gameObject.SetActive(tool=="strain" || tool=="shaker_strain");
                 strainer.SetParent(tool=="shaker_strain" ? shaker : mixing,false); strainer.localPosition=new Vector3(0,.53f,-.05f);
-                floatSpoon.localPosition=new Vector3(1.5f,.51f+(ServingProfile==2 ? .12f : ServingProfile==3 ? .22f : 0)+(adapter?.FloatHeight ?? 0)*.25f,-.06f);
+                float support=renewed ? ServingFillBottom+BowlHeight+.071f : .51f+(ServingProfile==2 ? .12f : ServingProfile==3 ? .22f : 0);
+                floatSpoon.localPosition=new Vector3(1.5f,support+(adapter?.FloatHeight ?? 0)*.25f,-.06f);
                 // Put the tilted source mouth just above the supported spoon. The adapter
                 // still owns height/flow; visual placement never delivers any liquid.
-                jigger.localPosition=tool=="float" ? floatSpoon.localPosition+new Vector3(-.319f,-.144f,-.02f) : Vector3.zero;
+                jigger.localPosition=!renewed && tool=="float" ? floatSpoon.localPosition+new Vector3(-.319f,-.144f,-.02f) : Vector3.zero;
             }
             jigger.localRotation=Quaternion.Euler(0,0,tool=="transfer" || tool=="float" ? -55 : 0); mixing.localRotation=Quaternion.Euler(0,0,tool=="strain" ? -55 : 0);
             if(shaker!=null) { shaker.localRotation=Quaternion.Euler(0,0,tool=="shake" ? adapter.ShakePosition*25 : tool=="shaker_transfer" || tool=="shaker_strain" ? -55 : 0); shaker.localPosition=new Vector3(2.2f+(tool=="shake" ? adapter.ShakePosition*.12f : 0),0,0); }
             spoon.localRotation=Quaternion.Euler(0,0,adapter?.SpoonAngle ?? 0); spoon.gameObject.SetActive(tool=="stir"); hand.gameObject.SetActive(tool!=null);
             Transform grip=tool=="pour" || tool=="splash" ? bottle : tool=="transfer" || tool=="float" ? jigger : tool=="strain" ? mixing : tool=="shake" || tool=="shaker_transfer" || tool=="shaker_strain" ? shaker : spoon;
+            stream.enabled=adapter!=null && adapter.AcceptedLiquidThisStep;
+            if(renewed) {
+                bottle.localPosition=new Vector3(-1.20f,.02f,0);
+                mixing.localPosition=new Vector3(.75f,0,0);
+                spoon.localPosition=new Vector3(.75f,.4f,-.04f);
+                spoon.localRotation=Quaternion.identity;
+                if(tool=="stir") {
+                    float phase=adapter.SpoonAngle*Mathf.Deg2Rad;
+                    float y=Mathf.Clamp(mixingFill.sharedMesh.bounds.max.y-.07f,.106f,.26f);
+                    spoon.localPosition=new Vector3(.75f+.115f*Mathf.Cos(phase),y+.032f*Mathf.Sin(phase),-.025f);
+                    spoon.localRotation=Quaternion.Euler(0,0,-7*Mathf.Cos(phase));
+                } else if(tool=="shake") {
+                    float x=adapter.ShakePosition;
+                    var centre=new Vector3(2.2f+.20f*x,.56f+.074f*x,-.10f);
+                    shaker.localPosition=centre-shaker.localRotation*new Vector3(0,.31f,0);
+                }
+                else if(grip==bottle || tipped!=null) AimPour(adapter,grip,Receiver(tool,adapter.Target));
+            }
             string handTool=tool;
             if(art!=null && art.RefineToolMotion && tool==null && releasedGrip!=null && releasedTool==adapter?.ReleasedTool && returnElapsed<.10f) {
                 returnElapsed=Mathf.Min(.10f,returnElapsed+Mathf.Max(0,seconds));
@@ -288,20 +349,77 @@ namespace Surlhwa.Presentation
                 releasedGrip.localRotation=Quaternion.Slerp(releaseRotation,releasedGrip.localRotation,t);
                 if(returnElapsed<.10f) { grip=releasedGrip; handTool=releasedTool; hand.gameObject.SetActive(true); if(grip==spoon) spoon.gameObject.SetActive(true); }
             } else if(tool==null) { releasedGrip=null; releasedTool=null; }
-            if(handTool!=null) { hand.position=grip.TransformPoint(handTool=="stir" ? new Vector3(art!=null ? 0 : .12f,.32f,-.05f) : new Vector3(.08f,.27f,-.05f)); hand.rotation=grip.rotation; }
+            if(handTool!=null) {
+                var contact=handTool=="stir" ? new Vector3(renewed ? .04f : art!=null ? 0 : .12f,renewed ? .54f : .32f,-.05f) : new Vector3(.08f,.27f,-.05f);
+                if(renewed && grip!=spoon) contact=grip==jigger ? new Vector3(.012f,.16f,-.07f) : new Vector3(grip==shaker ? -.065f : .055f,.23f,-.07f);
+                hand.position=grip.TransformPoint(contact);
+                hand.rotation=renewed ? Quaternion.Slerp(transform.rotation,grip.rotation,.42f) : grip.rotation;
+            }
             if(tool!=null) { releasedGrip=grip; releasedTool=tool; releasePosition=grip.localPosition; releaseRotation=grip.localRotation; returnElapsed=0; }
-            stream.enabled=adapter!=null && adapter.AcceptedLiquidThisStep;
-            if(stream.enabled) { float mouth=tool=="pour" || tool=="splash" ? .67f : tool=="transfer" || tool=="float" ? .39f : .55f; stream.SetPosition(0,transform.InverseTransformPoint(grip.TransformPoint(new Vector3(0,mouth,-.02f)))); Transform target=tool=="strain" || tool=="float" || tool=="shaker_transfer" || tool=="shaker_strain" ? serving : tool=="transfer" && (!ExtendedTools || adapter.Target==ContainerRole.Jigger) ? mixing : adapter.Target==ContainerRole.Jigger ? jigger : adapter.Target==ContainerRole.Mixing ? mixing : adapter.Target==ContainerRole.Shaker ? shaker : serving; float targetHeight=target==serving && ServingProfile>=2 ? ServingFillBottom+BowlHeight*.5f : .26f; stream.SetPosition(1,target.localPosition+new Vector3(0,targetHeight,-.02f)); }
+            if(tongs!=null) {
+                if(!canInteract || adapter==null || !adapter.isActiveAndEnabled || tool!=null || brew!=actionBatch) actionBatch=null;
+                tongs.gameObject.SetActive(actionBatch!=null && placingIce);
+                if(actionBatch!=null) ShowContact(seconds);
+            }
+            if(stream.enabled && !renewed) {
+                float mouth=grip==bottle ? .67f : grip==jigger ? .39f : .55f;
+                stream.SetPosition(0,transform.InverseTransformPoint(grip.TransformPoint(new Vector3(0,mouth,-.02f))));
+                var target=Receiver(tool,adapter.Target);
+                float targetHeight=target==serving && ServingProfile>=2 ? ServingFillBottom+BowlHeight*.5f : .26f;
+                stream.SetPosition(1,target.localPosition+new Vector3(0,targetHeight,-.02f));
+            }
             if(spoonRunoff!=null) {
                 spoonRunoff.enabled=stream.enabled && tool=="float";
                 if(spoonRunoff.enabled) {
                     Vector3 contact=floatSpoon.localPosition;
-                    float fraction=(float)(ServingFillMl/180m);
-                    float surface=CocktailGlass ? ServingFillBottom+BowlHeight*Mathf.Pow(fraction,1f/3) : ServingFillBottom+BowlHeight*(Mathf.Pow(Mathf.Lerp(Mathf.Pow(RocksBottomWidth,3),Mathf.Pow(RocksTopWidth,3),fraction),1f/3)-RocksBottomWidth)/(RocksTopWidth-RocksBottomWidth);
+                    float surface=servingFill.sharedMesh.bounds.max.y;
                     stream.SetPosition(1,contact); spoonRunoff.SetPosition(0,contact);
                     spoonRunoff.SetPosition(1,serving.localPosition+new Vector3(0,surface,-.03f));
                 }
             }
+        }
+        private Transform Receiver(string tool,ContainerRole role)
+        {
+            if(tool=="strain" || tool=="float" || tool=="shaker_transfer" || tool=="shaker_strain") return serving;
+            if(tool=="transfer" && (!ExtendedTools || role==ContainerRole.Jigger)) return mixing;
+            return role==ContainerRole.Jigger ? jigger : role==ContainerRole.Mixing ? mixing : role==ContainerRole.Shaker ? shaker : serving;
+        }
+        private float Rim(Transform target) => target==serving ? ServingFillBottom+BowlHeight : target==jigger ? .37f : target==mixing ? .53f : .515f;
+        private void ShowContact(float seconds)
+        {
+            float t=actionTime;
+            var target=placingIce ? Receiver("ice",actionTarget) : serving;
+            var tool=placingIce ? tongs : spoon;
+            float x=placingIce ? .17f*t*t : .045f*Mathf.Sin(2*Mathf.PI*t);
+            float y=placingIce ? Rim(target)-.05f+.23f*t*t :
+                Mathf.Max(ServingFillBottom+.024f,servingFill.sharedMesh.bounds.max.y-.067f)+.09f*t*t;
+            tool.localPosition=target.localPosition+new Vector3(x,y,-.08f);
+            tool.localRotation=Quaternion.Euler(0,0,placingIce ? -27-12*t : -9-75*x);
+            tool.gameObject.SetActive(true);
+            hand.position=tool.TransformPoint(.04f,placingIce ? .34f : .55f,-.06f);
+            hand.rotation=tool.rotation; hand.gameObject.SetActive(true);
+            actionTime+=Mathf.Max(0,seconds)/(placingIce ? .19f : .38f);
+            if(actionTime>=1) actionBatch=null;
+        }
+        private void AimPour(SliceInputAdapter input,Transform grip,Transform target)
+        {
+            var fill=target==jigger ? jiggerFill : target==mixing ? mixingFill : target==shaker ? shakerFill : servingFill;
+            bool fromBottle=grip==bottle;
+            int side=fromBottle ? (target==jigger || target==mixing ? -1 : 1) : grip==shaker ? -1 : 1;
+            var mouth=fromBottle ? new Vector3(0,.67f,-.04f) : lip;
+            if(!fromBottle) grip.localRotation=tip;
+            else if(!stream.enabled && releasedGrip==bottle && returnElapsed==0) grip.localRotation=releaseRotation;
+            else grip.localRotation=Quaternion.Euler(0,0,-side*(stream.enabled ? 108 : 45));
+            var offset=grip.localRotation*mouth;
+            var aim=input.ActiveTool=="float" ? floatSpoon.localPosition : target.localPosition+Vector3.up*Rim(target);
+            var start=aim+new Vector3(-side*.035f,.14f+Mathf.Max(0,offset.y),-.14f);
+            grip.localPosition=start-offset;
+            if(!stream.enabled) return;
+            Color color=fromBottle ? IngredientColor(input.SelectedIngredient) : tipped.GetComponent<Renderer>().sharedMaterial.GetColor("_BaseColor");
+            if(color.a>0) liquid.SetColor("_BaseColor",Color.Lerp(color,new Color(1,.9f,.73f),.32f));
+            stream.widthMultiplier=input.Fine || input.ActiveTool=="float" ? .012f : .017f;
+            stream.SetPosition(0,start);
+            stream.SetPosition(1,target.localPosition+new Vector3(0,fill.sharedMesh.bounds.max.y,-.057f));
         }
         private void BuildExtendedTools()
         {
@@ -365,7 +483,7 @@ namespace Surlhwa.Presentation
                 material.SetColor("_BaseColor",below);
             }
         }
-        private void OnDisable() { releasedGrip=null; releasedTool=null; if(hand!=null) hand.gameObject.SetActive(false); if(stream!=null) stream.enabled=false; if(spoonRunoff!=null) spoonRunoff.enabled=false; }
+        private void OnDisable() { releasedGrip=null; releasedTool=null; actionBatch=null; if(tongs!=null) tongs.gameObject.SetActive(false); if(spoon!=null) spoon.gameObject.SetActive(false); if(hand!=null) hand.gameObject.SetActive(false); if(stream!=null) stream.enabled=false; if(spoonRunoff!=null) spoonRunoff.enabled=false; }
         private void OnDestroy() { foreach(var o in owned) if(o!=null) { if(UnityEngine.Application.isPlaying) Destroy(o); else DestroyImmediate(o); } }
     }
 }

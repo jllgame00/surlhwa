@@ -62,6 +62,7 @@ namespace Surlhwa.Presentation
                 Workbench=work.AddComponent<SliceWorkbenchView>(); Workbench.Initialize(Art!=null ? Art.Grip : Grip); Workbench.ExtendedTools=true;
                 if(Art!=null) { Workbench.ApplyArt(Art); gameObject.AddComponent<CampaignCharacterArt>().Initialize(this); }
                 Audio=gameObject.AddComponent<CampaignAudio>(); Audio.Initialize(this); Input.AcceptedCue+=Audio.Cue;
+                Input.AcceptedCue+=command=>Workbench.ShowAction(command,Input.Target,Session.Brew);
                 Ui=gameObject.AddComponent<CampaignUi>(); Ui.Initialize(this,Font); Memory=gameObject.AddComponent<CampaignMemoryView>(); Memory.RefineSurfaces=Art!=null && Art.RefineMemorySurfaces;
                 seatPosition=Ordinary!=null ? Ordinary.transform.position : new Vector3(-.72f,0,-2);
                 Cast=GetComponent<CampaignCastView>() ?? gameObject.AddComponent<CampaignCastView>(); Cast.Initialize(this,seatPosition); Cast.Hide();
@@ -180,7 +181,7 @@ namespace Surlhwa.Presentation
                 Input.ZestAvailable=Session.State.SlotIndex>=17 && Content.Catalog.Recipes.Values.Any(r=>r.RequiredGarnish=="orange_zest");
                 Input.ShakerStrainAvailable=Content.ActAt(Session.State.SlotIndex)>=4;
                 Input.Step(Time.unscaledDeltaTime); AnimateGuest();
-                Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,PresentedService); Audio.Refresh(Input,Session.CanInteract);
+                Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,PresentedService,Session.CanInteract); Audio.Refresh(Input,Session.CanInteract);
                 Ui.Refresh(); Memory.Refresh(Session.State,seatPosition); await Session.TickAsync(Math.Min(Time.unscaledDeltaTime,.25f));
             }
             else { Cast?.Hide(); Workbench.Refresh(null,null,0); Audio.Refresh(Input,false); Memory.Refresh(null,seatPosition); Ui.Refresh(); }

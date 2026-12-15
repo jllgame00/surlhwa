@@ -1,0 +1,164 @@
+{
+  "scope": "Existing separate Phase 4D Windows Player validated in 4E. Original tools and OS pointer input.",
+  "buildSHA256": {
+    "Surlhwa.Prototype.dll": "32f6b79540ba586f7f3ddda800038ccf85fc2d8b38a9d866e9e9c8d93ba34afe",
+    "level0": "32031ed15a7274052f6c86d4b841b5c30e999a8c959281b47ae977be29952741",
+    "resources.assets": "528cd4ff12cad08d88f09d63cd59bc7ff2f0a1c11fca73227f922671944c33ef"
+  },
+  "totalMoves": 3131,
+  "routes": [
+    {
+      "route": "os-free-1920",
+      "moves": 133,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "90642ba93f295a8602573a162cfa27ebdaba9f68a4ac329d2b4013ccc780bcb1",
+      "drinks": [
+        {
+          "serving": 30.084104537963867,
+          "recipe": "",
+          "how": "NotEvaluable",
+          "quality": false,
+          "garnish": "cherry",
+          "servingIce": true,
+          "measuredMl": {
+            "green_chartreuse": 24.333755493164062,
+            "soda_water": 5.750349044799805
+          }
+        },
+        {
+          "serving": 14.750539779663086,
+          "recipe": "",
+          "how": "NotEvaluable",
+          "quality": false,
+          "garnish": "orange_slice",
+          "servingIce": false,
+          "measuredMl": {
+            "vodka": 8.916999816894531,
+            "fresh_lime_juice": 5.833539962768555
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-gin_fizz-1920",
+      "moves": 513,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "e36502edb1ae7a7ddadc9419eaaa3dc48b1be2aad1d11c53258c9ee2260a7f52",
+      "drinks": [
+        {
+          "serving": 99.93701171875,
+          "recipe": "recipe_gin_fizz",
+          "how": "Good",
+          "quality": true,
+          "garnish": "",
+          "servingIce": false,
+          "measuredMl": {
+            "gin": 44.918880462646484,
+            "lemon_juice": 29.92729949951172,
+            "simple_syrup": 10.002229690551758,
+            "soda_water": 15.088600158691406
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-manhattan-1280",
+      "moves": 1664,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "24eef02842c4093528ba1a0f7662c53940958d58934274855e9bd884f9054f42",
+      "drinks": [
+        {
+          "serving": 70.84635162353516,
+          "recipe": "recipe_manhattan",
+          "how": "Good",
+          "quality": true,
+          "garnish": "cherry",
+          "servingIce": false,
+          "measuredMl": {
+            "rye_whiskey": 49.92713165283203,
+            "sweet_red_vermouth": 19.919225692749023,
+            "angostura_bitters": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-manwol-1920",
+      "moves": 118,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "2dfe88cee3f38b8dc7c05e3667231d16b590f1f870c5f8a65a6ac2b3d7882235",
+      "drinks": [
+        {
+          "serving": 117.92851257324219,
+          "recipe": "recipe_manwol",
+          "how": "Good",
+          "quality": true,
+          "garnish": "",
+          "servingIce": false,
+          "measuredMl": {
+            "vodka": 58.920196533203125,
+            "coffee_liqueur": 29.500825881958008,
+            "cream": 29.507495880126953
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-manwol-high_float-1920",
+      "moves": 120,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "09a241db7e2983a7e74ed96a95aeb38e4cccc7b6393b8c31d12ed270443c8044",
+      "drinks": [
+        {
+          "serving": 118.00927734375,
+          "recipe": "recipe_manwol",
+          "how": "Good",
+          "quality": false,
+          "garnish": "",
+          "servingIce": false,
+          "measuredMl": {
+            "vodka": 58.91920852661133,
+            "coffee_liqueur": 29.503530502319336,
+            "cream": 29.58653450012207
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-negroni-1280",
+      "moves": 522,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "79c24d19f2cd10354e6b11860c260676667fe10171dc35040c25d7f39747c110",
+      "drinks": [
+        {
+          "serving": 89.70784759521484,
+          "recipe": "recipe_negroni",
+          "how": "Good",
+          "quality": true,
+          "garnish": "orange_slice",
+          "servingIce": true,
+          "measuredMl": {
+            "gin": 29.833969116210938,
+            "campari": 29.868934631347656,
+            "sweet_red_vermouth": 30.004945755004883
+          }
+        }
+      ]
+    },
+    {
+      "route": "os-recovery-1280",
+      "moves": 61,
+      "guardFailures": 0,
+      "status": "PASS",
+      "eventSHA256": "e5c100768e686a8735540a719eb51a4da79129d3d1be087d0b5d05c11820791f",
+      "drinks": [],
+      "keptMl": 3.8333349227905273
+    }
+  ]
+}

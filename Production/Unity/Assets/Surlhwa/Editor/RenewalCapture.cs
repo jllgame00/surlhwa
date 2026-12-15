@@ -8,6 +8,8 @@ using Surlhwa.Presentation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Object=UnityEngine.Object;
@@ -267,6 +269,56 @@ namespace Surlhwa.Editor
                 if(layers.Count!=3 || layers.Skip(1).Any(x=>x.LowerBoundaryGood==high)) throw new InvalidDataException("Float boundaries");
                 Present(high ? "float-high" : "float-low");
             }
+            Clear(); b=session.Brew;
+            // Separate input samples from the 42 matched volume records.
+            void Grip(string name,string node,bool active=true)
+            {
+                int revision=b.Revision;
+                view.Refresh(b,input,.06f,null,session.CanInteract);
+                view.SetPresentationVisibility(true,false);
+                var actual=view.transform.Find(node);
+                if(b.Revision!=revision || actual==null || actual.gameObject.activeInHierarchy!=active ||
+                    view.transform.Find("2D grip").gameObject.activeInHierarchy!=active)
+                    throw new InvalidDataException("Contact "+name);
+                Capture(owner,name,new Rect(512,310,512,210));
+            }
+            var pointer=InputSystem.AddDevice<Mouse>();
+            void Move(Vector2 p) {
+                InputSystem.QueueStateEvent(pointer,new MouseState {position=p});
+                InputSystem.Update();
+            }
+            try {
+                input.SelectTarget(ContainerRole.Mixing);
+                b.Pour("rye_whiskey",ContainerRole.Mixing,57); input.Command("ice");
+                Grip("placing-ice","Ice tongs"); Grip("lifting-tongs","Ice tongs");
+                Vector2 origin=owner.Camera.WorldToScreenPoint(view.MixingCenter);
+                float r=Screen.height/(2*owner.Camera.orthographicSize)*.25f;
+                for(int i=0;i<=24;i++) {
+                    float a=i*Mathf.PI/12;
+                    Move(origin+r*new Vector2(Mathf.Cos(a),Mathf.Sin(a)));
+                    if(i==0) input.Begin("stir");
+                    input.Step(.09);
+                    if(i%6==0) Grip("stir-"+i,"Spoon grip");
+                }
+                if(b.StirAcceptedDegrees<330) throw new InvalidDataException("Stir path");
+                input.Release(); view.Refresh(b,input,.12f);
+                b.Pour("gin",ContainerRole.Shaker,65); b.AddIce(ContainerRole.Shaker); b.SetShakerClosed(true);
+                for(int n=0;n<=4;n++) {
+                    Move(new Vector2(Screen.width*(.4f+(n%2)*.2f),Screen.height*.5f));
+                    if(n==0) input.Begin("shake");
+                    input.Step(.25);
+                    if(n<2) Grip("shake-"+n,"Shaker 300 ml/Closed lid");
+                }
+                input.Release(); view.Refresh(b,input,.12f);
+                b.Pour("coffee_liqueur",ContainerRole.Serving,43);
+                input.Command("gentle"); Grip("gentle","Spoon grip");
+                b.Pour("cream",ContainerRole.Jigger,21);
+                Move(new Vector2(.45f*Screen.width,.38f*Screen.height)); input.Begin("float"); input.Step(.1);
+                if(!input.AcceptedLiquidThisStep) throw new InvalidDataException("Float contact");
+                Grip("float-contact","Float spoon support");
+                input.Release(); view.Refresh(b,input,.12f);
+                Grip("float-release","Float spoon support",false);
+            } finally { InputSystem.RemoveDevice(pointer); }
             Clear();
         }
 

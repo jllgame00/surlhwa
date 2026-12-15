@@ -50,17 +50,32 @@ for(const height of [720,1080]) {
         }
     }
     save(glasses,'glass');
-    const tools=board(1088,782);
+    const tools=board(1088,1144);
     for(const [i,run] of [ref,current].entries()) {
         const x=22+532*i;
         write(tools,x,20,['ORIGINAL','RENEWED'][i]+'   /   '+height+'P    1:1');
         for(const [j,label] of ['held-pour','held-transfer','closed','held-strain','held-shaker_strain','iced'].entries()) {
-            const y=52+j*120;
-            blit(tools,crop(photo(run,label),0,48*s,512*s,112*s),x*s,y*s);
+            const y=52+j*180;
+            blit(tools,photo(run,label),x*s,y*s);
         }
     }
     save(tools,'tools');
     if(process.argv[4]) {
+        const gesture=board(872,624);
+        const actions=[
+            ['placing-ice','ICE',180],['stir-12','STIR',180],['stir-0','STIR',180],['gentle','GENTLE',238],
+            ['shake-0','SHAKE',290],['shake-1','SHAKE',290],['float-contact','FLOAT',238],['float-release','RELEASE',238]];
+        for(const [i,[name,label,left]] of actions.entries()) {
+            const x=20+i%4*210,y=18+Math.floor(i/4)*194;
+            write(gesture,x,y,label,memory[5]);
+            blit(gesture,crop(photo(current,name),left*s,24*s,198*s,160*s),x*s,(y+24)*s);
+        }
+        write(gesture,20,408,'CONTACT    /    '+height+'P    1:1');
+        for(const [i,name] of ['held-strain','held-shaker_strain','held-transfer','held-pour'].entries()) {
+            const x=20+i*210,left=[216,252,158,116][i];
+            blit(gesture,crop(photo(current,name),left*s,0,198*s,170*s),x*s,434*s);
+        }
+        save(gesture,'contact');
         function changed(a,b,check) {
             let n=0;
             for(let i=0;i<a.data.length;i+=4) {

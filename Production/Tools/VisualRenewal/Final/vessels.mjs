@@ -121,8 +121,8 @@ strainer.rect(15,26,6,10,edge); strainer.rect(16,28,3,8,memory[4]);
 strainer.rect(1,14,33,3,steel[2]); strainer.hline(2,32,14,lit);
 save('Strainer',strainer);
 const spoon=surface(8,52);
-spoon.rect(3,1,3,46,edge);spoon.vline(4,3,44,lit);
-for(let y=8;y<39;y+=4)spoon.line(3,y+1,5,y,steel[5]);
+spoon.rect(2,1,4,46,edge);spoon.vline(3,3,44,snow);spoon.vline(4,3,44,steel[3]);
+for(let y=8;y<39;y+=5)spoon.line(3,y+1,4,y,steel[5]);
 spoon.ellipse(4,3,2,3,gold);spoon.ellipse(4,46,3.5,5,shade);spoon.ellipse(3.5,45,2.4,4,lit);
 spoon.rect(2,44,2,3,snow);save('Spoon',spoon);
 const back=surface(72,10);
@@ -145,6 +145,21 @@ function cube(x,y,k) {
 }
 cube(9,9,1);cube(23,8,-1);cube(16,16,1);
 save('Ice',ice);
+const tongs=surface(18,44);
+for(const side of [-1,1]) {
+    const x=side===1?9:8;
+    for(let y=2;y<42;y++) {
+        const a=y<7 ? (y-2)*.75 : y<35 ? 3.75+(y-7)*.093 : 6.4-(y-35)*.68;
+        const j=x+side*Math.round(a);
+        tongs.rect(j-1,y,3,1,edge);
+        tongs.put(j,y,side<0 ? lit : steel[3]);
+        if(y>33) tongs.put(j-side,y,y%2 ? gold : steel[3]);
+    }
+}
+tongs.ellipse(8.5,4,4,4,shade); tongs.ellipse(8.5,4,3,3,gold);
+tongs.rect(7,3,3,2,steel[1]);tongs.hline(7,10,1,snow);
+tongs.vline(4,9,16,snow);tongs.vline(14,18,23,lit);
+save('Tongs',tongs);
 const orange=surface(18,18);
 orange.disc(9,9,8.9,0x753827);orange.disc(9,9,8,0xd66d27);
 orange.disc(9,9,6.8,0xffda90);orange.disc(9,9,6,0xe98e32);
