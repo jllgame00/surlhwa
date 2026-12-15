@@ -133,3 +133,31 @@ PD01–PD11 row: all remain HUMAN_SIGNOFF_REQUIRED for the single Gate 3 ruling.
 Native keyboard/full held-tool coverage, isolated performance hitches and exact
 contact-timing limitations are separately identified as VALIDATION_DEBT; they
 are not hidden in aesthetic debt. No subjective approval is inferred.
+
+## 2026-12-15 · V1–V6 Visual Renewal, Windows B02
+
+The [offline owner review](review-visual-renewal.html#review) and
+[debt ledger](VisualRenewal/REVIEW.md) cover the current Q1 campaign. The
+[package manifest](Manifests/visual-renewal-bundle.json) identifies the exact
+private Windows build and ZIP. All PD01–PD11 decisions remain
+**HUMAN_SIGNOFF_REQUIRED**.
+
+| Area | Evidence for the owner |
+| --- | --- |
+| PD01–02 · Reading and interaction | Compare [the Prince’s choice](review-visual-renewal.html#choice), [the clue](review-visual-renewal.html#partial), [the late shelf](review-visual-renewal.html#third) and [two-guest feedback](review-visual-renewal.html#result). Try large text, high contrast, closing a panel and returning to the same line. |
+| PD03–04 · Room and winter | Follow [the path to the empty chair](review-visual-renewal.html#reserved). Compare the seven [earned objects](review-visual-renewal.html#receipts) and the two histories after Continue in the play guide. |
+| PD05–06 · Cast | Use [the registered walk](review-visual-renewal.html#footing) and [the paired arrival](review-visual-renewal.html#together). Existing character masters, bindings and seated Prince remain. No generated cast candidates were used. |
+| PD07–09 · Sound and music | Compare [footsteps](review-visual-renewal.html#foley), listen [during service](review-visual-renewal.html#twodrinks), then leave time for [the ending cue](review-visual-renewal.html#coda). |
+| PD10–11 · Service | Inspect [measured levels](review-visual-renewal.html#glass), [contact](review-visual-renewal.html#contact), [low and high Float](review-visual-renewal.html#float) and [partial transfers](review-visual-renewal.html#measure). The standalone prototype clip is labelled separately. |
+
+**VALIDATION_DEBT** includes physical keyboard and wider native gesture coverage,
+frame-time outliers, minimum hardware, probe-free shipping performance and the
+limits of the sampled films. Automated Tab produced no Unity key observation.
+The Player’s own controls, a bounded Windows pointer exercise and native save
+reopens have separate evidence. The simulated full campaigns do not certify a
+physical keyboard. The [record](VisualRenewal/REVIEW.md) also retains the
+different Gin Fizz shake count in the hidden run and the excluded timing runs.
+
+**DEFERRED_PRESENTATION** covers further adjustments after the owner's
+playthrough. **OUT_OF_SCOPE** includes promoting the separate 4D/4E workbench,
+replacing character art, new campaign content and public distribution.

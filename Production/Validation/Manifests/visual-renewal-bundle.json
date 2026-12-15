@@ -1,0 +1,45 @@
+{
+  "status": "VISUAL_RENEWAL_V1_V6_READY_FOR_OWNER_REVIEW",
+  "date": "2026-12-15",
+  "reviewCommit": "a5a055d49f45183c8e6bc6a98c14b2ffbbda2fc4",
+  "archive": "Builds/SURLHWA-Visual-Renewal-Windows.zip",
+  "sha256": "eddb5efd09d24e5e3d9e3aa12382f8f47d810ce9eb5939ea41465a6acc199105",
+  "compressedBytes": 129474607,
+  "uncompressedBytes": 237224058,
+  "entryCount": 368,
+  "runtime": {
+    "buildGuid": "ae8711f97ca24077948145a463c572f8",
+    "development": true,
+    "unity": "6000.3.7f1",
+    "scene": "Assets/Surlhwa/Scenes/Bar_Q1_Final.unity",
+    "files": 178,
+    "bytes": 175707411
+  },
+  "review": {
+    "files": 190,
+    "bytes": 61516647,
+    "media": 162,
+    "windowsFrames": 98,
+    "verifiedLocalTargets": 189
+  },
+  "checks": {
+    "editor": 940,
+    "tooling": 184,
+    "campaign720": 2790,
+    "campaign1080": 2790,
+    "alternateFinish": 601,
+    "protectedLocalFilesUnchanged": 414,
+    "packageEntriesVerifiedByPython": 368,
+    "packageEntriesVerifiedByDotNet": 368
+  },
+  "selectedEntrySha256": {
+    "Play-Visual-Renewal.cmd": "364b4bcba60fd3837bb80c298ebdf7735b5de97056847e59a6c2f19d4c4c63fa",
+    "review-visual-renewal.html": "1dfe95dbac29b2906f606d1929f8f5668b17adb149846e9a11c4bb72140e0263",
+    "VisualRenewal/REVIEW.md": "41882a778462b08e7db9b233959ccac62edb6b71d9013c27e0c6384b58d164cd",
+    "VisualRenewal/Build.json": "2058ad57bbdb32da40a556514de216f0f44d469804ecb9baa4127c30e1663f1d",
+    "VisualRenewal/Regression.json": "4a9689d481383d496603683ea4cba20de761bdc5e33a1b0daa311b386c443e53",
+    "VisualRenewal/Windows.json": "3ebc4b496e61e84ef3c19198e548256339006216296bfb485c79c64c64288119",
+    "VisualRenewal/performance.json": "9f964137041cac68873d552d78a15fefe648ae72b999647fb9371521eb898fad",
+    "VisualRenewal/provenance.csv": "2c2d301eab7d3c69804ee02249b9b163569c3d0571b33d22ad20e362aef7e777"
+  }
+}

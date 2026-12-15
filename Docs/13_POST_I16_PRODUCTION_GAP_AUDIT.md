@@ -3118,3 +3118,57 @@ No push was performed in this phase. The local origin reflog records the baselin
 `983b7b3` as pushed on November 11; the earlier never-pushed summary was stale.
 The new documentation checkpoint remains local. No reset/clean/stash/restore or
 historical-evidence replacement was used.
+
+## 2026-12-15 · Production V1–V6 visual renewal
+
+`VISUAL_RENEWAL_V1_V6_READY_FOR_OWNER_REVIEW`
+
+This ruling applies to the Production checkout and the Q1 Windows review.
+The [handoff](../Production/Planning/VisualRenewal/V1_V6_RESUME.md) records
+the individual commits, rejected iterations, evidence and reproduction steps.
+Use the [owner guide](../Production/Validation/review-visual-renewal.html#review),
+[review ledger](../Production/Validation/VisualRenewal/REVIEW.md) and
+[bundle identity](../Production/Validation/Manifests/visual-renewal-bundle.json)
+together. The earlier RC evidence is unchanged.
+
+**PASS** for the following measured prerequisites.
+
+* The final scene keeps its camera, transforms, service route and contacts.
+  The serialized difference from V0 consists of 116 material references and
+  two outward tree meshes. All 97 original media inputs in the provenance
+  ledger match `c952907`, including the accepted seated Prince. No generated
+  replacement cast. The two native walking replays retained the same feet
+  with zero changes above the two-level RGB tolerance on held guest pixels.
+* The Development Player built with zero errors and warnings. Unity passed
+  940 tests and Production tooling passed 184. Both 720p and 1080p Windows
+  passages passed 2,790 checks using simulated production controls. Each
+  played 20 nights, 47 services and 47 departures, through nine known recipes,
+  seven memories, the common ending and completed Continue. The original
+  four-night slice retains its own tests and remains separate from the
+  expanded Production route.
+* Both passages matched 376 captured states, 279 checkpoints and 373 ordered
+  preparation actions. The final four Recommendation encounters retained
+  four, four, six and six prepared fitting drinks in the two domain histories
+  with nine learned recipes and 22 supplies. The separate Windows mismatch
+  replay preserved 46 previous attempts and six memories. A well-prepared
+  French 75 missed the final request. Memory seven and all nine ending lines
+  remained available. The last line after Continue matched the other route.
+* The paired Windows trials exercised partial transfer, reading preferences,
+  focus return and save recovery. Both sample heights had four Windows-owned
+  room holds longer than 60 seconds, the four methods and 20 journal cycles.
+  The renewed full-route p99 values were 16.9337 ms at 720p and 16.9500 ms at
+  1080p. Same-machine earlier-build results and every long frame remain
+  available in the ledger.
+
+**VALIDATION_DEBT** remains for physical keyboard input, longer native
+interactions, isolated frame-time stalls, minimum-spec and shipping performance,
+the hidden-run gesture-count difference and unplayed variants. The archived
+Player did not record live texture residency. No gameplay, recipe, content,
+save schema or stable ID change was introduced by the renewal.
+
+**HUMAN_SIGNOFF_REQUIRED** covers PD01–PD11, reading comfort, full campaign
+pacing, feel, sound, visual quality and emotional effect.
+**DEFERRED_PRESENTATION** covers refinements following that review.
+**OUT_OF_SCOPE** includes the frozen RC1 project, integration of the standalone
+bench, expansion of the story or systems and distribution. The bundle is local
+and private. No push.
