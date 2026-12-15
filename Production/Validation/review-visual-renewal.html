@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:">
+<title>설화 · A winter bar | Visual review</title>
+<style>
+:root{--ink:#15191f;--paper:#f6e9d2;--soft:#bcb8af;--gold:#e7bd7a;--line:#444246;--cool:#adc8ca;--face:'Segoe UI','Malgun Gothic',sans-serif;--book:Georgia,'Malgun Gothic',serif;color:var(--paper);background:var(--ink);font:15px/1.55 var(--face)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 90% 480px at 75% -290px,#374556,transparent);min-height:100vh}
+[hidden]{display:none!important}
+a{color:var(--gold);text-decoration-color:#a28b67;text-underline-offset:4px}
+a:hover{color:white}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,.desk,.book,footer{width:min(94%,1680px);margin:auto}
+header,.bar,.row,nav,.group,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 0 14px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px;color:var(--paper);text-decoration:none}
+.seal{border:1px solid #8b714a;outline:1px solid #594934;outline-offset:3px;color:var(--gold);letter-spacing:3px;padding:3px 6px 4px 9px;font:600 20px/1.26 'Malgun Gothic',sans-serif;margin-left:4px}
+.brand strong{font:21px/1.2 var(--book);letter-spacing:.12em}
+.brand small,.eyebrow,.id{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--soft)}
+nav{gap:clamp(14px,2vw,35px)}
+nav a,.rail a{color:var(--soft);text-decoration:none}
+nav a{padding:8px 0 6px;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--gold);border-color:currentColor}
+.desk{display:grid;grid-template-columns:clamp(174px,15vw,240px) minmax(0,1fr);gap:clamp(20px,2.2vw,44px);padding:22px 0}
+.rail{align-self:start;position:sticky;top:16px;border-right:1px solid var(--line);padding:5px 16px 14px 0}
+.rail h2{margin:0 0 18px;color:var(--gold)}
+.rail a{display:flex;align-items:baseline;padding:8px 7px 8px 9px;line-height:1.28;gap:10px;border-left:2px solid transparent}
+.rail a:hover{background:#ffffff06;color:var(--paper)}
+.rail a[aria-current]{color:var(--paper);border-color:var(--gold);background:#d4b27312}
+.rail .id{color:#938c80;font-size:10px;font-variant-numeric:tabular-nums}
+.rail a[aria-current] .id{color:var(--gold)}
+.rail .prompt{font-family:var(--book);font-size:16px;line-height:1.55;color:var(--soft);margin:25px 0 0;padding:16px 10px 0 0;border-top:1px solid var(--line)}
+main{min-width:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--book);font-weight:400;line-height:1.18}
+h1{font-size:clamp(24px,2.1vw,38px)}
+.bar{justify-content:space-between;margin-bottom:14px}
+.eyebrow{color:var(--gold)}
+button,select{appearance:none;border:1px solid #605f5d;color:var(--paper);font:500 14px/1.3 var(--face);background:#23262d;border-radius:3px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--gold);background-color:#332f2d}
+button[aria-pressed=true]{background:#493c2e;border-color:#bb935c;color:#ffe0a7}
+button[disabled]{cursor:default;opacity:.45}
+.group{gap:0}
+.group button{border-radius:0}
+.group button+button{margin-left:-1px}
+.group button:first-child{border-radius:3px 0 0 3px}
+.group button:last-child{border-radius:0 3px 3px 0}
+.group button:hover,.group button[aria-pressed=true],.group button:focus-visible{z-index:1}
+.frame{position:relative;overflow:auto;background:#101318;border:1px solid #5b5750;box-shadow:0 8px 36px #0003;max-height:78vh;scrollbar-color:#867661 #1b1e23}
+.pair{position:relative;margin:auto;width:100%;--split:50%}
+.pair img{width:100%;display:block}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divide{position:absolute;inset:0 auto 0 var(--split);width:1px;background:#f7c880;box-shadow:0 0 2px #000;pointer-events:none}
+#divide:after{content:"";position:absolute;top:50%;width:13px;height:13px;background:var(--gold);border:2px solid var(--ink);left:-8px;transform:rotate(45deg)}
+#pictures.split{cursor:ew-resize;touch-action:pan-y}
+.frame.full .pair{width:max-content}
+.frame.full .pair img{width:auto;image-rendering:pixelated}
+.frame.full #old{width:100%}
+.frame.full video{width:auto;max-width:none}
+.frame:not(.full) .pair:not(.sheet),.frame:not(.full) video{max-width:138vh;margin:auto}
+.pair.sheet{max-width:var(--native-width)}
+video{display:block;width:100%;height:auto;background:#0b0d10}
+.legend{padding:13px 0 0;justify-content:space-between}
+.legend a{font-size:14px}
+#compare{flex:1 1 210px;max-width:520px;gap:14px;justify-content:space-between;color:var(--soft);font-size:13px}
+input[type=range]{accent-color:var(--gold);flex:1;width:85px;min-height:28px;cursor:ew-resize}
+.caption{font-size:16px;color:var(--paper);max-width:85ch;margin:12px 0 7px}
+.meta{color:var(--soft);font-size:13px}
+#jump{margin-top:14px;gap:7px}
+#jump button{font-size:13px;text-align:left}
+#study{--scale:3}
+#tracks{display:flex;gap:clamp(8px,1.2vw,20px);align-items:center;justify-content:center;padding:20px 2px;background:#101318;border:1px solid #5b5750}
+#tracks figure{text-align:center}
+#tracks figcaption{margin:0 0 10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-size:12px}
+#tracks canvas{display:block;image-rendering:pixelated;width:calc(var(--unit)*var(--scale))}
+#study.native canvas{width:var(--unit)}
+#study>.row{margin:13px 0}
+#step{width:100%;min-width:110px}
+#counter{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+#worst{margin-left:auto}
+#worst span{color:var(--soft);font-size:14px}
+@media(max-width:1370px){#study{--scale:2}}
+@media(max-width:750px){#study{--scale:1}}
+@media(max-width:425px){#tracks{justify-content:safe center;overflow:auto}#worst{margin-left:0}}
+#sound{padding:22px 26px 28px;background:#21252a;border-top:1px solid #897359}
+#sound h2{font-size:22px;margin:8px 0}
+.listen{padding:20px 0 5px;display:grid;grid-template-columns:minmax(140px,1fr) minmax(250px,2fr);gap:18px;align-items:center;border-top:1px solid var(--line);margin-top:18px}
+audio{width:100%;height:42px}
+.listen b{font-weight:600;color:var(--gold)}
+#book{max-width:1080px;padding:36px 0 62px}
+#book h1{margin:10px 0 14px;font-size:clamp(32px,4vw,56px)}
+#book h2{font-size:26px;margin:38px 0 13px}
+#book p{max-width:88ch;margin:10px 0 14px;color:#d9d4cb}
+#book .lead{font-size:18px;color:var(--paper)}
+#book .local{padding:14px 18px;border-left:2px solid #bc935a;background:#29272a;line-height:1.8}
+#book :lang(ko){word-break:keep-all}
+#book .local b,#book li span:lang(ko){white-space:nowrap}
+#book code{display:inline-block;max-width:100%}
+#book .timings{font-size:14px;white-space:nowrap;text-align:right}
+#book .timings :is(th,td):first-child{text-align:left}
+#book .timings :is(th,td):last-child{padding-right:0}
+#book li{margin-bottom:7px}
+#book ol{padding-left:22px}
+#book summary{cursor:pointer;color:var(--gold);margin:18px 0 8px}
+#book .stars{display:flex;gap:16px;flex-wrap:wrap}
+#book .stars img{display:block;width:288px;height:138px;object-fit:none;object-position:-376px -372px;margin-bottom:6px}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:11px 20px 11px 0;vertical-align:top}
+th{font-weight:600;color:var(--gold)}
+td:first-child{color:var(--paper);min-width:148px}
+td{color:#ddd7cc}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--cool)}
+.readfiles{display:flex;flex-wrap:wrap;gap:12px 20px}
+footer{padding:16px 0 28px;justify-content:space-between;color:var(--soft);border-top:1px solid var(--line);font-size:13px}
+#mobile{display:none}
+@media(max-width:940px){
+ header{gap:14px;padding:16px 0 10px}
+ nav{width:100%;white-space:nowrap;gap:0 20px}
+ .desk{grid-template-columns:minmax(0,1fr);gap:13px;padding-top:14px}
+ .rail{display:none}
+ #mobile{display:block;width:100%;appearance:auto}
+ .bar{margin-bottom:12px}
+ .bar h1{flex:1 0 100%}
+ .row{gap:8px}
+ td,th{padding-right:13px}
+}
+@media(max-width:530px){
+ .brand strong{font-size:17px}
+ .brand small{font-size:10px}
+ .listen{grid-template-columns:auto}
+ .legend{gap:8px}
+ button{font-size:13px;padding:9px 10px}
+ #compare{min-width:100%}
+ footer{align-items:baseline}
+ .caption{font-size:15px}
+ #book table{font-size:14px}
+ #book td:first-child{min-width:120px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#prince"><span class="seal" lang="ko">설화</span><span><strong>SURLHWA</strong><small>V1–V6 · Visual review</small></span></a>
+ <nav aria-label="Review chapters" id="nav"></nav>
+</header>
+<noscript>This local viewer needs JavaScript. All images, videos and reports also open directly in the VisualRenewal folder.</noscript>
+<div class="desk" id="desk">
+ <aside class="rail"><h2 id="category" class="eyebrow"></h2><div id="items"></div><p class="prompt" id="prompt"></p></aside>
+ <select id="mobile" aria-label="Choose a view"></select>
+ <main aria-label="Current exhibit">
+  <div class="bar">
+   <h1 id="name" aria-live="polite"></h1>
+   <div class="row">
+    <div class="group" id="size" role="group" aria-label="Capture resolution"><button data-h="720">720p</button><button data-h="1080">1080p</button></div>
+    <button id="zoom" aria-pressed="false">1:1</button>
+    <button id="reading" aria-pressed="false">Large + contrast</button>
+   </div>
+  </div>
+  <figure id="exhibit">
+   <div class="frame" id="frame" tabindex="0" aria-label="Image or recording. Scroll to inspect at actual size.">
+    <div class="pair" id="pictures"><img id="now" alt=""><img id="old" hidden alt=""><span id="divide" hidden></span></div>
+    <video id="movie" controls playsinline preload="metadata" hidden aria-describedby="caption"></video>
+   </div>
+   <div class="legend">
+    <div class="group" id="ab" role="group" aria-label="Image comparison"><button data-mode="old">Before</button><button data-mode="split">Split</button><button data-mode="now">Renewed</button></div>
+    <label id="compare" class="row" hidden>Before<input type="range" id="split" min="0" max="100" value="50" aria-label="Percentage showing the earlier version">Renewed</label>
+    <a target="_blank" rel="noopener" id="original">Open image ↗</a>
+   </div>
+  </figure>
+  <div id="study" hidden>
+   <img id="atlas" alt="" hidden>
+   <div id="tracks">
+    <figure><figcaption>Before</figcaption><canvas width="112" height="144" aria-label="Original camera crop"></canvas></figure>
+    <figure><figcaption>Renewed</figcaption><canvas width="112" height="144" aria-label="Renewed camera crop at the same step"></canvas></figure>
+   </div>
+   <div class="row">
+    <button id="slow">Play at ¼ speed</button>
+    <output id="counter" for="step" aria-live="off"></output>
+    <input type="range" id="step" min="1" max="62" value="1" aria-label="Walking frame">
+    <div id="worst" class="row"><span>Peak pair</span><div class="group"><button></button><button></button></div></div>
+   </div>
+  </div>
+  <div id="sound" hidden>
+   <h2>Four steps across the floor</h2>
+   <p>Each recording uses the same contact sequence. The three auditions were level matched with EBU R128. Listen for the weight and decay, then play <a href="#arrival">the first arrival</a> for the room mix.</p>
+   <div class="listen"><div><b>Original control</b><p>Felt and wood</p></div><audio controls preload="none" aria-label="Control" src="VisualRenewal/Motion/FootMatched-Control.wav"></audio></div>
+   <div class="listen"><div><b>Body · in the build</b><p>+4.1 dB gain</p></div><audio controls preload="none" aria-label="Body" src="VisualRenewal/Motion/FootMatched-Body.wav"></audio></div>
+   <div class="listen"><div><b>Roll · comparison</b><p>+3.2 dB in the audition</p></div><audio controls preload="none" aria-label="Roll" src="VisualRenewal/Motion/FootMatched-Roll.wav"></audio></div>
+  </div>
+  <div id="jump" class="row" aria-label="Jump to a moment" hidden></div>
+  <p id="caption" class="caption"></p>
+  <p id="meta" class="meta"></p>
+  <p id="error" role="alert" hidden>The media could not open. Keep this file beside the VisualRenewal folder. The recordings also play in a local H.264 player.</p>
+ </main>
+</div>
+<article id="book" class="book" hidden>
+ <div class="eyebrow">Owner review · Windows · Q1</div>
+ <h1>One visit at a time</h1>
+ <p class="lead">Start with <a href="#prince">the first room</a>. Try Split at the shelf and along the snow line. Listen to <a href="#arrival">the first arrival</a>, then play at your own pace. The recorded controls move through dialogue quickly. Later exhibits reveal the ending.</p>
+ <p class="local" lang="ko">압축 파일을 쓰기 가능한 폴더에 모두 풀고 <code>Play-Visual-Renewal.cmd</code>를 실행하세요. 첫 방문에는 <b>새로 시작</b>을 선택하세요. 다음 방문에는 같은 파일을 열고 <b>이어 하기</b>를 누르면 됩니다. 이 버전의 기록은 별도 폴더에 저장됩니다. 1080p로 보려면 게임을 종료한 뒤 이 폴더에서 터미널을 열고 <code>.\Play-Visual-Renewal.cmd 1080</code>을 입력하세요.</p>
+ <h2>Play a private copy</h2>
+ <ol>
+  <li>Extract the whole ZIP to a writable folder. Run <code>Play-Visual-Renewal.cmd</code> beside this page. Keep the <code>Builds</code> folder in place.</li>
+  <li>Double-click for 1280 × 720. For 1920 × 1080, open a terminal in this folder and run <code>.\Play-Visual-Renewal.cmd 1080</code>. Close the game before switching sizes.</li>
+  <li>Select <span lang="ko">새로 시작</span> for a new visit or <span lang="ko">이어 하기</span> for a saved one. Click controls or use <kbd>Enter</kbd> to advance. <kbd>Tab</kbd> opens the journal, <kbd>B</kbd> the guide and <kbd>Esc</kbd> closes a panel or opens settings.</li>
+  <li>Use the same launcher on return. It keeps this campaign and its reading settings in <code>Builds/VisualRenewal-Profile</code>. Starting the EXE directly uses the shared production save location.</li>
+ </ol>
+ <p>The development window is called “Surlhwa Spatial Proof”. The single scene is <code>Bar_Q1_Final</code>. The separate physical workbench appears in one labelled reference clip.</p>
+ <p><b>First check on your keyboard</b> · During a quiet line, press Tab, then Esc. The journal should open and the same line should still be there on return. Try B and Esc for the guide. The pointer checks and simulated Unity keyboard tests passed. Automated Tab presses produced no Windows Player key samples, so the physical keyboard check remains open.</p>
+ <h2>What needs your eye and ear</h2>
+ <div class="table"><table>
+ <thead><tr><th>Review area</th><th>During a visit</th></tr></thead>
+ <tbody>
+  <tr><td><a href="#partial">PD01 · Journal</a></td><td>Can you distinguish a page waiting for its first clue from a drink you have made? Is the clue enough to try it?</td></tr>
+  <tr><td><a href="#choice">PD02 · Reading</a></td><td>Follow a choice, a long request and the two-line result. Check the large text, selected control and focus after closing a panel.</td></tr>
+  <tr><td><a href="#lighting">PD03–04 · Room</a></td><td>Read the snow as a path to a warm bar. Check whether the bottles and the later memories leave enough quiet space.</td></tr>
+  <tr><td><a href="#footing">PD05–06 · People</a></td><td>Compare the peak pair of frames, then follow the <a href="#together">two arrivals</a>. Watch the empty place, the pair’s distance, the listener’s hands and the coat at the threshold.</td></tr>
+  <tr><td><a href="#foley">PD07 · Footsteps</a></td><td>Does each step carry weight on this floor? Check the two guests entering together and the final chair sound.</td></tr>
+  <tr><td><a href="#coda">PD08–09 · Sound</a></td><td>Listen to pouring, the room between lines and the first notes after the ending. Review balance and fatigue during a longer sitting.</td></tr>
+  <tr><td><a href="#contact">PD10–11 · Service</a></td><td>Follow the grip, liquid level and contact point. Try a <a href="#measure">partial pour</a>, release and resume. Inspect <a href="#stir-ready">four prepared drinks</a> and compare the two layer boundaries at the same volume.</td></tr>
+ </tbody></table></div>
+ <p>The original cast and seated Prince remain in the game. Every V0 generated character was excluded. PixelCore supplied selected surfaces, marks and tools offline.</p>
+ <h2>Evidence at a glance</h2>
+ <p>All 940 Unity tests and 184 production tool tests passed. At both 720p and 1080p the Windows campaign ran through 20 nights, 47 services, 47 departures, nine known recipes, seven memories, the ending and Continue. All 2,790 checks per run passed on the simulated route. The comparison matched 376 captured states, 6,260 text fields and 279 checkpoints per size.</p>
+ <p>At each size the moving guest’s held poses had zero changed pixels above the two-level tolerance on 55 adjacent pairs. Foot positions stayed on the original path. The weather and guest pose clock still advance.</p>
+ <details>
+  <summary>After Continue · two histories of the same chair (ending spoilers)</summary>
+  <p>On both visits the last line is the same. Look at the front stool. The Prince’s star remembers an earlier night. Its light was already settled before the final guest arrived. Open either view to see the whole room.</p>
+  <div class="stars">
+   <a href="VisualRenewal/Room/star_unlit-720.webp"><img alt="The quiet star on the first stool after Continue" src="VisualRenewal/Room/star_unlit-720.webp">Quiet · first memory</a>
+   <a href="VisualRenewal/Room/star_glowing-720.webp"><img alt="The glowing star on the same stool after Continue" src="VisualRenewal/Room/star_glowing-720.webp">Glowing · first memory</a>
+  </div>
+ </details>
+ <section id="timing">
+  <h2>How the Windows build ran</h2>
+  <p>Full campaigns on an i7-12700KF and RTX 3070 with the normal camera, D3D11 and a 60 fps cap. Frame times are in milliseconds. The rightmost column gives peak process memory in MiB. The November reference ran on an earlier Windows build.</p>
+  <div class="table" role="region" aria-label="Campaign timings" tabindex="0"><table class="timings">
+   <thead><tr><th>Campaign</th><th>Frames</th><th>p50</th><th>p95</th><th>p99</th><th>Worst</th><th>Over 50 ms</th><th>MiB</th></tr></thead>
+   <tbody>
+    <tr data-run="rc-performance-1080-20261121-01"><td>November · 1080p</td><td>96,784</td><td>16.67</td><td>16.82</td><td>17.23</td><td>807.38</td><td>6</td><td>716.50</td></tr>
+    <tr data-run="vr-reference-1080-01"><td>Earlier build · 1080p</td><td>104,886</td><td>16.66</td><td>16.79</td><td>16.97</td><td>1,190.90</td><td>48</td><td>705.23</td></tr>
+    <tr data-run="vr-route-b02-1080-02"><td>Renewed · 1080p</td><td>100,742</td><td>16.67</td><td>16.78</td><td>16.95</td><td>883.13</td><td>23</td><td>691.84</td></tr>
+    <tr data-run="vr-reference-720-02"><td>Earlier build · 720p</td><td>100,182</td><td>16.66</td><td>16.79</td><td>16.95</td><td>1,100.09</td><td>19</td><td>678.72</td></tr>
+    <tr data-run="vr-route-b02-720-02"><td>Renewed · 720p</td><td>105,554</td><td>16.67</td><td>16.78</td><td>16.93</td><td>1,507.69</td><td>49</td><td>673.90</td></tr>
+   </tbody>
+  </table></div>
+  <p>The two builds had similar p99 times. Compared with the earlier build on the same system, the renewed game recorded fewer pauses over 50 ms at 1080p and more at 720p. Many occurred near writes to the test input log. Their cause is unresolved. The nine steady scenes stayed under 20.1 ms at both renewed sizes. Unity’s texture counter held at 14,038,147 bytes. The earlier Player lacks this counter.</p>
+  <p>In separate live pointer tests without the simulated driver, the largest frame took 128.25 ms on entering service at 720p. The paired result and journal visit at 1080p peaked at 31.65 ms. Each visit lasted over three minutes. The <a href="VisualRenewal/REVIEW.md">ledger</a> covers the different workloads and the remaining hardware checks.</p>
+ </section>
+ <h2>Read the records</h2>
+ <p>These local files describe what the measurements cover, the remaining limitations and how to reproduce the work.</p>
+ <div class="readfiles">
+  <a href="VisualRenewal/REVIEW.md">Review and debt ledger</a>
+  <a href="VisualRenewal/Regression.json">Regression cases</a>
+  <a href="VisualRenewal/performance.json">Frame timings</a>
+  <a href="VisualRenewal/reference-720.json">Earlier 720p run</a>
+  <a href="VisualRenewal/reference-1080.json">Earlier 1080p run</a>
+  <a href="VisualRenewal/passage-720.json">Full 720p passage</a>
+  <a href="VisualRenewal/passage-1080.json">Full 1080p passage</a>
+  <a href="VisualRenewal/services-720.json">720p drinks</a>
+  <a href="VisualRenewal/services-1080.json">1080p drinks</a>
+  <a href="VisualRenewal/live-720.json">Live service timing</a>
+  <a href="VisualRenewal/live-1080.json">Live journal timing</a>
+  <a href="VisualRenewal/native.json">Windows interaction</a>
+  <a href="VisualRenewal/Windows.json">Windows frame sources</a>
+  <a href="VisualRenewal/Motion/sources.json">Recording notes</a>
+  <a href="VisualRenewal/walk.json">Pixel motion</a>
+  <a href="VisualRenewal/Cast/visibility.json">Guest visibility</a>
+  <a href="VisualRenewal/Service/standalone.json">Separate bench</a>
+  <a href="VisualRenewal/provenance.csv">Asset sources</a>
+  <a href="VisualRenewal/final-guids.csv">Scene references</a>
+  <a href="VisualRenewal/Build.json">Build and runtime hashes</a>
+ </div>
+</article>
+<footer><span>설화 &nbsp;·&nbsp; Q1 soft orthographic quarter view</span><span>Later rooms and films contain story details. &nbsp; <a href="#review">Play and review guide</a></span></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const base = 'VisualRenewal/';
+const room = (id,name,note) => ({id,name,note,kind:'room',compare:true});
+const page = (id,name,note,asset=id) => ({id,name,note,kind:'page',asset,
+ compare:!['shelf','result'].includes(id),compareLarge:['unknown','partial','known','journal','guide','settings','last'].includes(id)});
+const drink = (method,name,note) => ({id:method+'-ready',kind:'player',name,note,compare:true,
+ asset:'Service/'+method+'-ready',source:'Same guest and method · Each run shows its own measured volume'});
+const sheet = (id,name,asset,note,fixed=0) => ({id,name,asset,note,fixed,kind:'sheet'});
+const film = (id,name,asset,note,marks,source) => ({id,name,asset,note,marks,source,kind:'film'});
+const chapters = [
+ {title:'Room', label:'01 · Winter light', prompt:'Try Split, then drag across the glasses, the edge of the counter and the threshold. The same places are waiting in the final room.', entries:[
+  room('prince','The first Prince visit','The first visit, before any memories. The Prince keeps the seated side view. Look from the pale snow at the door to the light held in the shelf glass.'),
+  room('reserved','The empty chair','One memory has arrived. Notice what remains open beside the guest and along the route from the snow.'),
+  room('pair','Two at the counter','One memory, two guests. The space between the chairs and both lines of sight come from the same Q1 camera.'),
+  room('complete','After the last visit','Seven memories, after the ending. Compare the shelf and floor with the first visit to see what the room keeps.'),
+  sheet('receipts','Seven memories','Room/receipts','Read down each column. The same crop appears just before its memory, once earned and after the final visit.'),
+  sheet('lighting','Light on the wood','Room/lighting','The first room, an ambient-only study and the chosen local warmth. Compare the glass stems, short shadows and the strip of light below the shelf.'),
+  sheet('grammar','Materials and type','grammar','The V1 reference holds the material ramps, Korean type and actor contacts at their intended scale. Use 1:1 for the swatch edges.')
+ ]},
+ {title:'Reading', label:'02 · A night in words', prompt:'Use 1:1 to inspect the Korean lettering. Where available, switch Large + contrast on and off. Later pages reveal the ending.', entries:[
+  page('title','Starting a visit','The title, Continue availability and the first controls. Compare the older screen at the standard type size.'),
+  page('choice','A reply to the Prince','Compare the old reply buttons with the two replies beneath the question. Notice how much of the seated Prince you can see before you answer.'),
+  page('conversation','Listening to a pair','Look at where the name, current voice and next action sit when both guests are in view.','pair'),
+  page('shelf','During service','A later visit with six memories. Check the request, visible ingredients and active measurements in the close view.'),
+  {id:'third',name:'The last shelf page',kind:'player',asset:'Reading/third',compare:true,source:'Large text · Standard contrast',
+   note:'The request wraps onto a second line. The last six ingredients are in view. Turning the page leaves the measure and the previous selection alone.'},
+  page('result','A paired result','A Dry Martini for the pair after Continue. The save keeps the measured serving. The cosmetic glass selection resets when the game closes. Check the amount and where the second line ends.'),
+  page('settings','Reading settings','Large type and high contrast can still be used together. The settings here belong to the review profile.'),
+  page('guide','At the guide','Read the Korean instructions and follow the controls back to the room.'),
+  page('ending','A page of the ending','The seventh memory is already in the room. The same published page appears at both sizes.'),
+  page('last','Back in the room','After the last page, the room stays open. This is the completed save that Continue returns to.')
+ ]},
+ {title:'Journal', label:'03 · What we remember', prompt:'Compare the French 75 clue with the page after service. Check which details are available before the player has made the drink.', entries:[
+  page('empty','The first index','The first index contains one starting recipe. Unknown entries leave space for what the player has yet to hear.'),
+  page('unknown','A name still missing','The opening journal. There is no ingredient list or glass for this undiscovered drink.'),
+  page('partial','A clue in conversation','French 75 during a service, with seven known recipes. Ingredients and amounts are visible. The flute is still absent.'),
+  page('known','A drink remembered','French 75 after discovery. The same ingredients now sit beside the glass information and the record of having made it.'),
+  page('journal','The later index','The completed route has nine recipe records including the opening drink. Compare line endings and the selected entry at both type sizes.')
+ ]},
+ {title:'Service', label:'04 · On the counter', prompt:'Follow the receiving rim. Watch how the surface meets it, and how ice and metal sit against the liquid. The controls still determine the pour.', entries:[
+  sheet('bottles','Twenty-two ingredients','Service/bottles','Match each silhouette, neck and label to its shelf position. Similar spirits keep separate identities.'),
+  sheet('glass','Levels in the glass','Service/glass','Compare the heel, fill and ice at each stage. The liquid takes its level and tint from the measured contents.'),
+  sheet('tools','Behind the bar','Service/tools','Watch the held tool, strainer, spoon and ice against the work surface. The original hand returns when the tool is released.'),
+  sheet('contact','Hand and rim','Service/contact','Where the liquid leaves a tilted vessel, follow the lip to the receiving container. Check the grip, the lid and the narrow stir stem.'),
+  sheet('float','A quiet boundary','Service/float','Compare the low and high pours. The layer edges reflect actual disturbance. They do not select a recipe or change its evaluation.'),
+  drink('stir','Stir · Manhattan','The cherry stays in the cocktail glass. The spent ice stays in the mixing glass. Compare the rim against the wood.'),
+  drink('build','Build · Negroni','Look for the orange slice and serving ice. Check the selected sweet red vermouth and the Build controls.'),
+  drink('shake','Shake · Gin Fizz','The soda has just been added. Compare the tall glass and the ice left in the shaker.'),
+  drink('float','Float · Manwol','The final layer has settled and the jigger is returning. Compare the cream over the dark band. The Prince film shows the entire pour.')
+ ]},
+ {title:'Cast', label:'05 · A familiar face', prompt:'The original portraits, clothing, poses and seated Prince remain. Watch the chair edge, the soles on the path and the distance between the two guests.', entries:[
+  {id:'footing',name:'One step, frame by frame',kind:'walk',note:'Switch between the two peak frames. The pose is held. Watch the edge of the hair, the scarf and the coat. These crops follow the guest, so the boards behind them move.'},
+  sheet('cast','Turns and seated poses','Cast/cast','The cast through the turn and into the chair. Compare the visible height, contacts and face marks. No V0 generated character appears.'),
+  sheet('together','Arriving together','Cast/together','Look at the space between Chunhyang and Mongryong as they approach. The chair edge stays below their coats. See the paired film for the complete movement.',720)
+ ]},
+ {title:'Motion & sound', label:'06 · In real time', prompt:'Play at normal speed first. The buttons below each film seek to a detail. The recorded service route advances text much faster than a reader would.', entries:[
+  film('arrival','Over the threshold','Motion/arrival-720.mp4','First steps, a turn and the chair. A cut takes you to the counter and its first pour.',[[0,'Arrival'],[2.88,'At the counter']],'Windows Player · two excerpts · simulated controls'),
+  film('measure','Holding the measure','Motion/measure-720.mp4','Two short holds fill the jigger. Watch the remainder after the first transfer and the empty jigger after the second. The cuts omit pauses and the separate ice action.',[[0,'Continue'],[2.75,'First hold'],[5.25,'Resume'],[7.65,'Target'],[10.15,'Transfer'],[12.65,'Empty'],[14.95,'Vermouth']],'Windows Player · seven excerpts · native Windows pointer'),
+  film('layers','The Prince and Manwol','Motion/prince-720.mp4','The seated Prince, a choice and three layers. The service gives way to a reaction, a departure and the next visitor’s Negroni.',[[0,'A choice'],[6,'First layer'],[14,'Second'],[20,'Top'],[24,'Reaction'],[27,'Arrival'],[31,'Build']],'Windows Player · continuous excerpt · simulated controls'),
+  film('twodrinks','Two voices at the bar','Motion/pair-1080.mp4','A Gin Fizz, then a pair arrives. Listen for their feet and chair. Compare the shake with the quieter stir and strain before the paired farewell.',[[0,'Gin Fizz'],[8.5,'Shake'],[16,'Transfer'],[24.8,'The pair'],[30.2,'Focus'],[41.4,'Stir'],[49,'Strain'],[53.5,'Reactions'],[56,'Exit']],'Windows Player · continuous excerpt · simulated controls'),
+  {id:'foley',name:'Weight of a footstep',kind:'sound',note:'Each number shows the gain used to match the original control. The room uses a single Body contact at that gain, mixed with the other sounds of the visit.'},
+  film('coda','After the last word','Motion/coda-720.mp4','The last departure, ending and return. Listen through the pause after the room reappears. The sparse BarReturn cue is left at the recorded mix level.',[[0,'Leaving'],[8.8,'Ending'],[28.8,'Room'],[36,'Listen']],'Windows Player · AudioRenderer clock · simulated controls · contains the ending'),
+  film('separate','Separate bench study','Service/standalone-strain-720.mp4','The earlier standalone 4D bench, examined separately during a strain. Its handle covers part of the view. This bench and its gesture routing remain outside the campaign.',[[0,'Replay']],'Standalone prototype · native pointer · silent')
+ ]},
+ {title:'Play & review',entries:[{id:'review',kind:'book'}]}
+];
+const {nav,category,items,prompt,mobile,desk,book,exhibit,frame,pictures,now,old,divide,
+       movie,original,jump,caption,meta,error,sound,size,reading,ab,compare,split,zoom} =
+ Object.fromEntries([...document.querySelectorAll('[id]')].map(e=>[e.id,e]));
+const heading=byId('name');
+const recordings=[movie,...document.querySelectorAll('audio')];
+const study=byId('study'),atlas=byId('atlas'),step=byId('step'),slow=byId('slow');
+const peakButtons=[...byId('worst').querySelectorAll('button')];
+let timer,paused;
+function stopWalk(pause=false) {
+ clearInterval(timer); timer=null;
+ paused=pause;
+ slow.textContent=paused?'Resume at ¼ speed':'Play at ¼ speed';
+}
+function frameAt(index) {
+ step.value=index;
+ byId('counter').textContent=String(index).padStart(2,'0')+' / 62';
+ for(const button of peakButtons)selected(button,button.textContent===step.value);
+ if(!atlas.complete||!atlas.naturalWidth)return;
+ const w=atlas.naturalWidth/8,h=atlas.naturalHeight/16;
+ study.style.setProperty('--unit',w+'px');
+ study.querySelectorAll('canvas').forEach((canvas,i)=>{
+  if(canvas.width!==w){canvas.width=w;canvas.height=h;}
+  canvas.getContext('2d').drawImage(atlas,((index-1)%4*2+i)*w,Math.floor((index-1)/4)*h,w,h,0,0,w,h);
+ });
+}
+step.oninput=()=>{stopWalk();frameAt(+step.value);};
+for(const button of peakButtons)button.onclick=()=>{stopWalk();frameAt(+button.textContent);};
+atlas.onload=()=>{if(!study.hidden)frameAt(+step.value);};
+slow.onclick=()=>{
+ if(timer){stopWalk(true);return;}
+ if(!paused)frameAt(1);
+ slow.textContent='Pause';
+ timer=setInterval(()=>{
+  frameAt(+step.value+1);
+  if(step.value===step.max)stopWalk();
+ },1000/15);
+};
+let view, height=720, large=false, actual=false, mode='now';
+function link(label,id) {
+ const a=document.createElement('a');
+ a.textContent=label;
+ a.href='#'+id;
+ return a;
+}
+for (const group of chapters) nav.append(link(group.title,group.entries[0].id));
+function status(element,active) {
+ if(active) element.setAttribute('aria-current','page');
+ else element.removeAttribute('aria-current');
+}
+function selected(element,active) { element.setAttribute('aria-pressed',String(active)); }
+function compareAt(value) {
+ split.value=Math.max(0,Math.min(100,Math.round(value)));
+ pictures.style.setProperty('--split',split.value+'%');
+ divide.hidden=mode!=='split'||split.value==='0'||split.value==='100';
+}
+function compareMode(next) {
+ mode=next;
+ for(const button of ab.children) selected(button,button.dataset.mode===mode);
+ old.hidden=mode==='now';
+ compare.hidden=mode!=='split';
+ pictures.classList.toggle('split',!compare.hidden);
+ compareAt(mode==='old'?100:mode==='split'?50:0);
+ original.href=mode==='old'?old.src:now.src;
+}
+function magnify() {
+ frame.classList.toggle('full',actual);
+ study.classList.toggle('native',actual);
+ selected(zoom,actual);
+ zoom.title=actual?'Fit the view':'Show each image pixel at one CSS pixel';
+ frame.scrollTo(0,0);
+}
+function media() {
+ stopWalk();
+ error.hidden=true;
+ const {id,name,asset,kind,fixed,note}=view;
+ const film=kind==='film', audio=kind==='sound', page=kind==='page', sheet=kind==='sheet';
+ const canCompare=view.compare&&(!page||!large||view.compareLarge);
+ const h=fixed||height;
+ heading.textContent=name;
+ caption.textContent=note;
+ size.hidden=film||audio||!!fixed;
+ for(const button of size.children) selected(button,Number(button.dataset.h)===height);
+ reading.hidden=!page;
+ selected(reading,large);
+ zoom.hidden=audio;
+ ab.hidden=!canCompare;
+ compareMode(canCompare?mode:'now');
+ study.hidden=kind!=='walk';
+ exhibit.hidden=audio||!study.hidden;
+ sound.hidden=!audio;
+ movie.hidden=!film;
+ pictures.hidden=audio||film;
+ pictures.classList.toggle('sheet',sheet);
+ jump.hidden=!film;
+ jump.replaceChildren();
+ magnify();
+ if(!study.hidden) {
+  const start=height===720?25:5;
+  peakButtons.forEach((button,i)=>button.textContent=start+i);
+  atlas.src=base+'Cast/walk-'+height+'.webp';
+  frameAt(start);
+  meta.textContent='Unity Play Mode · '+height+'p · 62 aligned samples at 1/60 s · Peak change across visible guest pixels '+(height===720?'67.91':'43.12')+'% → 0% · 55 held-pose pairs';
+  return;
+ }
+ if(audio) {
+  meta.textContent='Three matched auditions · WAV · Original sounds from the production project';
+  return;
+ }
+ original.textContent=film?'Open recording ↗':'Open image ↗';
+ if(film) {
+  original.href=movie.src=base+asset;
+  movie.setAttribute('aria-label',name);
+  for(const [t,label] of view.marks) {
+   const button=document.createElement('button');
+   button.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'  '+label;
+   button.onclick=()=>{movie.currentTime=t; movie.play().catch(e=>{if(e.name!=='AbortError')error.hidden=false;});};
+   jump.append(button);
+  }
+  meta.textContent=view.source+' · '+(asset.includes('1080')?'1920 × 1080':'1280 × 720');
+  return;
+ }
+ let source='Unity Play Mode · '+h+'p';
+ let file;
+ if(sheet) {
+  file=asset+(fixed?'':'-'+h)+'.png';
+  source=(id==='grammar'?'V1 reference':source)+' · native crops';
+ } else if(page) {
+  const stem='Reading/'+asset+(large?'-large':'');
+  file=stem+'-'+h+'.webp';
+  if(canCompare) {
+   old.src=base+stem+'-before-'+h+'.webp';
+   source='Windows Player · '+h+'p · Matched screens from both full campaigns';
+  }
+  source+=large?' · Large text with high contrast':' · Standard text';
+ } else if(kind==='player') {
+  file=asset+'-'+h+'.webp';
+  old.src=base+asset+'-before-'+h+'.webp';
+  source='Windows Player · '+h+'p · '+view.source;
+ } else {
+  file='Room/'+id+'-after-'+h+'.webp';
+  old.src=base+'Room/'+id+'-before-'+h+'.webp';
+  source+=' · Same save and Q1 camera · Interface hidden';
+ }
+ meta.textContent=source+' · Lossless';
+ now.alt=name+'. '+note;
+ old.alt='Earlier view of '+name;
+ now.src=base+file;
+ original.href=mode==='old'?old.src:now.src;
+}
+function show() {
+ stopWalk();
+ const id=location.hash.slice(1);
+ const group=chapters.find(c=>c.entries.some(x=>x.id===id))||chapters[0];
+ view=group.entries.find(x=>x.id===id)||group.entries[0];
+ for(const el of recordings) el.pause();
+ if(movie.hasAttribute('src')) { movie.removeAttribute('src'); movie.load(); }
+ [...nav.children].forEach((a,i)=>status(a,chapters[i]===group));
+ document.title=(view.name||'Play and review')+' · SURLHWA';
+ desk.hidden=view.kind==='book';
+ book.hidden=!desk.hidden;
+ if(!desk.hidden) {
+  category.textContent=group.label;
+  prompt.textContent=group.prompt;
+  items.replaceChildren(); mobile.replaceChildren();
+  group.entries.forEach((entry,i)=>{
+   const a=link(entry.name,entry.id),n=document.createElement('span');
+   n.className='id'; n.textContent=String(i+1).padStart(2,'0');
+   a.prepend(n);
+   status(a,entry===view);
+   items.append(a);
+   mobile.add(new Option(entry.name,entry.id,false,entry===view));
+  });
+  mode='now'; actual=false;
+  media();
+ }
+ window.scrollTo(0,0);
+}
+now.onload=()=>pictures.style.setProperty('--native-width',now.naturalWidth+'px');
+for(const el of [now,old,atlas,...recordings]) el.onerror=()=>{if(el.hasAttribute('src'))error.hidden=false;};
+for(const el of recordings) el.onplay=()=>{for(const other of recordings)if(other!==el)other.pause();};
+for(const button of size.children) button.onclick=()=>{height=Number(button.dataset.h);media();};
+for(const button of ab.children) button.onclick=()=>compareMode(button.dataset.mode);
+zoom.onclick=()=>{actual=!actual;magnify();};
+reading.onclick=()=>{large=!large;media();};
+split.oninput=()=>compareAt(split.value);
+function slide(e) {
+ const rect=pictures.getBoundingClientRect();
+ compareAt((e.clientX-rect.left)/rect.width*100);
+}
+pictures.onpointerdown=e=>{
+ if(mode!=='split'||e.button!==0)return;
+ e.preventDefault(); pictures.setPointerCapture(e.pointerId); slide(e);
+};
+pictures.onpointermove=e=>{if(mode==='split'&&pictures.hasPointerCapture(e.pointerId))slide(e);};
+mobile.onchange=()=>{location.hash=mobile.value;};
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>

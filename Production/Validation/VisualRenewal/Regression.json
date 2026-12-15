@@ -1,0 +1,151 @@
+{
+  "editor": {
+    "file": "vr-editor-b02.xml",
+    "sha256": "1061ed71182201e22d64e055b4d00ad2b6ae01c3691dafbaded78c05ffa268d2",
+    "passed": 940,
+    "byAssembly": {
+      "Surlhwa.Foundation.Tests.dll": 576,
+      "Surlhwa.Prototype.Tests.dll": 33,
+      "Surlhwa.Spatial.Tests.dll": 331
+    }
+  },
+  "tooling": {
+    "file": "vr-tools-v6-archive.log",
+    "sha256": "8b833950a586018f2799eef6af7213cb3b3442ada491a08b526263f019f0a4b1",
+    "passed": 184
+  },
+  "distinctPreviouslyFailing": 31,
+  "method": "Each failed test name below occurs with a passing result in the integrated Editor report. These cases are included in the total. Raw XML and logs remain in the checkout.",
+  "recommendations": {
+    "test": "Surlhwa.Tests.ActSevenContentTests.ActualRouteKeepsFourRecommendationsReachableAndFinalFailureStillLeavesMemory",
+    "histories": 2,
+    "known": 9,
+    "supplied": 22,
+    "logSha256": "fe5e2466ca7e31e36773c423fe3062803376dea6d205f5267828d2829983ed79",
+    "fittingCounts": {
+      "43": 4,
+      "44": 4,
+      "45": 6,
+      "46": 6
+    }
+  },
+  "earlierReports": {
+    "vr-v1-walk-before.xml": {
+      "sha256": "a2ae15d59afbbf382520a9449dc1ff61cb5c509ab744bffce487fca4e2910de9",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.CampaignMotionTests.WalkingArtUsesWholeOutputPixelsWhileTheFeetFollowTheirAuthoredPath(1280,720)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.WalkingArtUsesWholeOutputPixelsWhileTheFeetFollowTheirAuthoredPath(1920,1080)"
+      ]
+    },
+    "vr-v3-journal-03.xml": {
+      "sha256": "1e001a5512f8dd58427b0d130e5bf12eafd1444187e76531d78b1579d6f6661b",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.ShippedFontExpandedShelfKeepsEverySuppliedLabelInsideItsButton(42,1280,720)",
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.ShippedFontExpandedShelfKeepsEverySuppliedLabelInsideItsButton(42,1920,1080)"
+      ]
+    },
+    "vr-v3-journal-04.xml": {
+      "sha256": "60650e42b4d579f310c9faa02e936c436dade350a752cc2badd6671388d0f30d",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.ActFourUiTests.EveryPhysicalIngredientIsSelectableWithoutClippingOrKnowledgeLeak(1280,720)",
+        "Surlhwa.SpatialTests.ActFourUiTests.EveryPhysicalIngredientIsSelectableWithoutClippingOrKnowledgeLeak(1920,1080)",
+        "Surlhwa.SpatialTests.ActSixUiTests.NewPhysicalSupplyAppearsBeforeLessonWithoutLearningAndEveryIngredientIsReachable(1280,720)",
+        "Surlhwa.SpatialTests.ActSixUiTests.NewPhysicalSupplyAppearsBeforeLessonWithoutLearningAndEveryIngredientIsReachable(1920,1080)"
+      ]
+    },
+    "vr-v4-contact-red.xml": {
+      "sha256": "bfc1503f3b5fbdcc685db746632540017ca2cda07de44bfa3f69e664f05d6a66",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"shaker_strain\",Shaker,\"shaker\",170)",
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"shaker_transfer\",Shaker,\"shaker\",60)",
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"strain\",Mixing,\"mixing\",195)",
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"strain\",Mixing,\"mixing\",65)",
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"transfer\",Jigger,\"jigger\",16)",
+        "Surlhwa.SpatialTests.P11ToolMotionTests.TransferKeepsTheSourceLevelAtTheLipAndLandsInsideTheActualBowl(\"transfer\",Jigger,\"jigger\",58)"
+      ]
+    },
+    "vr-v5-depth-red.xml": {
+      "sha256": "db04d2a44f0f345698f5cda2ca1a231c3589313d2490f08dab1d1fdf189eba35",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.CampaignMotionTests.StandingGuestsRetainProjectedHeightAndClearTheStoolAtBothTurnAndStride(1080)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.StandingGuestsRetainProjectedHeightAndClearTheStoolAtBothTurnAndStride(720)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.ThePairKeepsTwoDistinctSilhouettesFromTheThresholdToTheirOwnSeats(Arriving)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.ThePairKeepsTwoDistinctSilhouettesFromTheThresholdToTheirOwnSeats(Departing)"
+      ]
+    },
+    "vr-v5-cues-red.xml": {
+      "sha256": "3e5ee9c02ca5e4ab7fd2bcb1904eef1eb8f60cf8988e9e7123cd88d371dd443e",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.CampaignMotionTests.OrdinaryFirstFrameAlreadyUsesTheNewVisitorsOwnWalkArt",
+        "Surlhwa.SpatialTests.CampaignMotionTests.PairedWalkAccentsOnePlantedFramePerBeatAtPlaybackRate(120)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.PairedWalkAccentsOnePlantedFramePerBeatAtPlaybackRate(24)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.PairedWalkAccentsOnePlantedFramePerBeatAtPlaybackRate(30)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.PairedWalkAccentsOnePlantedFramePerBeatAtPlaybackRate(60)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.PlantedFramesBeyondTheLeftEdgeStayQuiet",
+        "Surlhwa.SpatialTests.CampaignMotionTests.SeatAccentBelongsToTheLiveContactOnly(0)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.SeatAccentBelongsToTheLiveContactOnly(19)",
+        "Surlhwa.SpatialTests.CampaignMotionTests.SeatAccentBelongsToTheLiveContactOnly(24)"
+      ]
+    },
+    "vr-pair-result-before.xml": {
+      "sha256": "bf7bcea0a3041c710cdb36ec7f9cfd7cda551f075ab2124655ed1d4fdc25b2b7",
+      "failedThenPassed": [
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.PairedServiceFeedbackFitsBetweenTheSpeakerAndContinue(1280,720,False)",
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.PairedServiceFeedbackFitsBetweenTheSpeakerAndContinue(1280,720,True)",
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.PairedServiceFeedbackFitsBetweenTheSpeakerAndContinue(1920,1080,False)",
+        "Surlhwa.SpatialTests.P09ShippedFontUiTests.PairedServiceFeedbackFitsBetweenTheSpeakerAndContinue(1920,1080,True)"
+      ]
+    }
+  },
+  "alternateFinish": {
+    "run": "vr-quiet-b02-720-01",
+    "comparedWith": "vr-route-b02-720-02",
+    "checks": 601,
+    "captures": 104,
+    "input": "Simulated production InputSystem in built Player; NOT native OS input",
+    "slots": [
+      43,
+      44,
+      45,
+      46
+    ],
+    "fromSequence": 524,
+    "toSequence": 579,
+    "known": 9,
+    "departures": 47,
+    "memories": 7,
+    "inheritedAttempts": 46,
+    "finalAttempts": 50,
+    "lastDrink": {
+      "recognition": "Recognized",
+      "recipeId": "recipe_french_75",
+      "cocktailId": "cocktail_french_75",
+      "preparation": "Good",
+      "qualityGood": true,
+      "fits": false,
+      "reasons": [
+        "request_mismatch"
+      ]
+    },
+    "otherLastDrink": {
+      "recognition": "Recognized",
+      "recipeId": "recipe_last_word",
+      "cocktailId": "cocktail_last_word",
+      "preparation": "Good",
+      "qualityGood": true,
+      "fits": true,
+      "reasons": []
+    },
+    "matchedEndingLines": 9,
+    "completedContinue": true,
+    "retainedUnlitStar": true,
+    "sha256": {
+      "captures.jsonl": "7a6131abdfbf996c863806579d5e7756141f8f6bd23ac04866b847f476d2b316",
+      "player-result.json": "94ddf9c836ef34698aabb17ded64ac98d36189ec295bc7561cd3fdac350d8ac6",
+      "checkpoints.jsonl": "dd37d89ae44ea316f23f308957909af66c4b8f7916bf90ff6e204e342f8b341d",
+      "origin/slot1/current.json": "21adb793c877af19d6b652d50e0568f068253f25684d2b8715c1aba6134e110e",
+      "save/slot1/current.json": "069ba2b67aeec449c32a635527b48b5f5c63ae24c5f1dbf0e3315d68624166d1",
+      "inventory.json": "bd4e05e413a3ce742a9cb247e65696eaf2122dff6821bbf44a3383543e677923"
+    }
+  }
+}
