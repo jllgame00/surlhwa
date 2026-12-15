@@ -3172,3 +3172,131 @@ pacing, feel, sound, visual quality and emotional effect.
 **OUT_OF_SCOPE** includes the frozen RC1 project, integration of the standalone
 bench, expansion of the story or systems and distribution. The bundle is local
 and private. No push.
+
+## 2026-12-16 · Direct bartending in the Production campaign and Q1 proportions
+
+The owner authorized this integration after the V1–V6 review. The earlier
+ruling describes the previous build. See the [local review](../Production/Validation/DirectQ1/index.html),
+[reproduction notes](../Production/Validation/DirectQ1/NOTES.md) and
+[recorded measurements](../Production/Validation/DirectQ1/checks.json).
+
+**PASS** for the following measured prerequisites on `production-rebuild`.
+
+* The working branch started at `04faae0`. Phase 4E reviewed the separate
+  Phase 4D Player. Its preservation manifest matched 149 local prototype
+  files and 176 Player files. The untracked sources, scene and builder were
+  still present. The B02 launcher opened the Final campaign scene, where
+  CampaignUi built its own vertical list. The independent workbench had
+  never been connected on that path. The original launch used for the
+  reported symptom is unknown.
+* `dc567c7` brought 49 matching images and the 4D grip, vessel and liquid
+  presentation into the campaign. Its uGUI controls draw the current
+  physical supply in four categories. The campaign still owns brewing,
+  recipe recognition, preparation, request fit, discovery, saves and
+  story progress. The independent boot path, practice order, unrestricted
+  supply and practice evaluation remain separate.
+* `16c27d9` retained the fixed camera and adjusted only the room cast.
+  The bartender uses 0.896 at 52 px/unit and guests use 1.008 at 70 px/unit.
+  The review includes the original 1.12, common 90% and 80% candidates
+  and the selected split. Shelf, drawer, display and stool geometry adds
+  short edges and contact shadows. The two person seating, feet, idle
+  poses and paired walking frames were checked separately.
+* `de53dab` added an isolated Windows build with writable saves under
+  Profile in the extracted game folder. `7120853` aligned the served glass,
+  `2b2cdfa` moved the live measure clear of the tilted strainer, and
+  `97390f1` wrapped long Korean bottle labels. Unity 6000.3.7f1 built
+  `SURLHWA-DirectQ1-97390f1-Windows.zip` from the committed source and
+  recorded content inputs. The release uses only Bar_Q1_Final. Both the
+  package and development timing build had zero BuildReport errors and
+  warnings. The package contains no prototype assembly, test profile or
+  development connection.
+* The extracted release ran with only window and log arguments. Windows
+  mouse input accepted the postman's order at 720p, measured whiskey,
+  vermouth and water on three shelves and served 118.03191 ml of Seolya. The saved
+  encounter advanced to the repairer. A separate 1080p extraction used
+  Continue on a two-generation B02 checkpoint after 42 visits. The snow
+  worker received a 70.00055 ml Dry Martini. The jigger accepted 60 ml
+  of gin and reported the extra 0.01428 ml as overflow. Both receipts
+  showed exactly one service, reaction, result and the next introduction.
+  The 48 visible meter readings in these recordings agreed with the
+  liquid trace within 0.00251 ml. Neither visit used an internal driver.
+* On each release resolution, the simulated Windows InputSystem passage
+  passed 2,793 checks, including 20 nights, 47 services and departures,
+  nine recipes, seven memories, the ending and completed Continue.
+  All 279 checkpoint pairs and 373 ordered actions matched B02. Two
+  extra shelf captures account for four more checks, and the hidden
+  run omits one check for the three sustained room samples.
+  Shake counts varied without changing
+  the recognized drinks, quality, fit, discoveries or reactions. Each
+  alternate path passed 601 checks from an earned Quiet checkpoint,
+  preserving three earlier retries and the final technically good
+  French 75 that missed the request.
+* Unity passed 912 checks on the production source and 945 with the
+  original local practice overlay. Those suites overlap. Ten separate
+  practice Play Mode cases, 576 .NET tests and 186 Python tests passed.
+  A supplemental Play Mode fixture selected real bottle images and used
+  the input system to prepare and serve all nine drinks at each size.
+  The original four-night lifecycle retains its tests. The full campaign
+  retains the authored supply, discovery and Recommendation routes.
+* The 720p filter test on the normal first order showed a continuous
+  17 px stream in 137 sampled frames. The additional Manhattan test in
+  an isolated Development export reproduced the same 4E surface bands
+  within one displayed tenth of a millilitre of the old rye fill.
+  Slow, faster and released median differences changed from 1, 2 and
+  0 px to 3, 6 and 0 px. The stream remained continuous through all 87
+  sampled strain frames. The film compares actual 4E OS footage with
+  virtual Unity inputs at a fixed capture step. Its soundtrack contains
+  only the latter game mix. The first offline Negroni recording used a
+  real input clock during frame dumps and overpoured. Only the isolated
+  capture export uses a fixed clock for the repeated gestures.
+* A separate 720p route chose `seek`, withheld the Hanky Panky garnish
+  and retried with zest. Only the second attempt taught the recipe.
+  The guest departed once. Two early full-route runs later failed on
+  long frames during a shake and a strain respectively. Both resumed
+  from copies of the last two generations before the affected drink
+  and completed. The separate replays do not count as continuous runs.
+  Measurements on independent exports found blocking writes by the
+  diagnostic observer in both versions. The exact cost of each write
+  during the original failures is unknown.
+* `768c407` uses the existing in-memory sample buffer for hidden direct
+  campaign checks without media. It checks finalization, keeps the
+  normal game and gesture limits intact and leaves the release binary
+  at `97390f1`. The same route then passed 2,818 checks in one continuous
+  run with 48 attempts, 47 departures, seven memories and completed
+  Continue. The 186 Python tests passed again.
+* Eight timing passages used the same 60 fps target and D3D11 camera
+  rendered into a texture on two isolated Development exports per version.
+  Each covered 47 visits, all four methods and four continuous room samples.
+  At each size the control repeated the route in reverse version order
+  with a single open diagnostic stream flushed after each simulated click.
+  All corresponding control sequences, service outcomes, discoveries and
+  reactions matched. These are offscreen comparisons. The existing
+  foreground validator correctly returned INCOMPLETE on all eight.
+  On the new version 50 ms overruns fell from 23 to 6 at 720p and
+  from 29 to 1 at 1080p in the second trial. With a tool in hand,
+  the longest measured frame took 30.00 ms at 720p and
+  23.68 ms at 1080p across both trials. Median managed allocation
+  during those actions fell from 17,014 to 8,908 bytes per frame.
+
+**VALIDATION_DEBT**. Other desktop activity interrupted supplementary
+input. The two native Windows sequences use Stir. Build, Shake and Float
+at both resolutions have Unity input coverage. Physical keyboard receipt,
+the older Tab incident, low specification hardware and a new foreground
+47-visit timing trace remain unverified. The new offscreen p99 was
+0.14 to 0.29 ms higher across comparisons. There is concurrent system load.
+The validation click log blocked for up to 1.63 seconds in eligible samples.
+Its single-stream control was confined to the paired exports. Normal play
+does not write this log. Settings writes can also block in both versions.
+The longest measured settings write in the new version took 647 ms when
+turning off large text. The original backup and persistence semantics remain.
+
+**HUMAN_SIGNOFF_REQUIRED**. Please use the recordings and the portable
+build to judge the grip, stream, contact sounds, face size, hand and seat
+alignment, Korean reading comfort, rhythm and emotional continuity.
+
+**DEFERRED_PRESENTATION**. Character redraws and a broader animation pass
+remain deferred. The adjustments here cover room anchors and occlusion.
+
+**OUT_OF_SCOPE**. No new cocktail family, special guest arc, persistence
+format or full 3D conversion was introduced. This record does not change
+the frozen RC1, supersede the previous evidence or certify a final release.

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>설화 · 눈 내리는 밤의 한 잔</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="star" aria-hidden="true">✦</span> 설화</div>
+    <h1>눈 내리는 밤의 한 잔</h1>
+    <nav aria-label="바로 가기"><a href="#hands">네 가지 방식</a><a href="#motion">보행 비교</a><a href="#record">검증 기록</a>
+      <a class="play" href="../Builds/SURLHWA-DirectQ1-97390f1-Windows.zip" download>Windows 플레이 <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="spread">
+      <section class="screen" aria-labelledby="watch">
+        <div class="bar">
+          <h2 id="watch">주문부터 다음 손님까지</h2>
+          <div class="tabs" role="group" aria-label="재생할 영상">
+            <button data-film="new" aria-pressed="true">새로 시작</button>
+            <button data-film="continue" aria-pressed="false">이어 하기</button>
+            <button data-film="before" aria-pressed="false">수정 전</button>
+          </div>
+        </div>
+        <video id="main-film" controls playsinline preload="metadata" src="Service/new.mp4" poster="Service/new.webp" aria-label="첫날 우편 배달부의 주문과 설야 조주"></video>
+        <div class="chapters" aria-label="영상에서 바로 보기"></div>
+        <article aria-live="polite">
+          <div class="eyebrow" id="tier">일반 실행 · Windows 마우스 · 1280 × 720</div>
+          <h3 id="service">우편 배달부의 첫 잔, 설야</h3>
+          <p id="desc">위스키, 버무스, 물을 지거로 계량한 뒤 얼음과 함께 젓고 거릅니다.</p>
+        </article>
+      </section>
+      <aside>
+        <section aria-labelledby="compare">
+          <div class="bar tight"><h2 id="compare">같은 자리에 쌓인 깊이</h2>
+            <button data-large="room" class="plain">크게 보기 ↗</button>
+          </div>
+          <div id="room" class="comparison">
+            <img id="now" src="Room/pair-after.webp" alt="가구와 인물 비례를 다듬은 Q1">
+            <img id="then" class="before" src="Room/pair-before.webp" alt="수정 전 같은 Q1">
+            <span class="left">전</span><span class="right">후</span><i aria-hidden="true"></i>
+            <input type="range" min="0" max="100" value="45" aria-label="수정 전 화면의 비율">
+          </div>
+          <div class="scenes" role="group" aria-label="공간 비교 장면">
+            <button data-room="pair" aria-pressed="true">춘향과 몽룡</button>
+            <button data-room="prince" aria-pressed="false">어린 왕자</button>
+            <button data-room="solo" aria-pressed="false">18번째 밤</button>
+            <button data-room="coda" aria-pressed="false">일곱 기억</button>
+          </div>
+        </section>
+        <section aria-labelledby="size">
+          <div class="bar tight"><h2 id="size">인물과 가구의 비례</h2><button data-large="sizes" class="plain">나란히 확대 ↗</button></div>
+          <div id="sizes" class="sizes">
+            <figure><img src="Room/size-100.webp" alt="기존 공통 배율"><figcaption>기존 100%</figcaption></figure>
+            <figure><img src="Room/size-90.webp" alt="모두 90%"><figcaption>공통 90%</figcaption></figure>
+            <figure><img src="Room/size-80.webp" alt="모두 80%"><figcaption>공통 80%</figcaption></figure>
+            <figure class="pick"><img src="Room/size-split.webp" alt="적용한 바텐더 80%, 손님 90%"><figcaption>적용 80 · 90</figcaption></figure>
+          </div>
+          <p class="caption">바텐더 <b>80%</b> · 손님 <b>90%</b>　카메라와 초상 크기는 유지했습니다.</p>
+        </section>
+      </aside>
+    </div>
+    <section id="hands" class="chapter">
+      <div class="bar"><h2>병을 든 손, 네 가지 마무리</h2><span class="eyebrow">기법별 발췌 · 720p</span></div>
+      <p>병을 집어 용기 입구에 잠시 맞춘 뒤 오른쪽으로 움직이세요. 조금 기울이면 미세하게 따를 수 있습니다. 손을 놓으면 흐름이 멈추고, 따른 양은 남습니다. <kbd>B</kbd> 손길　<kbd>Tab</kbd> 도감　<kbd>PgUp</kbd> <kbd>PgDn</kbd> 선반 이동</p>
+      <p class="caption" id="technique-source">Stir는 일반 실행 영상에서 발췌했습니다. Build, Shake, Float는 별도 검증판에서 Unity 가상 마우스로 만든 잔입니다. 보충 녹화에는 초당 60프레임의 고정 시계를 사용했습니다.</p>
+      <div class="techniques" aria-describedby="technique-source">
+        <figure><video controls playsinline preload="none" poster="Service/stir.webp" src="Service/stir.mp4" aria-label="설야 젓기와 거르기"></video><figcaption><b>Stir</b> 설야</figcaption><p>천천히 그리는 원과 빨라진 원, 거름망 아래로 떨어지는 물줄기.</p></figure>
+        <figure><video controls playsinline preload="none" poster="Service/build.webp" src="Service/build.mp4" aria-label="네그로니 가볍게 젓고 장식하기"></video><figcaption><b>Build</b> 네그로니</figcaption><p>얼음을 넣은 잔에 직접 따르고 가볍게 저은 뒤 오렌지 슬라이스를 잔에 걸칩니다.</p></figure>
+        <figure><video controls playsinline preload="none" poster="Service/shake.webp" src="Service/shake.mp4" aria-label="진 피즈 흔들고 탄산수 더하기"></video><figcaption><b>Shake</b> 진 피즈</figcaption><p>얼음을 넣고 뚜껑을 닫아 흔듭니다. 잔에 옮긴 뒤 탄산수를 더합니다.</p></figure>
+        <figure><video controls playsinline preload="none" poster="Service/float.webp" src="Service/float.mp4" aria-label="만월 층 쌓기"></video><figcaption><b>Float</b> 만월</figcaption><p>보드카 위에 스푼을 대고 커피 리큐르와 크림을 낮게, 천천히 붓습니다.</p></figure>
+      </div>
+      <figure class="sensory" id="sensory">
+        <div class="bar">
+          <h3>손잡이와 물줄기, 젓는 속도와 집게 소리</h3>
+          <span class="eyebrow">720p 원본에서 같은 위치를 발췌 · 17초</span>
+        </div>
+        <div class="legend"><span>4E 검증 · 독립 조주대</span><span>본편 · Unity 입력 시뮬레이션</span></div>
+        <video controls playsinline preload="none" poster="Service/hands.webp" src="Service/hands.mp4" aria-label="왼쪽은 4E 독립 실행, 오른쪽과 소리는 본편 검증용 녹화"></video>
+        <figcaption class="caption">처음에는 라이 위스키를 느리게, 이어서 빠르게 젓습니다. 11초부터 맨해튼을 거르고, 13.4초부터 체리를 집습니다. 소리는 오른쪽 영상만 들립니다. 집게 장면은 잔과 내용물이 서로 다릅니다.</figcaption>
+      </figure>
+    </section>
+    <section id="pause" class="chapter">
+      <div class="bar"><h2>따르던 손을 멈췄을 때</h2><span class="eyebrow">각 9초</span></div>
+      <p class="caption">별도 검증판의 Unity 입력 시뮬레이션입니다. 마우스 버튼을 누른 채 Tab으로 도감을 열거나 Esc로 현재 조작을 취소했습니다. 두 영상 모두 약 6초에 도구를 다시 집습니다.</p>
+      <div class="pair interruptions">
+        <figure>
+          <video controls playsinline preload="none" poster="Service/tab.webp" src="Service/tab.mp4" aria-label="위스키를 따르는 중에 Tab으로 도감을 여는 장면"></video>
+          <figcaption><b>Tab · 1080p 큰 글씨</b>　스트레이너를 잘못 놓은 뒤 위스키를 따릅니다. 3.3초에 도감을 엽니다. 닫고 선반을 바꾼 뒤에도 지거에 21.5ml가 남았습니다.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="Service/escape.webp" src="Service/escape.mp4" aria-label="지거에서 혼합 잔으로 옮기는 중에 Esc로 중단하는 장면"></video>
+          <figcaption><b>Esc · 720p</b>　라이 위스키 36ml 중 6ml를 혼합 잔으로 옮긴 4.6초에 멈춥니다. 지거에 남은 30ml는 다시 집어 기울인 뒤에야 이동합니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="bar"><h2>같은 첫 주문, 서빙 직전</h2><span class="eyebrow">Windows · 720p</span></div>
+      <div class="pair">
+        <figure><a href="Service/before.webp"><img src="Service/before.webp" loading="lazy" alt="수정 전 세로 재료 목록"></a><figcaption>이전 제작판 · 세로 재료 목록</figcaption></figure>
+        <figure><a href="Service/after.webp"><img src="Service/after.webp" loading="lazy" alt="하단 병 선반으로 완성한 설야"></a><figcaption>이번 제작판 · 가로 병 선반과 도구</figcaption></figure>
+      </div>
+      <p>같은 주문에 Unity 입력을 시뮬레이션한 두 화면입니다. 각각 직접 계량해 서빙 잔에 118.09ml와 118.08ml가 남았습니다. 첫 화면의 일반 실행 영상은 별도로 만든 118.03ml 한 잔입니다.</p>
+      <div class="stock">
+        <div class="bar">
+          <h3>밤이 지나며 늘어나는 선반</h3>
+          <div class="tabs" role="group" aria-label="공급 시점">
+            <button data-stock="19" aria-pressed="false">12번째 밤 · 19종</button>
+            <button data-stock="22" aria-pressed="true">17번째 밤 · 22종</button>
+          </div>
+        </div>
+        <div class="scenes" role="group" aria-label="확인할 병 선반">
+          <button data-shelf="1" aria-pressed="false">베이스 스피릿</button>
+          <button data-shelf="2" aria-pressed="true">리큐르</button>
+          <button data-shelf="3" aria-pressed="false">와인과 아페리티프</button>
+          <button data-shelf="4" aria-pressed="false">믹서와 부재료</button>
+        </div>
+        <a id="stock-view" href="Service/shelf-22-2.png"><img loading="lazy" src="Service/shelf-22-2.png" alt="17번째 밤, 리큐르 선반 전체 화면 열기"></a>
+        <p class="caption">첫날 15종에서 시작해 17종, 19종, 22종으로 늘어납니다. 두 시점의 큰 글씨 화면을 골라 비교하세요. 선반을 누르면 원본 화면이 열립니다.</p>
+      </div>
+    </section>
+    <section id="motion" class="chapter">
+      <div class="bar"><h2>입구에서 의자까지</h2>
+        <div class="tabs" role="group" aria-label="보행 표본 해상도">
+          <button data-walk="720" aria-pressed="false">720p</button>
+          <button data-walk="1080" aria-pressed="true">1080p</button>
+        </div>
+      </div>
+      <div class="pair motion">
+        <figure>
+          <div class="walker"><img src="Room/walk-1080.webp" id="steps" alt="같은 시점의 보행을 왼쪽은 기존 크기, 오른쪽은 손님 90%로 비교" loading="lazy"></div>
+          <figcaption>왼쪽은 수정 전, 오른쪽은 적용한 모습입니다.</figcaption>
+        </figure>
+        <div>
+          <h3>같은 발걸음을 한 장씩</h3>
+          <p>손님의 발을 중심으로 잘라낸 화면입니다. 아래 막대를 움직이거나 좌우 방향키로 보행과 스툴의 가림을 살펴보세요.</p>
+          <div class="walk-controls">
+            <input id="frame" type="range" min="1" max="62" value="35" aria-label="보행 프레임">
+            <output for="frame">35 / 62</output>
+            <button class="play" id="slow">¼ 속도로 보기</button>
+          </div>
+          <p>Unity에서 첫 방문의 이동 경로를 1/60초 간격으로 재생했습니다. 전후 발 위치가 같았고, 같은 자세가 이어진 55쌍에서 위치를 맞춘 인물 안쪽 픽셀은 변하지 않았습니다.</p>
+          <p>정지 자세는 별도로 네 장면을 두 해상도에서 120프레임 간격으로 대조했습니다. 바텐더와 좌석 주변은 고정됐고, 창밖의 눈은 계속 내립니다.</p>
+        </div>
+      </div>
+    </section>
+    <section id="record" class="chapter">
+      <div class="bar"><h2>검증 기록과 남은 판단</h2><a class="plain" href="checks.json">측정 요약 열기 ↗</a></div>
+      <div class="record">
+        <div><h3>어디서 이어 왔나</h3>
+          <p>Phase 4E는 별도 빌드 없이 <a href="../Evidence/UX_Renewal_Phase4E/FINAL_BARTENDING_ACCEPTANCE.md">4D Player를 검증</a>했습니다. 로컬 <code>Assets/Surlhwa/BartendingPrototype</code>에 독립 씬과 소스가 남아 있었습니다. 리뉴얼판 시작 씬은 자체 세로 목록을 만들었고, 독립 씬은 본편 빌드에 들어가지 않았습니다. 처음 피드백을 주셨을 때의 실행 파일은 확인되지 않았습니다.</p>
+          <p>원본 그림 49개와 병을 잡고 기울이는 동작, 액면 표현을 재사용했습니다. 하단 선반, 입력과 손님 연결은 제작판 화면에 맞춰 다시 만들었습니다. 재료 수급과 주문, 판정과 저장은 캠페인이 맡습니다.</p>
+        </div>
+        <div><h3>왜 이 비율인가</h3>
+          <p>원화 밀도는 바텐더 52, 손님 70 px/unit이었습니다. 같은 배율 1.12에서 바텐더의 상체가 손님에 비해 크게 보였습니다. 둘 다 80%로 줄이면 앉은 손님의 표정이 작아집니다. 바텐더는 0.896, 손님은 1.008로 맞췄습니다.</p>
+          <p>직교 크기 4.85와 기존 각도를 유지했습니다. 선반과 수납장, 전시대에는 앞턱과 옆면을 더했고 스툴 아래에 발받침과 접촉 그림자를 넣었습니다. 비교 이미지는 같은 진행 시점을 불러온 Unity 플레이 모드 화면입니다.</p>
+        </div>
+      </div>
+      <div id="evidence">
+        <table aria-label="검증 방식별 결과">
+          <tbody>
+            <tr><th scope="row">Windows 일반 실행</th><td>새 게임은 첫날 우편 배달부의 설야, 이어 하기는 이전 제작판에서 42번의 방문을 마친 세이브 복사본으로 검증했습니다. 화면 크기와 로그 위치만 지정했습니다. 두 영상 모두 시작 메뉴에서 다음 손님까지 이어지며, 원본의 게임 영상은 편집하지 않았습니다.</td></tr>
+            <tr><th scope="row">입력과 계량</th><td>첫 잔은 위스키 59.03, 버무스 29.50, 물 29.50ml로 총 118.03ml입니다. 이어 하기 영상의 16초 지점에서는 진 60.01428ml 중 60ml가 지거로 들어가 혼합 잔으로 옮겨졌고 나머지는 넘침으로 기록돼 화면에 0.01ml로 표시됐습니다. Tab으로 도감이 열린 장면도 확인했습니다.</td></tr>
+            <tr><th scope="row">720p 조작</th><td>설야를 거르는 137프레임에서 물줄기가 손잡이에 가리지 않았습니다. 젓는 속도를 높이자 액면의 움직임은 4px에서 8px로 커졌습니다. 첫 병을 집고, 지거에 대고, 놓을 때의 소리는 13.8초부터 들을 수 있습니다.</td></tr>
+            <tr><th scope="row">캠페인 회귀</th><td>Windows 플레이어에서 Unity 입력을 시뮬레이션했습니다. 720p와 1080p에서 각각 20밤, 방문과 퇴장 47회, 레시피 9종, 기억 7개, 결말과 완료 후 이어 하기까지 2,793개 검사를 통과했습니다. 대체 결말은 각각 601개를 통과했습니다.</td></tr>
+            <tr><th scope="row">이전 판과 차이</th><td>저장 지점 279개와 조주 행동 373개가 일치했습니다. 네 번째 선반을 두 공급 시점에서 추가로 확인했습니다. 셰이커 왕복 횟수는 720p 두 잔, 1080p 세 잔이 달랐습니다. 인식, 준비, 품질, 요청 적합도와 손님 반응은 같았습니다.</td></tr>
+            <tr><th scope="row">별도 Unity 검사</th><td>프로덕션 소스의 Unity 검사 912개, 로컬 시제품을 포함한 검사 945개가 통과했습니다. 두 수치는 같은 검사를 포함합니다. 별도 포인터 시뮬레이션으로 아홉 잔씩 두 번 완성하고, 잘못된 드롭과 순서, 계량 중단, 재그립과 한글 표시 범위를 검사했습니다. 포커스 손실은 Unity 메시지로 재현했습니다.</td></tr>
+            <tr><th scope="row">중단과 복귀</th><td>별도 검증판에서 큰 글씨로 위스키를 따르며 Tab을 눌렀습니다. 도감을 닫고 다른 선반을 봐도 지거에 21.5ml가 남았습니다. 다시 집기 전 156프레임 동안 이송은 없었습니다. 맨해튼도 Esc로 멈췄을 때 지거 30ml와 혼합 잔 6ml가 유지됐습니다.</td></tr>
+            <tr><th scope="row">추가 분기</th><td>행키 팽키의 제스트를 빼고 내면 발견되지 않았고, 재시도에서 장식하자 한 번만 발견됐습니다. 이 분기를 검증하던 중 긴 프레임 멈춤과 겹쳐 라스트 워드의 흔들기와 드라이 마티니의 거르기가 각각 한 번 실패했습니다. 두 경우 모두 직전 저장에서 결말까지 재개했습니다. 진단 기록을 메모리에 모으도록 바꾼 뒤에는 처음부터 끝까지 2,818개 검사를 한 번에 통과했습니다.</td></tr>
+            <tr><th scope="row">프레임 비교</th><td>같은 PC의 숨김 카메라로 두 버전을 각각 네 번씩 측정했습니다. 적용판에서 도구를 잡은 동안의 최장 프레임은 720p 30.00ms, 1080p 23.68ms였습니다. 전체 99백분위는 0.14~0.29ms 높았습니다. 검증 로그와 겹친 긴 멈춤이 있었고, 실제 설정을 저장할 때도 최장 647ms가 걸렸습니다. 두 가지 기록 방식의 전체 표는 <a href="NOTES.md">측정 기록</a>에 있습니다.</td></tr>
+            <tr><th scope="row">남은 확인</th><td>Windows 일반 실행 두 영상은 Stir입니다. 다른 세 방식은 두 해상도에서 Unity 입력으로 확인했습니다. 다른 데스크톱 입력을 감지해 추가 OS 조작은 멈췄습니다. 실물 키보드, 전면 창의 47회 전체 프레임 시간, 저사양 PC는 확인하지 않았습니다.</td></tr>
+          </tbody>
+        </table>
+        <p><a href="NOTES.md">소스 위치와 재현 방법</a>　<a href="checks.json">세부 측정값과 해시</a></p>
+      </div>
+      <div class="manual">
+        <h3>직접 플레이하실 때</h3>
+        <p>ZIP 전체를 쓰기 가능한 새 폴더에 풀고 <code>Surlhwa.exe</code>를 여세요. 화면 크기는 <code>Play-720.cmd</code> 또는 <code>Play-1080.cmd</code>로 지정할 수 있습니다. 세이브와 게임 설정은 이 폴더의 <code>Profile</code>에 남습니다. 이전 버전의 세이브를 자동으로 가져오지 않습니다.</p>
+        <p>병의 무게감, 천천히 저을 때의 변화와 접촉음, 손님의 표정과 가구 비례에 대한 최종 판단은 플레이에 남겨 두었습니다.</p>
+      </div>
+    </section>
+    <footer>설화　·　production-rebuild　·　Unity 6000.3.7f1　·　Bar_Q1_Final　·　<span id="source">97390f1</span><a href="#watch">위로 ↑</a></footer>
+  </main>
+  <dialog aria-labelledby="zoom-title"><div class="bar"><h2 id="zoom-title">확대 비교</h2><button class="plain" id="close">닫기 ×</button></div><div id="detail"></div></dialog>
+</body>
+</html>
