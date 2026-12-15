@@ -167,6 +167,7 @@ namespace Surlhwa.Editor
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var pose=owner.Camera.worldToCameraMatrix;
             Capture(owner,label);
+            if(prepare && Environment.GetCommandLineArgs().Contains("-renewalCounter")) Counter(owner);
             if(owner.Content.Ending!=null && (state.Phase>=CampaignPhase.EndingReady || state.Phase==CampaignPhase.Complete)) {
                 var residual=owner.Workbench.GetComponentsInChildren<Renderer>().FirstOrDefault(r=>r.enabled && !r.forceRenderingOff);
                 if(residual!=null) throw new InvalidDataException("Departed service still visible: "+residual.name);
@@ -193,7 +194,83 @@ namespace Surlhwa.Editor
             }
         }
 
-        static void Capture(CampaignController owner,string label)
+        // Matched Play Mode renders of actual containers in a disposable, earned late service.
+        // Exact quantities are projection fixtures. The Player passage covers live input timing.
+        static void Counter(CampaignController owner)
+        {
+            var session=owner.Session; var input=owner.Input; var view=owner.Workbench;
+            if(session.Supply.Count!=22 || !session.CanInteract || view.ServingProfile!=0)
+                throw new InvalidOperationException("Use the late shelf in a fresh, focused session.");
+            void Clear()
+            {
+                owner.DiscardDrink(); session.ReleaseHeldInput();
+                if(session.Brew.Freeze().TotalMl!=0) throw new InvalidDataException("Discard");
+            }
+            void Present(string label,bool bottle=false)
+            {
+                var brew=session.Brew;
+                int revision=brew.Revision;
+                var served=brew.Freeze();
+                view.Refresh(brew,input,.1f);
+                view.SetPresentationVisibility(true,false);
+                owner.Ui.Refresh();
+                if(revision!=brew.Revision || view.ServingFillMl!=served.TotalMl || view.VisibleLayerCount!=served.Layers.Count ||
+                   view.ShakerFillMl!=brew.Container(ContainerRole.Shaker).TotalMl) throw new InvalidDataException(label);
+                Capture(owner,label,bottle ? new Rect(572,330,56,92) : new Rect(512,310,512,176));
+                File.AppendAllText(Path.Combine(output,"counter.tsv"),FormattableString.Invariant(
+                    $"{label}\t{view.ServingProfile}\t{input.SelectedIngredient}\t{brew.Container(ContainerRole.Jigger).TotalMl}\t{brew.Container(ContainerRole.Mixing).TotalMl}\t{view.ShakerFillMl}\t{served.TotalMl}\t{served.Layers.Count}\t{served.Garnish}\n"));
+            }
+            void Hold(string tool)
+            {
+                input.Begin(tool); input.Step(.1);
+                if(!input.AcceptedLiquidThisStep) throw new InvalidDataException("No accepted "+tool);
+                Present("held-"+tool);
+                input.Release(); view.Refresh(session.Brew,input,.12f);
+            }
+            Clear();
+            foreach(string id in session.Supply) {
+                input.SelectIngredient(id);
+                if(id!=input.SelectedIngredient || id.Any(c=>!char.IsLetterOrDigit(c) && c!='_')) throw new InvalidDataException(id);
+                Present("bottle-"+id,true);
+                var bottle=view.transform.Find("Selected bottle/Authored bottle").GetComponent<Renderer>();
+                if(bottle.sharedMaterial.GetTexture("_BaseMap").name!=id) throw new InvalidDataException("Bottle binding "+id);
+            }
+            foreach(string level in new[]{"empty","half","full"}) {
+                if(level!="empty") foreach(var pair in new[]{(ContainerRole.Jigger,"rye_whiskey"),(ContainerRole.Mixing,"dry_vermouth"),
+                    (ContainerRole.Serving,"campari"),(ContainerRole.Shaker,"green_chartreuse")})
+                    session.Brew.Pour(pair.Item2,pair.Item1,session.Brew.Container(pair.Item1).CapacityMl/2);
+                for(int p=0;p<4;p++) {
+                    if(view.ServingProfile!=p) throw new InvalidDataException("Wrong glass for "+level+" "+p);
+                    Present(level+"-"+p);
+                    view.CyclePresentationGlass();
+                }
+            }
+            Clear(); input.SelectIngredient("rye_whiskey"); Hold("pour");
+            session.Brew.Pour("rye_whiskey",ContainerRole.Jigger,40);
+            input.SelectTarget(ContainerRole.Mixing); Hold("transfer");
+            var b=session.Brew;
+            b.Pour("sweet_red_vermouth",ContainerRole.Mixing,60);
+            b.AddIce(ContainerRole.Mixing);
+            b.Pour("green_chartreuse",ContainerRole.Shaker,110); b.AddIce(ContainerRole.Shaker);
+            b.SetShakerClosed(true); Present("closed"); b.SetShakerClosed(false);
+            Hold("strain"); Hold("shaker_strain");
+            b.Pour("campari",ContainerRole.Serving,60); b.AddIce(ContainerRole.Serving);
+            b.Garnish("orange_slice","rim"); Present("iced");
+            foreach(bool high in new[]{false,true}) {
+                Clear(); b=session.Brew;
+                var recipe=owner.Content.Catalog.Recipes["recipe_manwol"];
+                foreach(var id in recipe.LayerOrder) {
+                    b.Pour(id,ContainerRole.Jigger,recipe.Amounts[id]); b.BeginFloat();
+                    b.UpdateFloat(30000000,.2m,high ? .95 : .1); b.EndFlow();
+                }
+                var layers=b.Freeze().Layers;
+                if(layers.Count!=3 || layers.Skip(1).Any(x=>x.LowerBoundaryGood==high)) throw new InvalidDataException("Float boundaries");
+                Present(high ? "float-high" : "float-low");
+            }
+            Clear();
+        }
+
+        static void Capture(CampaignController owner,string label,Rect? logicalCrop=null)
         {
             var camera=owner.Camera;
             var canvas=owner.Ui.GetComponentInChildren<Canvas>();
@@ -210,7 +287,9 @@ namespace Surlhwa.Editor
                         Canvas.ForceUpdateCanvases();
                     }
                     Draw(camera,target);
-                    Save(target,new Rect(0,0,target.width,height),$"{label}-{height}");
+                    var region=logicalCrop ?? new Rect(0,0,1280,720);
+                    var factor=height/720f;
+                    Save(target,new Rect(region.position*factor,region.size*factor),$"{label}-{height}");
                     if(ui) foreach(var text in canvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>())
                         if(text.isActiveAndEnabled && !string.IsNullOrWhiteSpace(text.text) && text.isTextOverflowing)
                             throw new InvalidDataException($"Text overflow at {label}/{height}: "+text.text);

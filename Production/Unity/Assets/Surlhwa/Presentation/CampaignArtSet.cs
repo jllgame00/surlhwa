@@ -16,5 +16,6 @@ namespace Surlhwa.Presentation
         public Sprite Linen, Facing, Leaf, Plate, BookMark, Hem;
         public Sprite Key, Call, Row, Picked, Over, Down, Off, Brackets;
         public Sprite BlankPage, HeardPage, KeptPage;
+        public Texture2D[] SupplyBottles;
     }
 }

@@ -61,3 +61,26 @@ MonoBehaviour:
   Picked: {fileID: 21300000, guid: 05bd99bb8e85d854ad58405176b52678, type: 3}
   Plate: {fileID: 21300000, guid: 2f6318a19fce7af8b7dc93ac36efcc07, type: 3}
   Row: {fileID: 21300000, guid: 1909809b541611b6b572e621f5992e98, type: 3}
+  SupplyBottles:
+  - {fileID: 2800000, guid: dd8a94b5fa852d06596d3e911767b9be, type: 3}
+  - {fileID: 2800000, guid: 243b1155b5cb0cde80823546bb56bb68, type: 3}
+  - {fileID: 2800000, guid: 66b4078a489d06e36c38ced9c7bf58d3, type: 3}
+  - {fileID: 2800000, guid: ebd929f524a41c105d4a50b795a17567, type: 3}
+  - {fileID: 2800000, guid: a11d76937141949fbaf22f1268e06828, type: 3}
+  - {fileID: 2800000, guid: 8c273931e06a3ef77c9edc5e000969b8, type: 3}
+  - {fileID: 2800000, guid: 66ab725d365c84d246348758ed8f82c6, type: 3}
+  - {fileID: 2800000, guid: bfbd9cbea3c176c19399b173c14e247a, type: 3}
+  - {fileID: 2800000, guid: 92858c302682d4bd29afcc388cd737e8, type: 3}
+  - {fileID: 2800000, guid: 5ed467e445b3a79d431d73172e19979d, type: 3}
+  - {fileID: 2800000, guid: e918908a12e389a45c63728835bbfd04, type: 3}
+  - {fileID: 2800000, guid: dd1ad8d35f3f868072b5b704ce74768a, type: 3}
+  - {fileID: 2800000, guid: 880cf21bd4ac7cbfed36b654d102f605, type: 3}
+  - {fileID: 2800000, guid: 37702c7bb950216819893020e2f90b42, type: 3}
+  - {fileID: 2800000, guid: 7e85a16b40c11324fec31bb9a0844eb0, type: 3}
+  - {fileID: 2800000, guid: 3b2b3d31ba2af5582e7910e7c3e33b52, type: 3}
+  - {fileID: 2800000, guid: 6afa77391971ac5829f83e8eb7de4efe, type: 3}
+  - {fileID: 2800000, guid: 1f9244ec1a1b1931a5d4dc1c5bbb1994, type: 3}
+  - {fileID: 2800000, guid: dfae6a5aea5d0913b7eeea1da806826b, type: 3}
+  - {fileID: 2800000, guid: 44ecf21196796ac0dc60c37a49c6bc15, type: 3}
+  - {fileID: 2800000, guid: b142a3b02a61bd1f2541b01557a17da5, type: 3}
+  - {fileID: 2800000, guid: ed401f82cf640d2583d2ce06a7eaf159, type: 3}

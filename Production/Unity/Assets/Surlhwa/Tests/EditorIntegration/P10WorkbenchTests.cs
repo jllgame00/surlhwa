@@ -32,6 +32,17 @@ namespace Surlhwa.SpatialTests
             var art=AssetDatabase.LoadAssetAtPath<CampaignArtSet>("Assets/Surlhwa/FinalArt/FinalArt.asset");
             Assert.That(art,Is.Not.Null,"Final candidate has its own optional art bindings."); return art;
         }
+        [Test] public void FinalBottleArtMatchesExactPhysicalIdentities()
+        {
+            var content=CampaignContentLoader.Load(File.ReadAllText("../Content/Campaign/act7.json"));
+            var bottles=FinalArt().SupplyBottles;
+            Assert.That(bottles.Select(t=>t.name),Is.EquivalentTo(content.Supply));
+            foreach(var texture in bottles) {
+                Assert.That(texture.filterMode,Is.EqualTo(FilterMode.Point));
+                Assert.That(texture.mipmapCount,Is.EqualTo(1));
+                Assert.That(texture.wrapMode,Is.EqualTo(TextureWrapMode.Clamp));
+            }
+        }
         [Test] public void LegacyArtRetainsTwoManualProfilesAndActualComposition()
         {
             view.ApplyArt(AssetDatabase.LoadAssetAtPath<CampaignArtSet>("Assets/Surlhwa/Act1Assets/ProductionArt/Act1Art.asset"));

@@ -32,6 +32,7 @@ namespace Surlhwa.Presentation
         private Vector3 servingHome;
         private readonly List<MeshFilter> layerFills=new List<MeshFilter>();
         private CampaignArtSet art; private GameObject rocksShell,cocktailShell,tallShell,fluteShell; private Transform floatSpoon,strainer;
+        private Material bottleSurface; private string picturedIngredient;
         private LineRenderer spoonRunoff;
         private MeshFilter servingIceArt;
         private Renderer[] presentationRenderers;
@@ -66,7 +67,7 @@ namespace Surlhwa.Presentation
             foreach(var node in new[]{bottle,jigger,mixing,serving})
                 foreach(var line in node.GetComponentsInChildren<LineRenderer>()) line.enabled=false;
             foreach(string name in new[]{"Bottle glass","Label"}) bottle.Find(name).gameObject.SetActive(false);
-            Shell(bottle,"Authored bottle",new Rect(-.15f,0,.30f,.68f),art.Bottle);
+            bottleSurface=Shell(bottle,"Authored bottle",new Rect(-.15f,0,.30f,.68f),art.Bottle).GetComponent<Renderer>().sharedMaterial;
             Shell(jigger,"Authored jigger",new Rect(-.17f,0,.34f,.40f),art.Jigger);
             Shell(mixing,"Authored mixing glass",new Rect(-.245f,0,.49f,.57f),art.Mixing);
             rocksShell=Shell(serving,"Authored rocks glass",new Rect(-.21f,0,.42f,.52f),art.Rocks);
@@ -169,6 +170,11 @@ namespace Surlhwa.Presentation
         {
             if(!initialized) return;
             if(ExtendedTools && shaker==null) BuildExtendedTools();
+            if(art?.SupplyBottles!=null && picturedIngredient!=adapter?.SelectedIngredient) {
+                picturedIngredient=adapter?.SelectedIngredient;
+                var selected=art.SupplyBottles.FirstOrDefault(t=>t!=null && t.name==picturedIngredient);
+                bottleSurface.SetTexture("_BaseMap",selected ?? art.Bottle);
+            }
             foreach(var d in depth) d.gameObject.SetActive(!FlatTools);
             var zero=brew==null;
             if(zero || lastRevision!=brew.Revision || lastGlass!=ServingProfile)
