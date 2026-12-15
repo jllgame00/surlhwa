@@ -69,9 +69,11 @@ namespace Surlhwa.Presentation
             WalkMeshes[frame%WalkMeshes.Length]!=null && WalkMaterials[frame%WalkMaterials.Length]!=null;
 
         public void ResetMotion() { observedFrame=-1; mirrored=walking=onFeet=false; }
-        public void Present(CharacterMotionSample sample)
+        // Only a live transition from standing can make the chair sound.
+        public bool Present(CharacterMotionSample sample)
         {
-            if(!PoseReady) { Show(false,false); return; }
+            if(!PoseReady) { Show(false,false); return false; }
+            bool tookSeat=onFeet && sample.Seated;
             transform.position=sample.Position;
             if(sample.Walking && HasWalkFrame(sample.Frame)) ShowWalkFrame(sample.Frame);
             else {
@@ -81,15 +83,18 @@ namespace Surlhwa.Presentation
             mirrored=!sample.Seated && sample.Mirrored;
             walking=sample.Walking;
             onFeet=!sample.Seated;
+            return tookSeat;
         }
-        public bool ObserveFootContact(CharacterMotionSample sample,bool active)
+        public bool ObserveFootContact(CharacterMotionSample sample,bool active,Camera camera)
         {
             if(!active || !PoseReady || !Renderer.enabled || !sample.Walking) return false;
             if(observedFrame==sample.Frame) return false;
             observedFrame=sample.Frame;
             // Four source frames alternate planted 0/2 and passing 1/3. A hitch
             // observes only the current frame; absent art never invents a step.
-            return sample.Frame%2==0 && HasWalkFrame(sample.Frame);
+            if(sample.Frame%2!=0 || !HasWalkFrame(sample.Frame) || camera==null) return false;
+            var foot=camera.WorldToViewportPoint(sample.Position);
+            return foot.z>0 && foot.x>=0 && foot.x<=1 && foot.y>=0 && foot.y<=1;
         }
         public void ComposePresentation(Quaternion rotation,float scale,Vector3 seatedDepth,Camera camera,bool sitsRight=false)
         {

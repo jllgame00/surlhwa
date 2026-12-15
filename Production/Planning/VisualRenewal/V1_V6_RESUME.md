@@ -96,3 +96,13 @@ Use `-renewalCast` with the earned gallery, no UI, covering `prince-intro-First`
 * `vr-v5-clear.xml` passed **130/130** including the open-room projection over 25 drift times in each camera. [Visibility checks](../../Validation/VisualRenewal/Cast/visibility.json) found 0 above-ankle differences across 373 submitted samples per size, down from 207 and 208 affected samples. The near snow cap still masks the bottom of shoes at entry. Rerun `node Production/Tools/VisualRenewal/Final/cast-review.mjs Production/Temp/VisualRenewalFinal/Runs v5-clear`. `v5-clear-walk` retains the same solo foot coordinates and zero changed pixels on 55 held-pose pairs at each size.
 
 Next V5 contact timing and live motion. Then V6 production build, complete campaign, foreground metrics, OS input, media, debt and owner package. Keep the original standalone Player and guarded files untouched.
+
+### V5 contact and timing · 2026-12-15
+
+Depth checkpoint `7c15f91`. The matched-loudness Control, Body and Roll comparison used the existing original sources. Keep the grounded Body foot in the Final scene. The new Rocks source retains the 56-square cleanup-glass bounds. No audio or body asset changed.
+
+Nine new tests failed before the timing pass in `vr-v5-cues-red.xml`. At 60 Hz the pair could double a foot accent 33 ms later. The solo could step again past the edge. A late chair cue belonged to entering Intro, including an already seated Continue. The first visible bun stride could show Coat. The updated presentation observes each visible planted frame once on the shared source, plays the chair on the first live sit and binds the ordinary guest before travel. The pose clock now respects the same 250 ms upper bound per frame as the controller's session tick. The 1.5 s session stages remain intact.
+
+`vr-v5-steps.xml` passed **139/139**, including 24/30/60/120 Hz samples in both directions, focus loss, skipped frames, missing bindings and silent reading. All 414 protected local files still match. Review live movement and mix at playback rate in the V6 Windows Player.
+
+Next V6. Keep the existing serialized final campaign and stop the old PrepareScene route from replacing its art with the earlier set. Use a separate Player, evidence folders and isolated saves. Repeat the native room, journal and counter captures, prove the full route and measure foreground play. Maintain the actual proof inputs and record human checks separately.

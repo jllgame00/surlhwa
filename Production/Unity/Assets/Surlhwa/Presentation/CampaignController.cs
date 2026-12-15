@@ -195,11 +195,12 @@ namespace Surlhwa.Presentation
             }
             var phase=Session.State.Phase; int encounter=Session.State.SlotIndex;
             if(motionSession!=Session || lastPhase!=phase || lastEncounter!=encounter) {
+                if(motionSession!=Session || lastEncounter!=encounter) CampaignCharacterArt.BindOrdinary(Ordinary,Art,encounter);
                 motionSession=Session; poseClock=0; lastPhase=phase; lastEncounter=encounter;
                 foreach(var guest in new[]{Ordinary,Prince,Quixote,Hamlet,Faust,SimCheong,Odysseus}) guest?.ResetMotion();
-                if(phase==CampaignPhase.Arriving) Audio?.Cue("entrance"); if(phase==CampaignPhase.Intro) Audio?.Cue("seat");
+                if(phase==CampaignPhase.Arriving) Audio?.Cue("entrance");
             }
-            if(Session.CanInteract) poseClock+=Time.unscaledDeltaTime;
+            if(Session.CanInteract) poseClock+=Mathf.Min(Time.unscaledDeltaTime,.25f);
             if(CampaignCastView.OwnsGuest(Session.CurrentEncounter.GuestId)) {
                 presentedSolo?.Show(false,true); presentedSolo=null;
                 foreach(var guest in new[]{Ordinary,Prince,Quixote,Hamlet,Faust,SimCheong,Odysseus}) guest?.Show(false,true);
@@ -216,8 +217,8 @@ namespace Surlhwa.Presentation
             if(phase==CampaignPhase.Welcome || phase==CampaignPhase.Complete || phase>=CampaignPhase.EndingReady || phase==CampaignPhase.NightIntro || phase==CampaignPhase.NightEnd) { actor.Show(false,true); return; }
             Vector3 entry=new Vector3(-4.25f,activeSeat.y,-2.65f);
             var sample=CharacterMotionSample.At(phase,poseClock,activeSeat,entry,CharacterMotionSample.Exit(Camera,entry));
-            actor.Present(sample);
-            if(actor.ObserveFootContact(sample,Session.CanInteract)) Audio?.Cue("foot");
+            if(actor.Present(sample) && phase==CampaignPhase.Arriving) Audio?.Cue("seat");
+            if(actor.ObserveFootContact(sample,Session.CanInteract,Camera)) Audio?.Cue("foot");
         }
         private void OnApplicationFocus(bool focus) { Input?.Stop(); Session?.SetFocus(focus); }
         private void OnDestroy() { Session?.Dispose(); if(Workbench!=null) Destroy(Workbench.gameObject); }

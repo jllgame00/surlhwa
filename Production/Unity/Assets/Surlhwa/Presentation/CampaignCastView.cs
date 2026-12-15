@@ -16,6 +16,8 @@ namespace Surlhwa.Presentation
         private CampaignPhase lastPhase=(CampaignPhase)(-1);
         private object lastSession;
         private string lastEncounter;
+        private int lastPlant=-1;
+        private bool seatPlayed;
         private CharacterView boundFirst,boundSecond;
         public static bool OwnsGuest(string id) => id=="guest_chunhyang" || id=="guest_mongryong";
 
@@ -55,17 +57,13 @@ namespace Surlhwa.Presentation
             if(SharedCupAnchor!=null) SharedCupAnchor.position=new Vector3((first.x+second.x)*.5f+.1714286f,1.055f,-.65f);
             if(lastPhase!=phase || lastSession!=owner.Session || lastEncounter!=encounter.Id) {
                 lastPhase=phase; lastSession=owner.Session; lastEncounter=encounter.Id;
+                lastPlant=-1; seatPlayed=false;
                 owner.Chunhyang?.ResetMotion(); owner.Mongryong?.ResetMotion();
             }
             bool chunhyang=encounter.GuestIds.Contains("guest_chunhyang");
             bool mongryong=encounter.GuestIds.Contains("guest_mongryong");
-            bool firstContact=Present(owner.Chunhyang,chunhyang,first,phase,poseClock,false,Vector3.zero);
-            bool secondContact=Present(owner.Mongryong,mongryong,second,phase,poseClock,true,Paired ? second-first : Vector3.zero);
-            // Both paths arrive/leave within the authoritative 1.5-second logical stage.
-            // Quiet listening is a still seated frame; silence never borrows another actor's loop.
-            // Two independently observed contacts may coincide. Keep one quiet
-            // accent on the existing non-spatial source, not double gain.
-            if(firstContact || secondContact) owner.Audio?.Cue("foot");
+            Present(owner.Chunhyang,chunhyang,first,phase,poseClock,false,Vector3.zero);
+            Present(owner.Mongryong,mongryong,second,phase,poseClock,true,Paired ? second-first : Vector3.zero);
             if(owner.Workbench!=null) {
                 Vector3? at=null;
                 if(phase!=CampaignPhase.Brewing && owner.PresentedService!=null) {
@@ -83,15 +81,22 @@ namespace Surlhwa.Presentation
             if(!ready && warned.Add(actor)) Debug.LogWarning("Campaign cast presentation missing: "+actor.name+". Logical staging remains available; visual acceptance fails.");
             return ready;
         }
-        private bool Present(CharacterView actor,bool present,Vector3 seat,CampaignPhase phase,float clock,bool second,Vector3 spacing)
+        private void Present(CharacterView actor,bool present,Vector3 seat,CampaignPhase phase,float clock,bool second,Vector3 spacing)
         {
-            if(!present || !Ready(actor)) { HideActor(actor); return false; }
+            if(!present || !Ready(actor)) { HideActor(actor); return; }
             // Keep the order of the two chairs through the entire visible aisle.
             var entry=new Vector3(-4.25f,seat.y,second && !Paired ? -2.94f : -2.65f);
             var sample=CharacterMotionSample.At(phase,clock,seat,entry+spacing,CharacterMotionSample.Exit(owner.Camera,entry)+spacing,
                 second ? .12f : .18f,second && Paired ? .04f : 0);
-            actor.Present(sample);
-            return actor.ObserveFootContact(sample,owner.Session?.CanInteract==true);
+            // The pair shares a non-spatial source. Their stagger can span several display frames.
+            if(actor.Present(sample) && phase==CampaignPhase.Arriving && !seatPlayed) {
+                seatPlayed=true;
+                owner.Audio?.Cue("seat");
+            }
+            if(actor.ObserveFootContact(sample,owner.Session?.CanInteract==true,owner.Camera) && sample.Frame>lastPlant) {
+                lastPlant=sample.Frame;
+                owner.Audio?.Cue("foot");
+            }
         }
         public void ApplyView(bool focused)
         {

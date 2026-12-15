@@ -8,7 +8,6 @@ namespace Surlhwa.Presentation
     public sealed class CampaignCharacterArt : MonoBehaviour
     {
         private CampaignController owner;
-        private int slot=-1;
         private float clock;
         private object observedSession;
         private string previousText;
@@ -19,8 +18,17 @@ namespace Surlhwa.Presentation
         private Material cleaningMaterial;
         public void Initialize(CampaignController controller)
         {
-            owner=controller; observedSession=null; previousText=null; slot=-1; clock=0; wiping=false; endingSettled=false;
+            owner=controller; observedSession=null; previousText=null; clock=0; wiping=false; endingSettled=false;
             if(cleaningGlass!=null) cleaningGlass.SetActive(false);
+        }
+        // Bind before the first visible stride, including a direct Continue.
+        internal static void BindOrdinary(CharacterView guest,CampaignArtSet art,int slot)
+        {
+            if(guest==null || art==null) return;
+            var frames=slot%2==0 ? art.OrdinaryCoat : art.OrdinaryBun;
+            if(frames==null || frames.Length!=4) return;
+            guest.StandingMaterial=frames[0]; guest.SeatedMaterial=frames[1];
+            guest.WalkMaterials=new[]{frames[2],frames[0],frames[3],frames[0]};
         }
         private void LateUpdate()
         {
@@ -36,23 +44,12 @@ namespace Surlhwa.Presentation
             bool ending=owner.Content?.Ending!=null && (phase>=CampaignPhase.EndingReady || phase==CampaignPhase.Complete);
             bool rebound=observedSession!=session;
             if(rebound) {
-                observedSession=session; previousText=text; slot=-1; clock=0; wiping=false;
+                observedSession=session; previousText=text; clock=0; wiping=false;
                 // Continue establishes a stable pose at the current line. It does
                 // not replay a gesture whose live entry was never observed.
                 endingSettled=ending && (phase==CampaignPhase.Complete || text=="text_rc1_0007" || text=="text_rc1_0008");
             }
             if(session.CanInteract) clock+=Mathf.Min(Time.unscaledDeltaTime,.1f);
-            if(slot!=session.State.SlotIndex)
-            {
-                slot=session.State.SlotIndex;
-                // Stable visual variety, not a second guest identity or saved progression.
-                var frames=slot%2==0 ? art.OrdinaryCoat : art.OrdinaryBun;
-                if(frames!=null && frames.Length==4 && owner.Ordinary!=null)
-                {
-                    owner.Ordinary.StandingMaterial=frames[0]; owner.Ordinary.SeatedMaterial=frames[1];
-                    owner.Ordinary.WalkMaterials=new[]{frames[2],frames[0],frames[3],frames[0]};
-                }
-            }
             if(ending && !rebound && text=="text_rc1_0007" && previousText!=text) { wiping=true; endingSettled=false; wipeStarted=clock; }
             if(wiping && (text!="text_rc1_0007" || clock-wipeStarted>=.95f)) { wiping=false; endingSettled=true; }
             previousText=text;

@@ -86,7 +86,7 @@ namespace Surlhwa.SpatialTests
             // Bypass only the controller's automatic phase-reset/increment so this
             // fixture can inspect exact points within the existing 1.5 s boundary.
             Field("lastPhase",owner.Session.State.Phase); Field("lastEncounter",owner.Session.State.SlotIndex);
-            Field("poseClock",elapsed-(owner.Session.CanInteract ? Time.unscaledDeltaTime : 0));
+            Field("poseClock",elapsed-(owner.Session.CanInteract ? Mathf.Min(Time.unscaledDeltaTime,.25f) : 0));
             Invoke(owner,"AnimateGuest"); view.ApplyActors();
         }
         private void ArtAt(float elapsed)
@@ -273,6 +273,56 @@ namespace Surlhwa.SpatialTests
             Assert.That(Vector3.Distance(before,actor.transform.position),Is.GreaterThan(.01f));
             Assert.That(actor.FeetAnchor.position.y,Is.EqualTo(seat.y).Within(.0001f));
             Assert.That(Feet,Is.Zero,"A static fallback has no authored planted walk-frame contact.");
+        }
+
+        [TestCase(24)][TestCase(30)][TestCase(60)][TestCase(120)]
+        public void PairedWalkAccentsOnePlantedFramePerBeatAtPlaybackRate(int hz)
+        {
+            foreach(var phase in new[]{CampaignPhase.Arriving,CampaignPhase.Departing}) {
+                At(24,phase,reserved:true);
+                int start=Feet; float last=-1;
+                for(int i=1;i<=hz*1.5f;i++) {
+                    int before=Feet; float time=(float)i/hz;
+                    Pose(time);
+                    if(Feet==before) continue;
+                    Assert.That(Feet-before,Is.EqualTo(1));
+                    Assert.That(time-last,Is.GreaterThan(.20f),phase+" doubled at "+time);
+                    last=time;
+                }
+                Assert.That(Feet-start,Is.EqualTo(4),phase.ToString());
+            }
+        }
+
+        [Test] public void PlantedFramesBeyondTheLeftEdgeStayQuiet()
+        {
+            At(0,CampaignPhase.Departing);
+            Pose(1.21f);
+            Assert.That(owner.Camera.WorldToViewportPoint(owner.Ordinary.FeetAnchor.position).x,Is.LessThan(0));
+            Assert.That(Feet,Is.Zero);
+        }
+
+        [TestCase(0)][TestCase(19)][TestCase(24)]
+        public void SeatAccentBelongsToTheLiveContactOnly(int slot)
+        {
+            var source=(AudioSource)typeof(CampaignAudio).GetField("cue",Hidden).GetValue(owner.Audio);
+            // A non-foot accent resets the pitch. Use a sentinel to observe a one-shot in Edit Mode.
+            At(slot,CampaignPhase.Arriving,reserved:slot>=17);
+            Pose(1.24f); source.pitch=.8f;
+            Pose(1.30f); Assert.That(source.pitch,Is.EqualTo(1f).Within(.001f));
+            source.pitch=.8f; Pose(1.36f); Pose(1.49f);
+            Assert.That(source.pitch,Is.EqualTo(.8f).Within(.001f));
+            At(slot,CampaignPhase.Intro,reserved:slot>=17);
+            Field("lastPhase",(CampaignPhase)(-1)); Invoke(owner,"AnimateGuest");
+            Assert.That(source.pitch,Is.EqualTo(.8f).Within(.001f),"Reading an existing checkpoint is silent.");
+        }
+
+        [Test] public void OrdinaryFirstFrameAlreadyUsesTheNewVisitorsOwnWalkArt()
+        {
+            foreach(int slot in new[]{18,21,18}) {
+                At(slot,CampaignPhase.Arriving,reserved:true); Pose(.02f);
+                var expected=slot==18 ? owner.Art.OrdinaryCoat : owner.Art.OrdinaryBun;
+                Assert.That(owner.Ordinary.Renderer.sharedMaterial,Is.SameAs(expected[2]));
+            }
         }
 
         [Test] public void AFrameJumpDoesNotInventASkippedContactAndPauseCannotReplayTheSameFoot()
