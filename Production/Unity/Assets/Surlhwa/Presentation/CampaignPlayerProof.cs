@@ -566,14 +566,17 @@ namespace Surlhwa.Presentation
             {
                 foreach(var a in recipe.Amounts) { if(a.Key==recipe.DashIngredient) continue; yield return Target(ContainerRole.Jigger); yield return Pour(a.Key,a.Value,ContainerRole.Jigger); yield return Press(Key.E,2); }
                 yield return Target(ContainerRole.Mixing); if(recipe.DashIngredient!=null) { yield return SelectIngredient(recipe.DashIngredient); yield return Press(Key.D); } yield return Press(Key.I);
-                Vector2 center=owner.Camera.WorldToScreenPoint(owner.Workbench.MixingCenter); float radius=Screen.height/(2*owner.Camera.orthographicSize)*.25f;
+                Vector2 center=owner.Ui.Bench?.StirScreen ?? (Vector2)owner.Camera.WorldToScreenPoint(owner.Workbench.MixingCenter); float radius=Screen.height/(2*owner.Camera.orthographicSize)*.25f;
                 pointer=center+Vector2.right*radius; Queue(); yield return null; keys=new[]{Key.S}; Queue();
                 stirCenter=center; stirRadius=radius; stirAngle=0; stirInput=true;
                 float until=Time.realtimeSinceStartup+20;
                 while(owner.Session.Brew.StirAcceptedDegrees<1080) { if(Time.realtimeSinceStartup>until) { stirInput=false; Fail("Stir stalled"); yield break; } yield return null; }
                 stirInput=false;
                 keys=Array.Empty<Key>(); Queue(); yield return null; yield return Press(Key.R,4); if(recipe.RequiredGarnish=="cherry") yield return Press(Key.C);
-                if(recipe.RequiredGarnish=="orange_zest" && !omitZest) yield return Click("제스트 Z");
+                if(recipe.RequiredGarnish=="orange_zest" && !omitZest) {
+                    if(owner.Ui.Bench!=null) yield return Press(Key.Z);
+                    else yield return Click("제스트 Z");
+                }
             }
             else if(recipe.Method=="build")
             { yield return Target(ContainerRole.Serving); yield return Press(Key.I); foreach(var a in recipe.Amounts) yield return Pour(a.Key,a.Value,ContainerRole.Serving); yield return Press(Key.G); yield return Press(Key.O); }

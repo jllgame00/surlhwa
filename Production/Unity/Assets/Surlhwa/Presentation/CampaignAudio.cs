@@ -11,6 +11,7 @@ namespace Surlhwa.Presentation
         private bool wasComplete,musicActive;
         private float roomEnvelope=1,winterEnvelope=1,musicEnvelope;
         private int footIndex,lastShakeReversal=-1;
+        private float lastStirMotion;
         public bool PhysicalPlaying => physical!=null && physical.isPlaying;
         public void Initialize(CampaignController controller)
         {
@@ -49,6 +50,20 @@ namespace Surlhwa.Presentation
             if(!available) { StopPhysical(); cue.Stop(); return; }
 
             var brew=session.Brew;
+            physical.pitch=1;
+            if(input?.ActiveTool=="stir" && brew?.StirActive==true && owner.Stir!=null &&
+               (input.AcceptedStirThisStep || physical.clip==owner.Stir)) {
+                if(input.AcceptedStirThisStep) lastStirMotion=Time.unscaledTime;
+                float energy=owner.Ui?.Bench?.StirSpeed ?? .5f;
+                float envelope=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.055f,.15f,Time.unscaledTime-lastStirMotion));
+                physical.volume=master*envelope*Mathf.Lerp(.13f,.29f,energy);
+                physical.pitch=Mathf.Lerp(.94f,1.07f,energy);
+                // A pause in one grip keeps the loop's phase at zero gain.
+                if(physical.clip!=owner.Stir) {
+                    physical.Stop(); physical.loop=true; physical.clip=owner.Stir; physical.Play();
+                }
+                return;
+            }
             if(input?.ActiveTool=="shake" && brew?.ShakeActive==true) {
                 if(observedShake!=brew) { observedShake=brew; lastShakeReversal=-1; }
                 if(owner.Shake==null) { StopPhysical(); return; }
@@ -59,8 +74,7 @@ namespace Surlhwa.Presentation
                 return; // A short contact tail can decay; stationary frames never restart it.
             }
             observedShake=null; lastShakeReversal=-1;
-            AudioClip clip=input?.AcceptedStirThisStep==true && brew?.StirActive==true ? owner.Stir :
-                input?.AcceptedLiquidThisStep==true && brew?.FlowActive==true ?
+            AudioClip clip=input?.AcceptedLiquidThisStep==true && brew?.FlowActive==true ?
                 (input.ActiveTool=="strain" || input.ActiveTool=="shaker_strain" ? owner.Strain : owner.Pour) : null;
             if(clip==null) StopPhysical();
             else if(physical.clip!=clip || !physical.loop || !physical.isPlaying) {
@@ -73,7 +87,11 @@ namespace Surlhwa.Presentation
             ObserveSession();
             if(owner.Session?.CanInteract!=true) return;
             var clip=action=="ice" ? owner.Ice : action=="seat" ? owner.Seat : action=="entrance" ? owner.Entrance : action=="foot" ? owner.Foot : owner.Glass;
-            if(clip!=null) { cue.pitch=action=="foot" ? (++footIndex%2==0 ? .98f : 1.02f) : 1; cue.PlayOneShot(clip); }
+            if(action=="pinch" || action=="lid") clip=owner.Shake ?? owner.Glass;
+            if(clip==null) return;
+            cue.pitch=action=="foot" ? (++footIndex%2==0 ? .98f : 1.02f) :
+                action=="lift" ? .86f : action=="pinch" ? 1.36f : action=="rim" ? 1.16f : action=="return" ? .76f : 1;
+            cue.PlayOneShot(clip,action=="pinch" ? .53f : action=="rim" ? .42f : action=="lift" || action=="return" ? .29f : 1);
         }
         private void ObserveSession()
         {

@@ -12,6 +12,7 @@ namespace Surlhwa.Presentation
     public sealed class CampaignUi : MonoBehaviour
     {
         private CampaignController owner; private TMP_FontAsset font; private RectTransform root;
+        internal CampaignBench Bench { get; private set; }
         private CampaignArtSet art;
         private Transform page; private RectTransform notice;
         private Button fine;
@@ -78,6 +79,15 @@ namespace Surlhwa.Presentation
             // Keep both replies on the page, below the prompt and clear of the previous Continue hit box.
             choicePanel=art!=null ? Panel(root,new Rect(216,56,848,98),Color.clear) : Panel(root,new Rect(216,204,848,98),paper);
             int ci=0; foreach(var pair in owner.Content.PrinceChoices) { string key=pair.Key; Button(choicePanel.transform,new Rect(20+ci*410,16,398,66),owner.Content.Texts[pair.Value].Value,()=>owner.Choose(key),18); ci++; }
+            if(art?.SupplyBottles?.Length>0) {
+                Bench=new CampaignBench(this,owner,root);
+                brewing=Bench.Surface;
+            } else InitializeLegacyTools();
+            Refresh(); EventSystem.current.SetSelectedGameObject(newGame.gameObject);
+        }
+        private void OnDestroy()=>Bench?.Dispose();
+        private void InitializeLegacyTools()
+        {
             brewing=Panel(root,new Rect(220,18,1032,174),paper,skin:art?.Linen);
             measurement=Text(brewing.transform,new Rect(18,134,996,28),"",16,ink);
             string[] methods={"Stir","Build","Shake","Float"};
@@ -132,7 +142,7 @@ namespace Surlhwa.Presentation
             previousShelf=Button(ingredients.transform,new Rect(10,42,78,22),"이전 재료",()=>ChangeShelfPage(-1),13);
             nextShelf=Button(ingredients.transform,new Rect(92,42,78,22),"다음 재료",()=>ChangeShelfPage(1),13);
             Button(ingredients.transform,new Rect(10,8,160,30),"현재 잔 비우기",()=>owner.DiscardDrink(),14);
-            SelectMethod(0); Refresh(); EventSystem.current.SetSelectedGameObject(newGame.gameObject);
+            SelectMethod(0);
         }
         private void Cmd(Transform parent,float x,string label,string command)=>Button(parent,new Rect(x,29,124,38),label,()=>owner.Input.Command(command),15);
         private void ChangeShelfPage(int delta)
@@ -143,7 +153,7 @@ namespace Surlhwa.Presentation
             shelfPage+=delta; Refresh();
         }
         private void SelectMethod(int index) { owner.Input.Stop(); method=index; for(int i=0;i<methodPanels.Count;i++) methodPanels[i].SetActive(i==index); for(int i=0;i<methodMarks.Count;i++) methodMarks[i].SetActive(i==index); }
-        private GameObject Panel(Transform parent,Rect rect,Color color,bool resizeRules=false,Sprite skin=null)
+        internal GameObject Panel(Transform parent,Rect rect,Color color,bool resizeRules=false,Sprite skin=null)
         {
             var g=new GameObject("Panel",typeof(RectTransform),typeof(Image)); g.transform.SetParent(parent,false); Position((RectTransform)g.transform,rect);
             var image=g.GetComponent<Image>();
@@ -187,8 +197,8 @@ namespace Surlhwa.Presentation
             var rect=(RectTransform)rule.transform; rect.anchorMin=anchorMin; rect.anchorMax=anchorMax;
             rect.offsetMin=offsetMin; rect.offsetMax=offsetMax;
         }
-        private static void Position(RectTransform t,Rect r) { t.anchorMin=t.anchorMax=Vector2.zero; t.pivot=Vector2.zero; t.anchoredPosition=r.position; t.sizeDelta=r.size; }
-        private TextMeshProUGUI Text(Transform parent,Rect rect,string value,float size,Color color)
+        internal static void Position(RectTransform t,Rect r) { t.anchorMin=t.anchorMax=Vector2.zero; t.pivot=Vector2.zero; t.anchoredPosition=r.position; t.sizeDelta=r.size; }
+        internal TextMeshProUGUI Text(Transform parent,Rect rect,string value,float size,Color color)
         {
             if(art!=null && parent==page) color=color==muted ? new Color32(78,53,39,255) : new Color32(47,36,36,255);
             var g=new GameObject("Text",typeof(RectTransform),typeof(TextMeshProUGUI)); g.transform.SetParent(parent,false); Position((RectTransform)g.transform,rect);
@@ -209,7 +219,7 @@ namespace Surlhwa.Presentation
             }
             styledLarge=owner.LargeText; styledContrast=owner.HighContrast;
         }
-        private Button Button(Transform parent,Rect rect,string label,Action click,float size=17,Sprite face=null)
+        internal Button Button(Transform parent,Rect rect,string label,Action click,float size=17,Sprite face=null)
         {
             var panel=Panel(parent,rect,new Color(.17f,.15f,.12f,.98f),skin:face ?? art?.Key); panel.name=label; var b=panel.AddComponent<Button>();
             if(art!=null) {
@@ -258,11 +268,14 @@ namespace Surlhwa.Presentation
             if(modalOnly && !ModalOwnsFocus) return false;
             if(button!=null && button.isActiveAndEnabled && button.interactable) { button.onClick.Invoke(); return true; } return false;
         }
+        public void StepInput()
+        {
+            if(Bench?.ReadPointer()!=true) owner.Input.Step(Time.unscaledDeltaTime);
+        }
         public void Refresh()
         {
             var s=owner.Session; bool brew=s?.State.Phase==CampaignPhase.Brewing;
-            bool reveal=brew && (styledLarge!=owner.LargeText || shownIngredient!=owner.Input.SelectedIngredient);
-            shownIngredient=brew ? owner.Input.SelectedIngredient : null;
+            bool changedStyle=styledLarge!=owner.LargeText;
             RefreshReadingStyles();
             bool expanded=s!=null && s.State.SlotIndex>=17 && owner.Content.Scope!="act_01";
             bool paired=owner.PrinceChairReserved && s.CurrentEncounter.GuestIds.Count>1;
@@ -273,6 +286,19 @@ namespace Surlhwa.Presentation
             Position(body.rectTransform,replies ? new Rect(26,118,796,50) : paired ? new Rect(26,44,1180,68) : new Rect(26,48,796,82));
             Position((RectTransform)next.transform,paired ? new Rect(1044,8,162,34) : new Rect(660,8,162,34));
             Position(title.rectTransform,art!=null ? new Rect(64,670,394,38) : owner.LargeText ? new Rect(28,671,600,34) : new Rect(28,675,600,30));
+            if(Bench!=null) {
+                Position((RectTransform)requestPanel.transform,new Rect(468,610,444,108));
+                Position(request.rectTransform,new Rect(10,3,424,102));
+                Bench.Refresh(brew);
+            } else RefreshLegacyTools(brew,expanded,changedStyle);
+            welcome.SetActive(s==null); dialogue.SetActive(s!=null && !brew); requestPanel.SetActive(brew); choicePanel.SetActive(s?.State.Phase==CampaignPhase.Choice);
+            RefreshStory(brew,expanded);
+        }
+        private void RefreshLegacyTools(bool brew,bool expanded,bool changedStyle)
+        {
+            var s=owner.Session;
+            bool reveal=brew && (changedStyle || shownIngredient!=owner.Input.SelectedIngredient);
+            shownIngredient=brew ? owner.Input.SelectedIngredient : null;
             Position((RectTransform)requestPanel.transform,owner.LargeText ? new Rect(292,562,696,86) : new Rect(292,582,696,66));
             Position(request.rectTransform,owner.LargeText ? new Rect(16,7,664,72) : new Rect(16,5,664,56));
             classicStir.SetActive(!expanded); expandedStir.SetActive(expanded);
@@ -299,9 +325,13 @@ namespace Surlhwa.Presentation
             Position((RectTransform)nextShelf.transform,owner.LargeText ? new Rect(92,40,78,26) : new Rect(92,42,78,22));
             previousShelf.gameObject.SetActive(paged); nextShelf.gameObject.SetActive(paged);
             previousShelf.interactable=shelfPage>0; nextShelf.interactable=shelfPage+1<pages;
-            welcome.SetActive(s==null); dialogue.SetActive(s!=null && !brew); brewing.SetActive(brew); ingredients.SetActive(brew); requestPanel.SetActive(brew); choicePanel.SetActive(s?.State.Phase==CampaignPhase.Choice);
+            brewing.SetActive(brew); ingredients.SetActive(brew);
+        }
+        private void RefreshStory(bool brew,bool expanded)
+        {
+            var s=owner.Session;
             continueButton.interactable=owner.Saved?.Checkpoint!=null && !owner.Busy;
-            status.text=owner.Busy || s?.IsSaving==true ? "기록 중…" : owner.StartupError!=null ? "기록을 확인해 주세요: "+owner.StartupError : owner.Input.Feedback ?? "";
+            status.text=owner.Busy || s?.IsSaving==true ? "기록 중…" : owner.StartupError!=null ? "기록을 확인해 주세요: "+owner.StartupError : brew && Bench!=null ? "" : owner.Input.Feedback ?? "";
             if(art!=null) {
                 notice.gameObject.SetActive(!string.IsNullOrEmpty(status.text));
                 if(notice.gameObject.activeSelf) {
@@ -310,7 +340,7 @@ namespace Surlhwa.Presentation
                     Position(notice,new Rect(1264-width,648-height,width,height));
                     Position(status.rectTransform,new Rect(14,10,width-28,height-20));
                 }
-                if(brew) {
+                if(brew && Bench==null) {
                     fine.image.sprite=owner.Input.Fine ? art.Picked : art.Key;
                     foreach(var hold in heldControls) hold.Control.image.sprite=owner.Input.ActiveTool==hold.Tool ? art.Down : art.Key;
                 }
@@ -329,14 +359,14 @@ namespace Surlhwa.Presentation
                     phase==CampaignPhase.Complete ? (act==6 ? owner.Content.Texts["text_rc1_0293"].Value : act==5 ? owner.Content.Texts["text_rc1_0074"].Value : act==4 ? owner.Content.Texts["text_rc1_0096"].Value : act==3 ? owner.Content.Texts["text_rc1_0250"].Value : expanded ? "작은 그네 곁에 빈자리가 남아 있습니다.\n두 사람이 머물던 밤을 이곳에 남겨 둡니다." : s.State.Farewell==PrinceFarewell.Open ? "빈 의자 곁에 작은 별이 빛납니다.\n그가 머물던 밤을 이곳에 남겨 둡니다." : "빈 의자 곁에 작은 별이 놓여 있습니다.\n말하지 못한 것들도 이곳에 남겨 둡니다.") : phase==CampaignPhase.Retry ? "들었던 이야기를 도감에서 다시 살펴봅니다.\n새 잔으로 천천히 이어갈 수 있습니다." : ResultText());
                 next.gameObject.SetActive(phase!=CampaignPhase.Arriving && phase!=CampaignPhase.Departing && phase!=CampaignPhase.Choice && phase!=CampaignPhase.Complete);
                 next.interactable=s.CanInteract; next.GetComponentInChildren<TextMeshProUGUI>().text=phase==CampaignPhase.Request ? "한 잔 준비하기" : phase==CampaignPhase.EndingReady ? "밤을 정리하기" : "계속  Enter";
-                if(brew) measurement.text=owner.Content.IngredientNames[owner.Input.SelectedIngredient]+" → "+TargetName(owner.Input.Target)+"   |   지거 "+Ml(s.Brew.Container(ContainerRole.Jigger).TotalMl)+"   혼합 "+Ml(s.Brew.Container(ContainerRole.Mixing).TotalMl)+"   셰이커 "+Ml(s.Brew.Container(ContainerRole.Shaker).TotalMl)+"   서빙 "+Ml(s.Brew.Container(ContainerRole.Serving).TotalMl)+" ml"+(owner.Input.Fine ? " · 미세" : "")+(s.Brew.ShakerClosed ? " · 뚜껑 닫힘" : "");
+                if(brew && Bench==null) measurement.text=owner.Content.IngredientNames[owner.Input.SelectedIngredient]+" → "+TargetName(owner.Input.Target)+"   |   지거 "+Ml(s.Brew.Container(ContainerRole.Jigger).TotalMl)+"   혼합 "+Ml(s.Brew.Container(ContainerRole.Mixing).TotalMl)+"   셰이커 "+Ml(s.Brew.Container(ContainerRole.Shaker).TotalMl)+"   서빙 "+Ml(s.Brew.Container(ContainerRole.Serving).TotalMl)+" ml"+(owner.Input.Fine ? " · 미세" : "")+(s.Brew.ShakerClosed ? " · 뚜껑 닫힘" : "");
             }
             string requested=s?.SaveError!=null ? "save_error" : s?.Modals.Top ?? MenuModal;
             if(requested!=shownModal) BuildModal(requested);
             RecoverFocus();
         }
         private static string Ml(decimal value)=>value.ToString("0.##",System.Globalization.CultureInfo.InvariantCulture);
-        private static string TargetName(ContainerRole role)=>role==ContainerRole.Jigger ? "지거" : role==ContainerRole.Mixing ? "혼합 잔" : role==ContainerRole.Shaker ? "셰이커" : "서빙 잔";
+        internal static string TargetName(ContainerRole role)=>role==ContainerRole.Jigger ? "지거" : role==ContainerRole.Mixing ? "혼합 잔" : role==ContainerRole.Shaker ? "셰이커" : "서빙 잔";
         private string ResultText()
         {
             var state=owner.Session.State; var o=state.CurrentService?.Outcome; if(o==null) return "";
@@ -354,9 +384,23 @@ namespace Surlhwa.Presentation
             page=card.transform;
             Rule(card.transform,new Rect(28,524,876,2),art!=null && !owner.HighContrast ? new Color32(138,100,65,255) : gold);
             Rule(card.transform,new Rect(28,76,876,1),new Color(.35f,.28f,.19f));
-            Text(card.transform,owner.LargeText ? new Rect(30,534,800,46) : new Rect(30,540,800,40),kind=="codex" ? "한 잔의 기록" : kind=="guide" ? "손에 익히는 일" : kind=="settings" ? "소리와 읽기" : kind=="reset" ? "새로운 밤을 시작할까요?" : kind=="recovery" ? "이전 기록에서 이어 하기" : "기록을 저장하지 못했습니다",27,ink);
+            Text(card.transform,owner.LargeText ? new Rect(30,534,800,46) : new Rect(30,540,800,40),kind=="codex" ? "한 잔의 기록" : kind=="guide" ? "손에 익히는 일" : kind=="settings" ? "소리와 읽기" : kind=="reset" ? "새로운 밤을 시작할까요?" : kind=="discard" ? "지금 만들던 잔을 비울까요?" : kind=="recovery" ? "이전 기록에서 이어 하기" : "기록을 저장하지 못했습니다",27,ink);
             Button preferred=null;
             if(kind=="codex") preferred=Book(card.transform);
+            else if(kind=="discard") {
+                Text(card.transform,new Rect(36,252,860,210),"지거와 혼합 잔, 셰이커와 서빙 잔을 모두 비웁니다.\n손님의 주문은 그대로 남습니다.",23,ink);
+                Button(card.transform,new Rect(36,160,410,52),"비우고 다시 만들기",()=>{owner.CloseModal(); owner.DiscardDrink();});
+            }
+            else if(kind=="guide" && Bench!=null) {
+                float left=500,right=500;
+                GuideSection(card.transform,36,ref left,"따르기","병을 지거 입구에 잠시 맞춘 뒤 오른쪽으로 기울이세요. 지거도 같은 방법으로 옮겨요. 조금만 기울이면 가늘게 흐릅니다.");
+                GuideSection(card.transform,36,ref left,"선반과 도구","PgUp · PgDn 선반 이동, 방향키와 Enter 선택\nJ 대상 변경 · Q 따르기 · Shift 미세 조절\nE 지거 이송 · I 얼음 · D 비터스 한 방울");
+                GuideSection(card.transform,36,ref left,"장식","직접 옮기거나 집게를 대고 우클릭하세요. 체리(C)는 잔 안에, 오렌지(O)는 가장자리에 놓습니다."+(owner.Input.ZestAvailable ? " 제스트는 Z입니다." : ""));
+                GuideSection(card.transform,484,ref right,"Stir  ·  Build","얼음과 재료를 담은 혼합 잔에서 원을 그리세요(S). 거름망을 올려 따르세요(R). 서빙 잔에서는 가볍게 젓습니다(G).");
+                GuideSection(card.transform,484,ref right,"Shake","뚜껑을 닫고(L) 좌우로 흔드세요(K). 열어서 옮기고(T) 소다를 더하세요(X)."+(owner.Input.ShakerStrainAvailable ? " 거를 때는 U를 씁니다." : ""));
+                GuideSection(card.transform,484,ref right,"Float","첫 재료를 담고 잔에 스푼을 걸쳐 지거를 낮게 기울이세요. F를 누를 때는 오른쪽이 유량, 위쪽이 높이입니다.");
+                Rule(card.transform,new Rect(461,98,1,402),new Color(.35f,.28f,.19f));
+            }
             else if(kind=="guide") {
                 float left=500,right=500;
                 GuideSection(card.transform,36,ref left,"따르기","Q를 누르는 동안 실제 양이 늘어납니다. Shift 또는 미세 따르기로 속도를 낮춥니다. 지거로 잰 뒤 대상을 고르고 E로 옮깁니다.");

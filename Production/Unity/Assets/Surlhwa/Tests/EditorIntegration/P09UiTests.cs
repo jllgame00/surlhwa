@@ -357,7 +357,7 @@ namespace Surlhwa.SpatialTests
         {
             f.At(42); f.Owner.Session.ReleaseHeldInput();
             f.Settings(true,false);
-            f.Button("다음 재료").onClick.Invoke(); f.Button("다음 재료").onClick.Invoke();
+            for(int i=0;i<3;i++) f.Button("다음 재료").onClick.Invoke();
             string last=f.Owner.Session.Supply.Last();
             f.Button(f.Content.IngredientNames[last]).onClick.Invoke(); f.Ui.Refresh();
             Assert.That(f.Owner.Input.SelectedIngredient,Is.EqualTo(last));

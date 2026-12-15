@@ -180,7 +180,9 @@ namespace Surlhwa.Presentation
             // CurrentText resolves authored arrays in some phases. Read only when the immutable checkpoint changes.
             if (!ReferenceEquals(observedState, state)) { observedState = state; observedText = session?.CurrentText?.Id ?? ""; }
             string method = "";
-            if (state?.Phase == CampaignPhase.Brewing && methodPanels != null)
+            if (state?.Phase == CampaignPhase.Brewing && observedUi?.Bench != null)
+                method = MethodNames[observedUi.Bench.MethodIndex];
+            else if (state?.Phase == CampaignPhase.Brewing && methodPanels != null)
                 for (int i = 0; i < methodPanels.Count && i < MethodNames.Length; i++)
                     if (methodPanels[i] != null && methodPanels[i].activeSelf) { method = MethodNames[i]; break; }
             return new Frame {

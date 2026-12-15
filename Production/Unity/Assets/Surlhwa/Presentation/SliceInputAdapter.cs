@@ -8,7 +8,7 @@ using Surlhwa.Domain;
 
 namespace Surlhwa.Presentation
 {
-    public sealed class SliceInputAdapter : MonoBehaviour
+    public sealed partial class SliceInputAdapter : MonoBehaviour
     {
         private readonly List<InputAction> actions=new List<InputAction>(); private IBrewingSession session; private Camera view;
         private Vector3 mixing; private long serial=10000; private string held; private Vector2 previousPointer;

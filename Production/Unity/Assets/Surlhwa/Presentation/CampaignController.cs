@@ -112,13 +112,14 @@ namespace Surlhwa.Presentation
                 if(command=="advance" && Ui.VisibleModal=="save_error") Ui.ActivateFocused(true);
                 return;
             }
+            if(command=="back" && Ui.Bench?.Gripping==true) { Ui.Bench.Cancel(); return; }
             if(command=="back") { if(Session?.Modals.Count>0) CloseModal(); else if(Ui.MenuModal!=null) Ui.CloseMenu(); else OpenModal("settings"); return; }
             if(command=="guide" || command=="codex" || command=="settings") { OpenModal(command); return; }
             if(command=="glass") { if(Session?.CanInteract==true && Session.State.Phase==CampaignPhase.Brewing) Workbench.CyclePresentationGlass(); return; }
             if(command=="advance") { if(Ui.ActivateFocused()) return; Advance(); }
         }
         public void OpenModal(string name)
-        { Input.Stop(); if(Session!=null) Session.OpenModal(name); else Ui.MenuModal=name; Ui.RememberFocus(); }
+        { Ui.Bench?.Cancel(); Input.Stop(); if(Session!=null) Session.OpenModal(name); else Ui.MenuModal=name; Ui.RememberFocus(); }
         public void CloseModal() { Input.Stop(); if(Session!=null) Session.CloseModal(); else Ui.MenuModal=null; Ui.RestoreFocus(); }
         public async void BeginNew(bool confirmed=false)
         {
@@ -180,9 +181,12 @@ namespace Surlhwa.Presentation
             {
                 Input.ZestAvailable=Session.State.SlotIndex>=17 && Content.Catalog.Recipes.Values.Any(r=>r.RequiredGarnish=="orange_zest");
                 Input.ShakerStrainAvailable=Content.ActAt(Session.State.SlotIndex)>=4;
-                Input.Step(Time.unscaledDeltaTime); AnimateGuest();
-                Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,PresentedService,Session.CanInteract); Audio.Refresh(Input,Session.CanInteract);
-                Ui.Refresh(); Memory.Refresh(Session.State,seatPosition); await Session.TickAsync(Math.Min(Time.unscaledDeltaTime,.25f));
+                Ui.StepInput();
+                AnimateGuest();
+                if(Ui.Bench==null || Session.Brew==null)
+                    Workbench.Refresh(Session.Brew,Input,Time.unscaledDeltaTime,PresentedService,Session.CanInteract);
+                Ui.Refresh(); Audio.Refresh(Input,Session.CanInteract);
+                Memory.Refresh(Session.State,seatPosition); await Session.TickAsync(Math.Min(Time.unscaledDeltaTime,.25f));
             }
             else { Cast?.Hide(); Workbench.Refresh(null,null,0); Audio.Refresh(Input,false); Memory.Refresh(null,seatPosition); Ui.Refresh(); }
         }
@@ -220,7 +224,8 @@ namespace Surlhwa.Presentation
             if(actor.Present(sample) && phase==CampaignPhase.Arriving) Audio?.Cue("seat");
             if(actor.ObserveFootContact(sample,Session.CanInteract,Camera)) Audio?.Cue("foot");
         }
-        private void OnApplicationFocus(bool focus) { Input?.Stop(); Session?.SetFocus(focus); }
+        private void OnApplicationFocus(bool focus) { Ui?.Bench?.Cancel(); Input?.Stop(); Session?.SetFocus(focus); }
+        private void OnApplicationPause(bool paused) { OnApplicationFocus(!paused && UnityEngine.Application.isFocused); }
         private void OnDestroy() { Session?.Dispose(); if(Workbench!=null) Destroy(Workbench.gameObject); }
         private CharacterView SelectGuestActor(string guestId)
         {

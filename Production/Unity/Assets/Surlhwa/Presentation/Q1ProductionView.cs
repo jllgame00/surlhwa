@@ -106,7 +106,7 @@ namespace Surlhwa.Presentation
             if(Owner.Workbench==null) return;
             Owner.Workbench.gameObject.SetActive(true);
             // Only the served-glass plane turns for Q1. The tool root/mixing input anchor never move.
-            Owner.Workbench.SetPresentationVisibility(Focused,Owner.PresentedService!=null,Focused ? FocusAngle : WorldAngle);
+            Owner.Workbench.SetPresentationVisibility(Focused && Owner.Ui?.Bench==null,!Focused && Owner.PresentedService!=null,Focused ? FocusAngle : WorldAngle);
         }
     }
 }
