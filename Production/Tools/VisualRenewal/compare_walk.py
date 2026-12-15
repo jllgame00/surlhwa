@@ -15,7 +15,7 @@ def measure(run, height):
     art = np.array([[float(r['artX']), float(r['artY'])] for r in rows])
     feet = np.array([[float(r['footX']), float(r['footY'])] for r in rows])
     previous = None
-    changes = []
+    changes = {}
     for r in rows:
         name = f"{height}-{int(r['frame']):03}"
         pixels = np.asarray(Image.open(run / (name + '.png')))
@@ -27,13 +27,15 @@ def measure(run, height):
             shared = mask & previous[1]
             assert shared.sum() > 750
             changed = np.max(np.abs(pixels.astype(int) - previous[2]), axis=2) > 2
-            changes.append(float(changed[shared].mean()))
+            changes[int(r['frame'])] = float(changed[shared].mean())
         previous = (r['mesh'], mask, pixels)
+    worst = max(changes, key=changes.get)
     return feet, dict(frames=len(rows), held_pairs=len(changes),
                       max_fractional_error_px=round(float(abs(art - np.rint(art)).max()), 5),
                       max_axis_offset_px=round(float(abs(art - feet).max()), 5),
-                      median_changed_percent=round(float(np.median(changes) * 100), 4),
-                      worst_changed_percent=round(max(changes) * 100, 4))
+                      median_changed_percent=round(float(np.median(list(changes.values())) * 100), 4),
+                      worst_changed_percent=round(changes[worst] * 100, 4),
+                      worst_pair=[worst-1, worst] if changes[worst] else None)
 
 
 def compare(before, after):

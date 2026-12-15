@@ -6,7 +6,11 @@
       "max_fractional_error_px": 0.4896,
       "max_axis_offset_px": 0.0,
       "median_changed_percent": 32.0286,
-      "worst_changed_percent": 67.9148
+      "worst_changed_percent": 67.9148,
+      "worst_pair": [
+        25,
+        26
+      ]
     },
     "after": {
       "frames": 62,
@@ -14,7 +18,8 @@
       "max_fractional_error_px": 0.0003,
       "max_axis_offset_px": 0.4897,
       "median_changed_percent": 0.0,
-      "worst_changed_percent": 0.0
+      "worst_changed_percent": 0.0,
+      "worst_pair": null
     },
     "identical_foot_track": true
   },
@@ -25,7 +30,11 @@
       "max_fractional_error_px": 0.5,
       "max_axis_offset_px": 0.0,
       "median_changed_percent": 24.0631,
-      "worst_changed_percent": 43.1222
+      "worst_changed_percent": 43.1222,
+      "worst_pair": [
+        5,
+        6
+      ]
     },
     "after": {
       "frames": 62,
@@ -33,7 +42,8 @@
       "max_fractional_error_px": 0.0005,
       "max_axis_offset_px": 0.4998,
       "median_changed_percent": 0.0,
-      "worst_changed_percent": 0.0
+      "worst_changed_percent": 0.0,
+      "worst_pair": null
     },
     "identical_foot_track": true
   }
