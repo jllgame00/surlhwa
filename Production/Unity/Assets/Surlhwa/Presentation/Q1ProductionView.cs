@@ -22,7 +22,14 @@ namespace Surlhwa.Presentation
         private float RevealSeconds => Owner.Art!=null && Owner.Art.RefineToolMotion ? .18f : .22f;
         private float RevealOpacity => Owner.Art!=null && Owner.Art.RefineToolMotion ? .42f : .58f;
 
-        private void Awake() { ApplyView(false); }
+        private bool Renewed=>Owner.Art!=null && Owner.Art.RefineMemorySurfaces;
+        private Q1Joinery trim;
+        private void Awake()
+        {
+            if(Renewed) trim=new Q1Joinery(transform);
+            ApplyView(false);
+        }
+        private void OnDestroy()=>trim?.Release();
         // Input projection changes immediately. This veil never gates input or progression.
         public void SwitchFocus(bool focused)
         {
@@ -65,10 +72,15 @@ namespace Surlhwa.Presentation
         }
         public void ApplyActors()
         {
+            if(Renewed) ComposeActors(CharacterScale*.80f,CharacterScale*.90f);
+            else ComposeActors(CharacterScale,CharacterScale);
+        }
+        public void ComposeActors(float bartender,float guest)
+        {
             foreach(var actor in new[]{Owner.Bartender,Owner.Ordinary,Owner.Prince,Owner.Quixote,Owner.Hamlet,Owner.Faust,Owner.SimCheong,Owner.Odysseus}) {
                 if(actor==null || actor.Plane==null || actor.SeatAnchor==null || actor.Renderer==null) continue;
                 bool seated=actor!=Owner.Bartender && actor.Plane.sharedMesh==actor.SeatedMesh;
-                float scale=Focused ? 1 : CharacterScale;
+                float scale=Focused ? 1 : actor==Owner.Bartender ? bartender : guest;
                 Vector3 depth=Vector3.zero;
                 var material=actor==Owner.Prince ? PrinceSideQuarter :
                     actor==Owner.Ordinary && actor.SeatedMaterial!=null && actor.SeatedMaterial.name.StartsWith("OrdinaryCoat") ? OrdinaryBackQuarter : null;
@@ -82,7 +94,7 @@ namespace Surlhwa.Presentation
                 // final composition; LateUpdate must not erase the walking turn.
                 actor.ComposePresentation(Focused ? FocusAngle : WorldAngle,scale,depth,Owner.Camera,!Focused && material!=null);
             }
-            Owner.Cast?.ApplyView(Focused);
+            Owner.Cast?.ApplyView(Focused,guest);
             Owner.GetComponent<CampaignCharacterArt>()?.ApplyPresentation();
         }
         private void LateUpdate()

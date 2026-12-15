@@ -98,12 +98,12 @@ namespace Surlhwa.Presentation
                 owner.Audio?.Cue("foot");
             }
         }
-        public void ApplyView(bool focused)
+        public void ApplyView(bool focused,float guestScale=Q1ProductionView.CharacterScale)
         {
             if(owner==null) return;
             foreach(var actor in new[]{owner.Chunhyang,owner.Mongryong}) {
                 if(!Ready(actor)) continue;
-                float scale=focused ? 1 : Q1ProductionView.CharacterScale;
+                float scale=focused ? 1 : guestScale;
                 // Match Q1's seated cutout surface thickness, along the camera ray only.
                 // Physical roots and projected pelvis stay fixed for both actors.
                 Vector3 forward=owner.Camera!=null ? owner.Camera.transform.forward : Q1ProductionView.WorldAngle*Vector3.forward;

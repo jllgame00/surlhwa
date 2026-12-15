@@ -100,9 +100,11 @@ namespace Surlhwa.SpatialTests
                 Assert.That(go.GetComponentsInChildren<Renderer>(true).All(r=>r.forceRenderingOff),Is.True);
             } finally { Object.DestroyImmediate(go); }
         }
-        [Test] public void ScalePreservesSeatAndGroundRootsAcrossFocusedToolsAndReturn()
+        [TestCase("Assets/Surlhwa/Scenes/Bar_Act1.unity",1.12f,1.12f)]
+        [TestCase(Surlhwa.Editor.CampaignFinalArtBuilder.ScenePath,.896f,1.008f)]
+        public void ScalePreservesSeatAndGroundRootsAcrossFocusedToolsAndReturn(string scene,float bartender,float guest)
         {
-            EditorSceneManager.OpenScene("Assets/Surlhwa/Scenes/Bar_Act1.unity");
+            EditorSceneManager.OpenScene(scene);
             var owner=Object.FindFirstObjectByType<CampaignController>();
             var actors=new[]{owner.Bartender,owner.Ordinary,owner.Prince};
             var roots=actors.Select(a=>a.transform.position).ToArray();
@@ -123,7 +125,7 @@ namespace Surlhwa.SpatialTests
                         Assert.That(a.transform.position,Is.EqualTo(roots[i]));
                         Assert.That(a.FeetAnchor.position,Is.EqualTo(feet[i]));
                         Assert.That(a.SeatAnchor.position,Is.EqualTo(seats[i]));
-                        Assert.That(a.Plane.transform.localScale.x,Is.EqualTo(focus ? 1 : 1.12f));
+                        Assert.That(a.Plane.transform.localScale.x,Is.EqualTo(focus ? 1 : i==0 ? bartender : guest).Within(.00001f));
                         if(i>0) {
                             var hip=Quaternion.Inverse(Q1ProductionView.FocusAngle)*a.SeatAnchor.localPosition;
                             Assert.That(Vector3.Distance(a.Plane.transform.TransformPoint(hip),seats[i]),Is.LessThan(.0001f));

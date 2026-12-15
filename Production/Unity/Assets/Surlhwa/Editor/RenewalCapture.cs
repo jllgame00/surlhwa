@@ -168,10 +168,15 @@ namespace Surlhwa.Editor
                 return;
             }
             if(++settled<(prepare ? 45 : 8)) return;
+            if(state.Phase==CampaignPhase.Intro && Environment.GetCommandLineArgs().Contains("-renewalHold")) {
+                if(settled==8) Capture(owner,label+"-rest");
+                if(settled<128) return;
+            }
             var published=File.ReadAllBytes(prepare || choice || feedback ? copy : original);
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var pose=owner.Camera.worldToCameraMatrix;
             Capture(owner,label);
+            if(state.Phase==CampaignPhase.Intro && Environment.GetCommandLineArgs().Contains("-renewalScale")) CompareScale(owner,label);
             if(Environment.GetCommandLineArgs().Contains("-renewalCast")) CastPass(owner);
             if(prepare && Environment.GetCommandLineArgs().Contains("-renewalCounter")) Counter(owner);
             if(owner.Content.Ending!=null && (state.Phase>=CampaignPhase.EndingReady || state.Phase==CampaignPhase.Complete)) {
@@ -324,6 +329,34 @@ namespace Surlhwa.Editor
                 Grip("float-release","Float spoon support",false);
             } finally { InputSystem.RemoveDevice(pointer); }
             Clear();
+        }
+
+        static void CompareScale(CampaignController owner,string label)
+        {
+            var view=Object.FindFirstObjectByType<Q1ProductionView>();
+            var actors=new[]{owner.Bartender,owner.Ordinary,owner.Prince,owner.Chunhyang,owner.Mongryong,owner.Quixote,owner.Hamlet,owner.Faust,owner.SimCheong,owner.Odysseus};
+            var file=Path.Combine(output,"proportions.csv");
+            if(!File.Exists(file)) File.WriteAllText(file,"label,candidate,actor,texture,meshHeight,textureHeight,ppu,scale,anchorX,anchorY,hipOrFootErrorPx1080\n");
+            try {
+                foreach(var row in new[]{("100",1f,1f),("90",.90f,.90f),("80",.80f,.80f),("split",.80f,.90f)}) {
+                    view.ComposeActors(Q1ProductionView.CharacterScale*row.Item2,Q1ProductionView.CharacterScale*row.Item3);
+                    Capture(owner,label+"-scale-"+row.Item1);
+                    foreach(var actor in actors.Where(a=>a!=null && a.Renderer.enabled && a.Renderer.gameObject.activeInHierarchy)) {
+                        var mesh=actor.Plane.sharedMesh;
+                        var mat=actor.Renderer.sharedMaterial;
+                        var texture=mat.GetTexture("_BaseMap");
+                        var pixels=texture.height*mat.GetTextureScale("_BaseMap").y;
+                        var hip=actor!=owner.Bartender && mesh==actor.SeatedMesh;
+                        var marker=hip ? actor.SeatAnchor : actor.FeetAnchor;
+                        var sample=hip ? Quaternion.Inverse(Q1ProductionView.FocusAngle)*marker.localPosition : Vector3.zero;
+                        var point=owner.Camera.WorldToViewportPoint(marker.position);
+                        var actual=owner.Camera.WorldToViewportPoint(actor.Plane.transform.TransformPoint(sample));
+                        float error=Vector2.Scale(new Vector2(1920,1080),actual-point).magnitude;
+                        if(error>.01f) throw new InvalidDataException("Projected contact changed: "+actor.name);
+                        File.AppendAllText(file,FormattableString.Invariant($"{label},{row.Item1},{actor.name},{texture.name},{mesh.bounds.size.y:F5},{pixels:F2},{pixels/mesh.bounds.size.y:F2},{actor.Plane.transform.localScale.x:F4},{point.x*1920:F2},{1080-point.y*1080:F2},{error:F5}\n"));
+                    }
+                }
+            } finally { view.ApplyActors(); }
         }
 
         static void Capture(CampaignController owner,string label,Rect? logicalCrop=null)
