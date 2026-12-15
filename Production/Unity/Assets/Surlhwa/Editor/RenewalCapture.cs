@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Surlhwa.ContentIO;
 using Surlhwa.Domain;
 using Surlhwa.Presentation;
 using UnityEditor;
@@ -24,8 +25,14 @@ namespace Surlhwa.Editor
         static double start;
         static int lastFrame=-1;
         static bool opened;
+        static string checkpoints;
+        static string[] gallery;
+        static int index,settled;
 
-        static RenewalCapture() => EditorApplication.update+=Tick;
+        static RenewalCapture()
+        {
+            if(!string.IsNullOrEmpty(SessionState.GetString(Active,""))) EditorApplication.update+=Tick;
+        }
 
         public static void Run()
         {
@@ -38,7 +45,8 @@ namespace Surlhwa.Editor
             var run=Require("-renewalOutput");
             if(Require("-campaignSaveRoot")!=Path.Combine(run,"save") ||
                Require("-campaignHistoryRoot")!=Path.Combine(run,"history") ||
-               File.Exists(Path.Combine(run,"samples.csv"))) throw new ArgumentException("Use a fresh capture directory and isolated campaign roots.");
+               Directory.Exists(Path.Combine(run,"save")) || File.Exists(Path.Combine(run,"samples.csv")))
+                throw new ArgumentException("Use a fresh capture directory and isolated campaign roots.");
             Directory.CreateDirectory(run);
             EditorSceneManager.OpenScene("Assets/Surlhwa/Scenes/Bar_Q1_Final.unity");
             SessionState.SetString(Active,run);
@@ -52,11 +60,22 @@ namespace Surlhwa.Editor
             if(output.Length==0) return;
             lastFrame=Time.frameCount;
             try {
-                if(start==0) start=EditorApplication.timeSinceStartup;
-                if(EditorApplication.timeSinceStartup-start>110) throw new TimeoutException("Final campaign walk");
+                if(start==0) {
+                    start=EditorApplication.timeSinceStartup;
+                    var args=Environment.GetCommandLineArgs();
+                    int source=Array.IndexOf(args,"-renewalCheckpoints");
+                    if(source>=0) {
+                        checkpoints=Path.GetFullPath(args[source+1]);
+                        int list=Array.IndexOf(args,"-renewalGallery");
+                        if(list<0) throw new ArgumentException("Expected an earned checkpoint list.");
+                        gallery=args[list+1].Split(',');
+                    }
+                }
+                if(EditorApplication.timeSinceStartup-start>180) throw new TimeoutException("Final campaign capture");
                 var owner=Object.FindFirstObjectByType<CampaignController>();
                 if(owner==null || owner.Busy || owner.Ui==null) return;
                 if(owner.StartupError!=null) throw new InvalidOperationException(owner.StartupError);
+                if(gallery!=null) { Gallery(owner); return; }
                 if(!opened) {
                     if(owner.Saved?.Checkpoint==null) owner.BeginNew(); else owner.ContinueRun();
                     opened=true;
@@ -65,7 +84,7 @@ namespace Surlhwa.Editor
                 if(owner.Session==null || owner.Session.IsSaving) return;
                 var phase=owner.Session.State.Phase;
                 if(phase==CampaignPhase.Welcome || phase==CampaignPhase.NightIntro) { owner.Advance(); return; }
-                if(phase==CampaignPhase.Arriving || !owner.Ordinary.Renderer.enabled) return;
+                if(phase==CampaignPhase.Arriving || !owner.Ordinary.Renderer.enabled || ++settled<3) return;
                 if(phase!=CampaignPhase.Intro) throw new InvalidOperationException(phase.ToString());
                 var view=Object.FindFirstObjectByType<Q1ProductionView>();
                 var camera=owner.Camera;
@@ -102,6 +121,50 @@ namespace Surlhwa.Editor
                 SessionState.EraseString(Active);
                 EditorApplication.Exit(1);
             }
+        }
+
+        static void Gallery(CampaignController owner)
+        {
+            string label=gallery[index];
+            if(label.Length==0 || label.Any(c=>!char.IsLetterOrDigit(c) && c!='-')) throw new ArgumentException(label);
+            var slot=Path.Combine(output,"save","slot1");
+            string original=Path.Combine(checkpoints,label,"slot1","current.json");
+            string copy=Path.Combine(slot,"current.json");
+            if(!opened) {
+                Directory.CreateDirectory(slot);
+                File.Copy(original,copy,true);
+                opened=true;
+                owner.ReturnToSavedMenu();
+                return;
+            }
+            if(owner.Session==null) {
+                if(owner.Saved?.Checkpoint==null || owner.Saved.RecoveryRequired) throw new InvalidDataException(label);
+                owner.ContinueRun();
+                return;
+            }
+            if(owner.Session.IsSaving || ++settled<8) return;
+            var state=owner.Session.State;
+            string encoded=CampaignSaveCodec.Encode(state,owner.Content);
+            var camera=owner.Camera;
+            var pose=camera.worldToCameraMatrix;
+            var canvas=owner.Ui.GetComponentInChildren<Canvas>();
+            var previous=camera.targetTexture;
+            foreach(int height in Heights) {
+                var target=RenderTexture.GetTemporary(height*16/9,height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
+                try {
+                    camera.targetTexture=target;
+                    canvas.enabled=false;
+                    Draw(camera,target);
+                    Save(target,new Rect(0,0,target.width,height),$"{label}-{height}");
+                } finally { canvas.enabled=true; camera.targetTexture=previous; RenderTexture.ReleaseTemporary(target); }
+            }
+            if(!File.ReadAllBytes(copy).SequenceEqual(File.ReadAllBytes(original)) ||
+               encoded!=CampaignSaveCodec.Encode(state,owner.Content) || state!=owner.Session.State || pose!=camera.worldToCameraMatrix)
+                throw new InvalidOperationException("Capture changed camera or checkpoint.");
+            File.AppendAllText(Path.Combine(output,"rooms.tsv"),$"{label}\t{state.SlotIndex}\t{state.Phase}\t{state.Memories.Count}\t{state.Sequence}\n");
+            if(++index<gallery.Length) { settled=0; opened=false; return; }
+            SessionState.EraseString(Active);
+            EditorApplication.Exit(0);
         }
 
         static void Draw(Camera camera,RenderTexture target) =>
