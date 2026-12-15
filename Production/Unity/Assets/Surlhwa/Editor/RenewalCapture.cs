@@ -128,7 +128,8 @@ namespace Surlhwa.Editor
             string label=gallery[index];
             if(label.Length==0 || label.Any(c=>!char.IsLetterOrDigit(c) && c!='-')) throw new ArgumentException(label);
             var slot=Path.Combine(output,"save","slot1");
-            string original=Path.Combine(checkpoints,label,"slot1","current.json");
+            bool prepare=label.StartsWith("brew-",StringComparison.Ordinal);
+            string original=Path.Combine(checkpoints,prepare ? label.Substring(5) : label,"slot1","current.json");
             string copy=Path.Combine(slot,"current.json");
             if(!opened) {
                 Directory.CreateDirectory(slot);
@@ -142,8 +143,16 @@ namespace Surlhwa.Editor
                 owner.ContinueRun();
                 return;
             }
-            if(owner.Session.IsSaving || ++settled<8) return;
+            if(owner.Session.IsSaving) return;
             var state=owner.Session.State;
+            if(prepare && state.Phase!=CampaignPhase.Brewing) {
+                if(state.Phase!=CampaignPhase.Intro && state.Phase!=CampaignPhase.Request)
+                    throw new InvalidOperationException("Use an introduction without a choice. Reached "+state.Phase);
+                owner.Advance();
+                return;
+            }
+            if(++settled<(prepare ? 45 : 8)) return;
+            var published=File.ReadAllBytes(prepare ? copy : original);
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var camera=owner.Camera;
             var pose=camera.worldToCameraMatrix;
@@ -158,7 +167,7 @@ namespace Surlhwa.Editor
                     Save(target,new Rect(0,0,target.width,height),$"{label}-{height}");
                 } finally { canvas.enabled=true; camera.targetTexture=previous; RenderTexture.ReleaseTemporary(target); }
             }
-            if(!File.ReadAllBytes(copy).SequenceEqual(File.ReadAllBytes(original)) ||
+            if(!File.ReadAllBytes(copy).SequenceEqual(published) ||
                encoded!=CampaignSaveCodec.Encode(state,owner.Content) || state!=owner.Session.State || pose!=camera.worldToCameraMatrix)
                 throw new InvalidOperationException("Capture changed camera or checkpoint.");
             File.AppendAllText(Path.Combine(output,"rooms.tsv"),$"{label}\t{state.SlotIndex}\t{state.Phase}\t{state.Memories.Count}\t{state.Sequence}\n");
