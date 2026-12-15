@@ -17,5 +17,7 @@ namespace Surlhwa.Presentation
         public Sprite Key, Call, Row, Picked, Over, Down, Off, Brackets;
         public Sprite BlankPage, HeardPage, KeptPage;
         public Texture2D[] SupplyBottles;
+        public Texture2D Cherry, ShakerLid;
+        public Shader LiquidShader;
     }
 }

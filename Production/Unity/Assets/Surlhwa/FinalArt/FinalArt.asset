@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: FinalArt
   m_EditorClassIdentifier: Surlhwa.Presentation::Surlhwa.Presentation.CampaignArtSet
   Bottle: {fileID: 2800000, guid: 7507f765c13c5b30bc89d978f4ec3740, type: 3}
-  Jigger: {fileID: 2800000, guid: b650608d2fda53e1983eaf6be1b0a37f, type: 3}
-  Mixing: {fileID: 2800000, guid: 32c0280cabbe54a685b34a5fe68ae124, type: 3}
-  Rocks: {fileID: 2800000, guid: e93a512d302355059f8fcba68530352a, type: 3}
-  Cocktail: {fileID: 2800000, guid: b4b2ea74258f5160984f07c62ac19a62, type: 3}
-  Spoon: {fileID: 2800000, guid: 9794a61aeefc5e47b5f5b26330e40d2c, type: 3}
-  FloatSpoon: {fileID: 2800000, guid: 37ca8a84bcfa52b49f0cefdfb75b2e39, type: 3}
-  Strainer: {fileID: 2800000, guid: 35d335fd9845504cb21e91a1745a3706, type: 3}
-  Ice: {fileID: 2800000, guid: 48132f3926155ef1aba92d7786aceade, type: 3}
+  Jigger: {fileID: 2800000, guid: 9babed06d986c7b00e2f345d0d3297f2, type: 3}
+  Mixing: {fileID: 2800000, guid: 7c1a34899e567c3cda9a5afced91ae63, type: 3}
+  Rocks: {fileID: 2800000, guid: 522e67f85a5bbc172ee913d144fad501, type: 3}
+  Cocktail: {fileID: 2800000, guid: fdda6743bb9e99a922aee05620ed9e9f, type: 3}
+  Spoon: {fileID: 2800000, guid: 4a5833852ba64dab2af528f81615c97c, type: 3}
+  FloatSpoon: {fileID: 2800000, guid: 619c7735fb861aaee8d4db85f8449762, type: 3}
+  Strainer: {fileID: 2800000, guid: 8e986e756db29f8d65a999a4b206bd76, type: 3}
+  Ice: {fileID: 2800000, guid: f1c18544d85c888c995724a8b006f0f4, type: 3}
   Grip: {fileID: 2800000, guid: ef9ced8eff055b978b163bff440b5f57, type: 3}
-  TallGlass: {fileID: 2800000, guid: b9036da8fd5be334ab73e9578c9d709b, type: 3}
-  Flute: {fileID: 2800000, guid: 032052fc8fccc164d917817e29561c02, type: 3}
-  OrangeSlice: {fileID: 2800000, guid: 6265c0ae625d6064b85b0e2892dd2cf8, type: 3}
-  OrangeZest: {fileID: 2800000, guid: b4971d8aabb57454086a2865f9d767d6, type: 3}
-  ShakerSheet: {fileID: 2800000, guid: 11d367e5d88ddf84694a3b8870caad71, type: 3}
+  TallGlass: {fileID: 2800000, guid: 993a81f9e135bd7d59493937e235e58e, type: 3}
+  Flute: {fileID: 2800000, guid: 5683b9f603f7e973df4009f31cbf5488, type: 3}
+  OrangeSlice: {fileID: 2800000, guid: 975ab04febb22438ce72d7392fdc2e31, type: 3}
+  OrangeZest: {fileID: 2800000, guid: b7a57d7ddfaf66b876b03520b909fac4, type: 3}
+  ShakerSheet: {fileID: 2800000, guid: 66b4e96968788f38f66a2a85c0ffa2ce, type: 3}
   RefineMemorySurfaces: 1
   RefineToolMotion: 1
   BartenderIdle:
@@ -84,3 +84,6 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 44ecf21196796ac0dc60c37a49c6bc15, type: 3}
   - {fileID: 2800000, guid: b142a3b02a61bd1f2541b01557a17da5, type: 3}
   - {fileID: 2800000, guid: ed401f82cf640d2583d2ce06a7eaf159, type: 3}
+  Cherry: {fileID: 2800000, guid: c4839abe1f7181cc995bf3234fbfa837, type: 3}
+  ShakerLid: {fileID: 2800000, guid: ee0470b6453615efded8d4c3c81e0970, type: 3}
+  LiquidShader: {fileID: 4800000, guid: 488dc83bd867231096e887dc486eebbd, type: 3}

@@ -84,6 +84,76 @@ namespace Surlhwa.SpatialTests
             view.Refresh(null,null,0); Assert.That(lid.gameObject.activeSelf || orange.gameObject.activeSelf,Is.False);
             Assert.That(view.ShakerFillMl,Is.Zero); Assert.That(view.ServingFillMl,Is.Zero);
         }
+        [Test] public void OnlyADisturbedContactBorrowsTheActualLowerColourAcrossReleaseAndRebind()
+        {
+            var art=FinalArt();
+            Assert.That(art.LiquidShader!=null && art.LiquidShader.isSupported && !ShaderUtil.ShaderHasError(art.LiquidShader),Is.True);
+            view.ExtendedTools=true; view.ApplyArt(art);
+            var c=CampaignContentLoader.Load(File.ReadAllText("../Content/Campaign/act7.json"));
+            var recipe=c.Catalog.Recipes["recipe_manwol"];
+            void Check(ServiceSnapshot actual) {
+                Assert.That(view.ServingFillMl,Is.EqualTo(actual.TotalMl));
+                Assert.That(view.VisibleLayerCount,Is.EqualTo(3));
+                var fills=fixture.GetComponentsInChildren<MeshRenderer>().Where(r=>r.name.StartsWith("Actual Float layer")).OrderBy(r=>r.name).ToArray();
+                Assert.That(fills.Length,Is.EqualTo(3));
+                for(int n=0;n<fills.Length;n++) {
+                    var material=fills[n].sharedMaterial;
+                    Assert.That(material.shader,Is.SameAs(art.LiquidShader));
+                    Assert.That(material.GetFloat("_Surface"),Is.EqualTo(n==2 ? 1 : 0));
+                    Assert.That(material.GetColor("_LowerTone"),Is.EqualTo(actual.Layers[n].LowerBoundaryGood ?
+                        Color.clear : fills[n-1].sharedMaterial.GetColor("_BaseColor")));
+                    if(n>0) Assert.That(fills[n].localBounds.min.y,Is.EqualTo(fills[n-1].localBounds.max.y).Within(.0001f));
+                }
+            }
+            var batches=new[]{brew,new BrewingSession(c.Catalog,c.Tuning,c.Supply)};
+            for(int n=0;n<2;n++) {
+                int step=0;
+                foreach(string id in recipe.LayerOrder) {
+                    var b=batches[n]; b.Pour(id,ContainerRole.Jigger,recipe.Amounts[id]);
+                    b.BeginFloat(); b.UpdateFloat(30000000,.2m,step++==n+1 ? .95 : .1); b.EndFlow();
+                }
+                var snap=batches[n].Freeze();
+                Assert.That(snap.Layers[n+1].LowerBoundaryGood,Is.False);
+                view.Refresh(batches[n],null,0); Check(snap);
+            }
+            Assert.That(batches[0].Revision,Is.EqualTo(batches[1].Revision));
+            foreach(var batch in batches) {
+                var saved=batch.Freeze();
+                view.Refresh(null,null,0,saved); Check(saved);
+            }
+            view.Refresh(null,null,0);
+            Assert.That(view.VisibleLayerCount,Is.Zero);
+            Assert.That(view.ServingFillMl,Is.Zero);
+        }
+        [Test] public void ActualIceRestsOnTheBottomAndRisesOnlyWithItsOwnContainer()
+        {
+            view.ExtendedTools=true; view.ApplyArt(FinalArt()); view.Refresh(brew,null,0);
+            foreach(var pair in new[]{
+                (ContainerRole.Jigger,"Jigger 60 ml/Measured cup ice",.37f),
+                (ContainerRole.Mixing,"Mixing glass 300 ml/Actual ice/Authored actual ice",.53f),
+                (ContainerRole.Shaker,"Shaker 300 ml/Actual ice/Authored shaker ice",.515f),
+                (ContainerRole.Serving,"Serving glass 180 ml/Actual ice/Authored actual ice",.465f)
+            }) {
+                var ice=fixture.transform.Find(pair.Item2).GetComponent<MeshFilter>();
+                Assert.That(ice.gameObject.activeInHierarchy,Is.False);
+                brew.AddIce(pair.Item1); view.Refresh(brew,null,0);
+                Assert.That(ice.gameObject.activeInHierarchy,Is.True);
+                float resting=ice.sharedMesh.bounds.min.y;
+                Assert.That(resting,Is.LessThan(pair.Item1==ContainerRole.Jigger ? .26f : .07f));
+                brew.Pour("water",pair.Item1,brew.Container(pair.Item1).CapacityMl);
+                view.Refresh(brew,null,0);
+                Assert.That(ice.sharedMesh.bounds.min.y,Is.GreaterThan(resting));
+                Assert.That(ice.sharedMesh.bounds.max.y,Is.LessThanOrEqualTo(pair.Item3+.0001f));
+            }
+            for(int i=0;i<4;i++) {
+                var ice=fixture.transform.Find("Serving glass 180 ml/Actual ice/Authored actual ice").GetComponent<MeshFilter>();
+                Assert.That(ice.sharedMesh.bounds.min.y,Is.GreaterThanOrEqualTo(view.ServingFillBottom));
+                Cycle(); view.Refresh(brew,null,0);
+            }
+            view.Refresh(null,null,0,brew.Freeze());
+            Assert.That(fixture.transform.Find("Jigger 60 ml/Measured cup ice").gameObject.activeInHierarchy,Is.False);
+            Assert.That(fixture.transform.Find("Serving glass 180 ml/Actual ice").gameObject.activeInHierarchy,Is.True);
+        }
         [Test] public void AnActualCherryRemainsInsideTheSelectedFluteBowl()
         {
             view.ApplyArt(FinalArt()); brew.Pour("gin",ContainerRole.Serving,90); brew.Garnish("cherry","in_glass");

@@ -16,7 +16,7 @@ namespace Surlhwa.Presentation
         public float ServingStemTop => ServingProfile==3 ? .285f : art!=null ? .267f : .17f;
         public float ServingFillBottom => ServingProfile==3 ? .30f : ServingProfile==2 ? .045f : CocktailGlass ? (art!=null ? .275f : .19f) : (art!=null ? .065f : .035f);
         private float BowlHeight => ServingProfile==3 ? .43f : ServingProfile==2 ? .575f : CocktailGlass ? (art!=null ? .245f : .33f) : (art!=null ? .40f : .44f);
-        private float RocksBottomWidth => ServingProfile==3 ? .003f : ServingProfile==2 ? .13f : art!=null ? .144f : .16f;
+        private float RocksBottomWidth => ServingProfile==3 ? (art?.LiquidShader!=null ? .041f : .003f) : ServingProfile==2 ? .13f : art!=null ? .144f : .16f;
         private float RocksTopWidth => ServingProfile==3 ? .078f : ServingProfile==2 ? .15f : art!=null ? .17f : .18f;
         public void CyclePresentationGlass()
         {
@@ -28,13 +28,14 @@ namespace Surlhwa.Presentation
         private Transform bottle,jigger,mixing,serving,spoon,hand; private MeshFilter jiggerFill,mixingFill,servingFill;
         private GameObject mixingIce,servingIce,cherry; private LineRenderer servingOutline,servingRim,stream; private Material liquid;
         private bool initialized; private int lastRevision=-1,lastGlass=-1;
+        private BrewingSession lastBrew; private ServiceSnapshot lastServed;
         private Transform shaker; private MeshFilter shakerFill; private GameObject shakerIce,shakerLid,orange,zest;
         private Vector3 servingHome;
         private readonly List<MeshFilter> layerFills=new List<MeshFilter>();
         private CampaignArtSet art; private GameObject rocksShell,cocktailShell,tallShell,fluteShell; private Transform floatSpoon,strainer;
         private Material bottleSurface; private string picturedIngredient;
         private LineRenderer spoonRunoff;
-        private MeshFilter servingIceArt;
+        private MeshFilter servingIceArt,jiggerIceArt,mixingIceArt,shakerIceArt;
         private Renderer[] presentationRenderers;
         private int presentationOwnedCount=-1;
         private Transform releasedGrip; private string releasedTool;
@@ -62,6 +63,9 @@ namespace Surlhwa.Presentation
         {
             if(!initialized || source==null || art!=null) return;
             art=source;
+            if(art.LiquidShader!=null)
+                foreach(var fill in new[]{jiggerFill,mixingFill,servingFill})
+                    fill.GetComponent<Renderer>().sharedMaterial.shader=art.LiquidShader;
             // Opaque production bottle must leave the bartender's face readable.
             bottle.localPosition=new Vector3(-1.20f,.02f,0);
             foreach(var node in new[]{bottle,jigger,mixing,serving})
@@ -89,7 +93,10 @@ namespace Surlhwa.Presentation
                 foreach(Transform child in ice.transform) child.gameObject.SetActive(false);
                 var shell=Shell(ice.transform,"Authored actual ice",new Rect(-.16f,.11f,.32f,.23f),art.Ice);
                 if(ice==servingIce) servingIceArt=shell.GetComponent<MeshFilter>();
+                else mixingIceArt=shell.GetComponent<MeshFilter>();
             }
+            if(art.LiquidShader!=null)
+                jiggerIceArt=Shell(jigger,"Measured cup ice",new Rect(-.06f,.25f,.12f,.10f),art.Ice).GetComponent<MeshFilter>();
         }
         private GameObject Shell(Transform parent,string name,Rect rect,Texture2D texture,Rect? sourcePixels=null)
         {
@@ -152,18 +159,53 @@ namespace Surlhwa.Presentation
         { var m=f.sharedMesh; m.Clear(); m.vertices=new[]{new Vector3(left,bottom,z),new Vector3(left,top,z),new Vector3(right,top,z),new Vector3(right,bottom,z)}; m.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right}; m.triangles=new[]{0,1,2,0,2,3}; m.RecalculateBounds(); }
         private GameObject Ice(Transform parent)
         { var group=Node("Actual ice",Vector3.zero,parent); var mat=Mat(new Color(.61f,.74f,.78f)); for(int n=0;n<3;n++) Quad(group,"Cube",new Rect(-.14f+n*.09f,.16f+n%2*.08f,.085f,.075f),mat,-.025f); return group.gameObject; }
+        private static void PlaceIce(MeshFilter ice,MeshFilter fill,float floor,float rim,float radius,float height,float depth=-.018f)
+        {
+            float y=Mathf.Clamp(fill.sharedMesh.bounds.max.y-height*.64f,floor,rim-height);
+            SetQuad(ice,-radius,radius,y,y+height,depth);
+        }
+        private static Color IngredientColor(string id)
+        {
+            switch(id) {
+                case "whiskey": return new Color32(191,111,46,255);
+                case "rye_whiskey": return new Color32(180,91,36,255);
+                case "vermouth": return new Color32(210,172,98,255);
+                case "sweet_red_vermouth": return new Color32(129,47,39,255);
+                case "dry_vermouth": return new Color32(215,202,156,255);
+                case "angostura_bitters": return new Color32(100,47,32,255);
+                case "campari": return new Color32(190,53,40,255);
+                case "coffee_liqueur": return new Color32(81,43,33,255);
+                case "cream": return new Color32(241,221,174,255);
+                case "lemon_juice": case "fresh_lemon_juice": return new Color32(230,195,99,255);
+                case "simple_syrup": return new Color32(214,196,151,255);
+                case "fernet": return new Color32(104,58,38,255);
+                case "champagne": return new Color32(224,181,99,255);
+                case "green_chartreuse": return new Color32(148,174,61,255);
+                case "maraschino_luxardo": return new Color32(210,201,176,255);
+                case "fresh_lime_juice": return new Color32(182,198,109,255);
+                default: return new Color32(166,196,190,255);
+            }
+        }
         private Color Tint(ContainerReadModel c)
             => Tint(c.Amounts,c.TotalMl);
         private Color Tint(IReadOnlyDictionary<string,decimal> amounts,decimal total)
         {
-            Color sum=Color.black; if(total==0) return new Color(.5f,.7f,.7f);
-            foreach(var a in amounts) { Color color=a.Key=="cream" ? new Color(.91f,.86f,.72f) : a.Key=="coffee_liqueur" ? new Color(.22f,.12f,.08f) : a.Key=="campari" ? new Color(.72f,.16f,.08f) : a.Key.Contains("whiskey") ? new Color(.66f,.37f,.13f) : a.Key=="sweet_red_vermouth" || a.Key=="angostura_bitters" ? new Color(.47f,.19f,.14f) : new Color(.65f,.72f,.63f); sum+=color*(float)(a.Value/total); } sum.a=1; return sum;
+            if(total==0) return Color.clear;
+            Color sum=Color.clear;
+            foreach(var a in amounts) sum+=IngredientColor(a.Key)*(float)(a.Value/total);
+            sum.a=1; return sum;
         }
         private static void FrustumFill(MeshFilter f,float bottomWidth,float topWidth,float bottom,float height,float fraction,float z=.015f)
         {
             float width=Mathf.Pow(Mathf.Lerp(bottomWidth*bottomWidth*bottomWidth,topWidth*topWidth*topWidth,fraction),1f/3);
-            float top=bottom+height*(width-bottomWidth)/(topWidth-bottomWidth); var m=f.sharedMesh; m.Clear();
+            float top=bottom+height*(width-bottomWidth)/(topWidth-bottomWidth);
+            FillBand(f,bottomWidth,width,bottom,top,z);
+        }
+        private static void FillBand(MeshFilter f,float bottomWidth,float width,float bottom,float top,float z)
+        {
+            var m=f.sharedMesh; m.Clear();
             m.vertices=new[]{new Vector3(-bottomWidth,bottom,z),new Vector3(-width,top,z),new Vector3(width,top,z),new Vector3(bottomWidth,bottom,z)};
+            m.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
             m.triangles=new[]{0,1,2,0,2,3}; m.RecalculateBounds();
         }
         public void Refresh(BrewingSession brew,SliceInputAdapter adapter,float seconds,ServiceSnapshot served=null)
@@ -177,8 +219,9 @@ namespace Surlhwa.Presentation
             }
             foreach(var d in depth) d.gameObject.SetActive(!FlatTools);
             var zero=brew==null;
-            if(zero || lastRevision!=brew.Revision || lastGlass!=ServingProfile)
+            if(brew!=lastBrew || served!=lastServed || lastRevision!=(brew?.Revision ?? -1) || lastGlass!=ServingProfile)
             {
+                lastBrew=brew; lastServed=served;
                 lastRevision=brew?.Revision ?? -1; lastGlass=ServingProfile;
                 decimal j=brew?.Container(ContainerRole.Jigger).TotalMl ?? 0,m=brew?.Container(ContainerRole.Mixing).TotalMl ?? 0;
                 ServingFillMl=brew?.Container(ContainerRole.Serving).TotalMl ?? served?.TotalMl ?? 0;
@@ -195,11 +238,24 @@ namespace Surlhwa.Presentation
                 servingRim.SetPositions(new[]{new Vector3(-rimWidth,rimHeight,0),new Vector3(-rimWidth,rimHeight,.08f),new Vector3(rimWidth,rimHeight,.08f),new Vector3(rimWidth,rimHeight,0)});
                 if(CocktailGlass) {
                     float h=Mathf.Pow((float)(ServingFillMl/180m),1f/3),top=ServingFillBottom+BowlHeight*h,w=.23f*h; var mesh=servingFill.sharedMesh; mesh.Clear();
-                    mesh.vertices=new[]{new Vector3(0,ServingFillBottom,.015f),new Vector3(-w,top,.015f),new Vector3(w,top,.015f)}; mesh.triangles=new[]{0,1,2}; mesh.RecalculateBounds();
+                    mesh.vertices=new[]{new Vector3(0,ServingFillBottom,.015f),new Vector3(-w,top,.015f),new Vector3(w,top,.015f)};
+                    mesh.uv=new[]{new Vector2(.5f,0),Vector2.up,Vector2.one}; mesh.triangles=new[]{0,1,2}; mesh.RecalculateBounds();
                 } else FrustumFill(servingFill,RocksBottomWidth,RocksTopWidth,ServingFillBottom,BowlHeight,(float)(ServingFillMl/180m));
                 mixingIce.SetActive(!zero && brew.Container(ContainerRole.Mixing).HasIce); servingIce.SetActive(brew?.Container(ContainerRole.Serving).HasIce ?? served?.HasIce ?? false); cherry.SetActive((brew?.GarnishId ?? served?.Garnish)=="cherry");
-                cherry.transform.localPosition=ServingProfile==3 ? new Vector3(-.10f,.20f,0) : Vector3.zero;
-                if(servingIceArt!=null) {
+                cherry.transform.localPosition=ServingProfile==3 ? new Vector3(-.11f,.29f,0) :
+                    CocktailGlass ? new Vector3(-.06f,.10f,0) : Vector3.zero;
+                if(art?.LiquidShader!=null) {
+                    jiggerIceArt.gameObject.SetActive(!zero && brew.Container(ContainerRole.Jigger).HasIce);
+                    PlaceIce(jiggerIceArt,jiggerFill,.248f,.37f,.053f,.08f,-.056f);
+                    PlaceIce(mixingIceArt,mixingFill,.04f,.53f,.16f,.23f);
+                    if(ServingProfile==3) PlaceIce(servingIceArt,servingFill,.322f,.72f,.041f,.115f);
+                    else if(ServingProfile==2) PlaceIce(servingIceArt,servingFill,.05f,.61f,.12f,.195f);
+                    else if(CocktailGlass) PlaceIce(servingIceArt,servingFill,.37f,.51f,.084f,.12f);
+                    else PlaceIce(servingIceArt,servingFill,.067f,.46f,.14f,.20f);
+                    float y=Mathf.Clamp(servingFill.sharedMesh.bounds.max.y-.058f,
+                        ServingProfile==3 ? .41f : CocktailGlass ? .38f : ServingFillBottom+.008f,ServingFillBottom+BowlHeight-.07f);
+                    cherry.transform.localPosition=new Vector3(ServingProfile==3 ? -.11f : CocktailGlass ? -.07f : -.044f,y-.3f,0);
+                } else if(servingIceArt!=null) {
                     if(ServingProfile==3) SetQuad(servingIceArt,-.055f,.055f,.49f,.70f,-.04f);
                     else if(ServingProfile==2) SetQuad(servingIceArt,-.12f,.12f,.22f,.45f,-.04f);
                     else if(CocktailGlass) SetQuad(servingIceArt,-.085f,.085f,.39f,.51f,-.04f);
@@ -257,14 +313,20 @@ namespace Surlhwa.Presentation
             zest=Quad(serving,"Orange zest at rim",new Rect(.15f,.45f,.09f,.025f),Mat(new Color(.95f,.56f,.17f)),-.04f).gameObject;
             if(art?.ShakerSheet!=null) {
                 foreach(var line in shaker.GetComponentsInChildren<LineRenderer>()) line.enabled=false;
-                Shell(shaker,"Authored shaker shell",new Rect(-.22f,0,.44f,.56f),art.ShakerSheet,new Rect(204,318,362,502));
+                bool sheet=art.ShakerLid==null;
+                if(!sheet) {
+                    var inner=Quad(shaker,"Recessed steel",new Rect(),Mat(new Color32(55,63,71,255)),.035f);
+                    FillBand(inner,.087f,.168f,.017f,.54f,.035f);
+                }
+                if(art.LiquidShader!=null) shakerFill.GetComponent<Renderer>().sharedMaterial.shader=art.LiquidShader;
+                Shell(shaker,"Authored shaker shell",new Rect(-.22f,0,.44f,.56f),art.ShakerSheet,sheet ? new Rect(204,318,362,502) : (Rect?)null);
                 foreach(Transform cube in shakerIce.transform) cube.gameObject.SetActive(false);
-                Shell(shakerIce.transform,"Authored shaker ice",new Rect(-.09f,.18f,.18f,.22f),art.Ice);
+                shakerIceArt=Shell(shakerIce.transform,"Authored shaker ice",new Rect(-.09f,.18f,.18f,.22f),art.Ice).GetComponent<MeshFilter>();
                 shakerLid.GetComponent<Renderer>().enabled=false;
-                Shell(shakerLid.transform,"Authored shaker lid",new Rect(-.22f,.54f,.44f,.18f),art.ShakerSheet,new Rect(885,474,362,222));
+                Shell(shakerLid.transform,"Authored shaker lid",new Rect(-.22f,.54f,.44f,.18f),sheet ? art.ShakerSheet : art.ShakerLid,sheet ? new Rect(885,474,362,222) : (Rect?)null);
             }
-            foreach(var garnish in new[]{orange,zest}) {
-                var texture=garnish==orange ? art?.OrangeSlice : art?.OrangeZest;
+            foreach(var garnish in new[]{orange,zest,cherry}) {
+                var texture=garnish==orange ? art?.OrangeSlice : garnish==zest ? art?.OrangeZest : art?.Cherry;
                 if(texture==null) continue;
                 var material=garnish.GetComponent<Renderer>().sharedMaterial; material.SetTexture("_BaseMap",texture); material.SetColor("_BaseColor",Color.white);
                 material.SetFloat("_AlphaClip",1); material.SetFloat("_Cutoff",.4f); material.EnableKeyword("_ALPHATEST_ON"); material.renderQueue=2450;
@@ -276,6 +338,7 @@ namespace Surlhwa.Presentation
             FrustumFill(shakerFill,art?.ShakerSheet!=null ? .073f : .14f,art?.ShakerSheet!=null ? .155f : .19f,.025f,.49f,(float)(ShakerFillMl/300m)); shakerFill.gameObject.SetActive(ShakerFillMl>0);
             if(brew!=null) shakerFill.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(brew.Container(ContainerRole.Shaker)));
             shakerIce.SetActive(brew?.Container(ContainerRole.Shaker).HasIce ?? false); shakerLid.SetActive(brew?.ShakerClosed ?? false);
+            if(art?.LiquidShader!=null && shakerIceArt!=null) PlaceIce(shakerIceArt,shakerFill,.027f,.513f,.087f,.156f);
             orange.SetActive((brew?.GarnishId ?? served?.Garnish)=="orange_slice");
             zest.SetActive((brew?.GarnishId ?? served?.Garnish)=="orange_zest");
             float garnishRise=ServingProfile==2 ? .12f : ServingProfile==3 ? .22f : 0;
@@ -283,15 +346,23 @@ namespace Surlhwa.Presentation
             zest.transform.localPosition=new Vector3(ServingProfile==3 ? -.08f : 0,garnishRise,0);
             var layers=(brew?.Freeze() ?? served)?.Layers; VisibleLayerCount=layers?.Count ?? 0;
             for(int i=0;i<VisibleLayerCount;i++) if(layerFills.Count<=i) layerFills.Add(Quad(serving,"Actual Float layer "+i,new Rect(0,0,0,0),Mat(Color.white),-.005f));
-            decimal accumulated=0; for(int i=0;i<layerFills.Count;i++)
+            decimal accumulated=0; Color below=Color.clear;
+            for(int i=0;i<layerFills.Count;i++)
             {
                 var f=layerFills[i]; f.gameObject.SetActive(i<VisibleLayerCount); if(i>=VisibleLayerCount) continue;
                 decimal amount=layers[i].Amounts.Values.Sum(); float low=(float)(accumulated/180m),high=(float)((accumulated+amount)/180m); accumulated+=amount;
                 float w0,w1,y0,y1;
                 if(CocktailGlass) { float a=Mathf.Pow(low,1f/3),b=Mathf.Pow(high,1f/3); w0=.23f*a; w1=.23f*b; y0=ServingFillBottom+BowlHeight*a; y1=ServingFillBottom+BowlHeight*b; }
                 else { float bottom=RocksBottomWidth,top=RocksTopWidth; w0=Mathf.Pow(Mathf.Lerp(bottom*bottom*bottom,top*top*top,low),1f/3); w1=Mathf.Pow(Mathf.Lerp(bottom*bottom*bottom,top*top*top,high),1f/3); y0=ServingFillBottom+BowlHeight*(w0-bottom)/(top-bottom); y1=ServingFillBottom+BowlHeight*(w1-bottom)/(top-bottom); }
-                var mesh=f.sharedMesh; mesh.Clear(); mesh.vertices=new[]{new Vector3(-w0,y0,-.005f),new Vector3(-w1,y1,-.005f),new Vector3(w1,y1,-.005f),new Vector3(w0,y0,-.005f)}; mesh.triangles=new[]{0,1,2,0,2,3}; mesh.RecalculateBounds();
-                f.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Tint(layers[i].Amounts,amount));
+                FillBand(f,w0,w1,y0,y1,-.005f);
+                var material=f.GetComponent<Renderer>().sharedMaterial;
+                if(art?.LiquidShader!=null) {
+                    if(material.shader!=art.LiquidShader) material.shader=art.LiquidShader;
+                    material.SetColor("_LowerTone",layers[i].LowerBoundaryGood ? Color.clear : below);
+                    material.SetFloat("_Surface",i+1==VisibleLayerCount ? 1 : 0);
+                }
+                below=Tint(layers[i].Amounts,amount);
+                material.SetColor("_BaseColor",below);
             }
         }
         private void OnDisable() { releasedGrip=null; releasedTool=null; if(hand!=null) hand.gameObject.SetActive(false); if(stream!=null) stream.enabled=false; if(spoonRunoff!=null) spoonRunoff.enabled=false; }
