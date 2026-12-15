@@ -18,7 +18,7 @@ namespace Surlhwa.Editor
 {
     // One disposable Play Mode session. Submit both output sizes before the simulation advances.
     [InitializeOnLoad]
-    public static class RenewalCapture
+    public static partial class RenewalCapture
     {
         const string Active="Surlhwa.RenewalCapture";
         static readonly int[] Heights={720,1080};
@@ -145,6 +145,7 @@ namespace Surlhwa.Editor
                 startedUi=true; return;
             }
             if(!opened) {
+                if(index==0) primarySeat=owner.Ordinary.transform.position;
                 Directory.CreateDirectory(slot);
                 File.Copy(original,copy,true);
                 opened=true;
@@ -169,6 +170,7 @@ namespace Surlhwa.Editor
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var pose=owner.Camera.worldToCameraMatrix;
             Capture(owner,label);
+            if(Environment.GetCommandLineArgs().Contains("-renewalCast")) CastPass(owner);
             if(prepare && Environment.GetCommandLineArgs().Contains("-renewalCounter")) Counter(owner);
             if(owner.Content.Ending!=null && (state.Phase>=CampaignPhase.EndingReady || state.Phase==CampaignPhase.Complete)) {
                 var residual=owner.Workbench.GetComponentsInChildren<Renderer>().FirstOrDefault(r=>r.enabled && !r.forceRenderingOff);

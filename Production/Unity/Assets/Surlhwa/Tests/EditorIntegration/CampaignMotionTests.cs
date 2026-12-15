@@ -187,6 +187,69 @@ namespace Surlhwa.SpatialTests
             } finally { camera.targetTexture=previous; Object.DestroyImmediate(target); }
         }
 
+        [TestCase(720)][TestCase(1080)]
+        public void StandingGuestsRetainProjectedHeightAndClearTheStoolAtBothTurnAndStride(int height)
+        {
+            var camera=owner.Camera;
+            var target=new RenderTexture(height*16/9,height,16); var previous=camera.targetTexture;
+            try {
+                camera.targetTexture=target;
+                foreach(int slot in new[]{0,5,17,18,19,21,24,26,30,33,38,44}) {
+                    At(slot,CampaignPhase.Arriving,reserved:slot>=17);
+                    foreach(float t in new[]{.56f,1.19f}) {
+                        Pose(t);
+                        foreach(var actor in Guests().Where(a=>a.Renderer.enabled)) {
+                            var plane=actor.Plane.transform;
+                            var origin=camera.WorldToScreenPoint(plane.position);
+                            var upper=camera.WorldToScreenPoint(plane.TransformPoint(Vector3.up));
+                            Assert.That(upper.y-origin.y,Is.EqualTo(height*Q1ProductionView.CharacterScale/(camera.orthographicSize*2)).Within(.003f),actor.name);
+                            Assert.That(upper.x,Is.EqualTo(origin.x).Within(.003f));
+                            Assert.That(upper.z,Is.LessThan(origin.z-.7f),actor.name+" must stand in front of the cushion");
+                            Assert.That(actor.FeetAnchor.position,Is.EqualTo(actor.transform.position));
+                        }
+                    }
+                }
+            } finally { camera.targetTexture=previous; Object.DestroyImmediate(target); }
+        }
+        [Test] public void ExteriorDriftStaysActiveAndCannotCrossTheOpenRoom()
+        {
+            var snow=owner.GetComponent<CampaignSnowView>();
+            var flakes=Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r=>r.name=="C_SnowfallMark").ToArray();
+            var bounds=GameObject.Find("C_Floor").GetComponent<Renderer>().bounds;
+            Invoke(snow,"Start");
+            bool crosses=false;
+            foreach(bool focus in new[]{false,true,false}) {
+                view.ApplyView(focus);
+                for(int tick=0;tick<25;tick++) {
+                    typeof(CampaignSnowView).GetField("clock",Hidden).SetValue(snow,tick*.83f);
+                    Invoke(snow,"LateUpdate");
+                    int visible=0;
+                    foreach(var flake in flakes) {
+                        var ray=new Ray(flake.transform.position,owner.Camera.transform.forward);
+                        if(bounds.IntersectRay(ray)) crosses=true;
+                        if(flake.forceRenderingOff) continue;
+                        Assert.That(bounds.IntersectRay(ray),Is.False);
+                        visible++;
+                    }
+                    Assert.That(visible,Is.GreaterThan(flakes.Length/2));
+                }
+            }
+            Assert.That(crosses,Is.True,"The fixture must actually exercise foreground overlap.");
+        }
+        [TestCase(CampaignPhase.Arriving)][TestCase(CampaignPhase.Departing)]
+        public void ThePairKeepsTwoDistinctSilhouettesFromTheThresholdToTheirOwnSeats(CampaignPhase phase)
+        {
+            At(24,phase,reserved:true);
+            for(int frame=0;frame<=90;frame++) {
+                Pose(frame/60f);
+                var camera=owner.Camera;
+                var first=camera.WorldToViewportPoint(owner.Chunhyang.transform.position);
+                var second=camera.WorldToViewportPoint(owner.Mongryong.transform.position);
+                Assert.That((second.x-first.x)*1280,Is.GreaterThan(46),phase+" frame "+frame);
+                if(phase==CampaignPhase.Departing && frame==90) Assert.That(second.x,Is.LessThan(-.035f));
+            }
+            Assert.That(store.Writes,Is.Zero);
+        }
         [Test] public void DepartureStandsBeforeTravelAndLeavesTheActualQ1FrameWithinTheLogicalBoundary()
         {
             At(0,CampaignPhase.Departing); var actor=owner.Ordinary;

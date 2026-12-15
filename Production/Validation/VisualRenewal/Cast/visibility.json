@@ -1,0 +1,153 @@
+{
+  "selection": "Play Mode samples over earned rooms. Two RGB levels of tolerance. The low front cap may cover the lowest 16 or 24 pixels above the foot. Offscreen poses are excluded.",
+  "heights": [
+    {
+      "height": 720,
+      "samples": 373,
+      "originalSamples": 372,
+      "aboveAnklesDifferences": {
+        "before": 207,
+        "now": 0
+      },
+      "allSoloFootCoordinatesAndSourceNamesMatched": true,
+      "minimumSharedFrameSpacingPx": 51.33,
+      "samplesWithDifferencesAtFeet": 103,
+      "turns": [
+        {
+          "slot": 18,
+          "actor": "COAT",
+          "originalHiddenAboveAnkles": 166,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 21,
+          "actor": "BUN",
+          "originalHiddenAboveAnkles": 190,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 5,
+          "actor": "PRINCE",
+          "originalHiddenAboveAnkles": 340,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 17,
+          "actor": "CHUNHYANG",
+          "originalHiddenAboveAnkles": 242,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 19,
+          "actor": "MONGRYONG",
+          "originalHiddenAboveAnkles": 242,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 26,
+          "actor": "QUIXOTE",
+          "originalHiddenAboveAnkles": 401,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 30,
+          "actor": "HAMLET",
+          "originalHiddenAboveAnkles": 351,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 33,
+          "actor": "FAUST",
+          "originalHiddenAboveAnkles": 270,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 38,
+          "actor": "SIM CHEONG",
+          "originalHiddenAboveAnkles": 376,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 44,
+          "actor": "ODYSSEUS",
+          "originalHiddenAboveAnkles": 483,
+          "hiddenAboveAnkles": 0
+        }
+      ]
+    },
+    {
+      "height": 1080,
+      "samples": 373,
+      "originalSamples": 372,
+      "aboveAnklesDifferences": {
+        "before": 208,
+        "now": 0
+      },
+      "allSoloFootCoordinatesAndSourceNamesMatched": true,
+      "minimumSharedFrameSpacingPx": 76.99,
+      "samplesWithDifferencesAtFeet": 206,
+      "turns": [
+        {
+          "slot": 18,
+          "actor": "COAT",
+          "originalHiddenAboveAnkles": 376,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 21,
+          "actor": "BUN",
+          "originalHiddenAboveAnkles": 445,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 5,
+          "actor": "PRINCE",
+          "originalHiddenAboveAnkles": 767,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 17,
+          "actor": "CHUNHYANG",
+          "originalHiddenAboveAnkles": 571,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 19,
+          "actor": "MONGRYONG",
+          "originalHiddenAboveAnkles": 579,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 26,
+          "actor": "QUIXOTE",
+          "originalHiddenAboveAnkles": 941,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 30,
+          "actor": "HAMLET",
+          "originalHiddenAboveAnkles": 834,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 33,
+          "actor": "FAUST",
+          "originalHiddenAboveAnkles": 642,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 38,
+          "actor": "SIM CHEONG",
+          "originalHiddenAboveAnkles": 895,
+          "hiddenAboveAnkles": 0
+        },
+        {
+          "slot": 44,
+          "actor": "ODYSSEUS",
+          "originalHiddenAboveAnkles": 1159,
+          "hiddenAboveAnkles": 0
+        }
+      ]
+    }
+  ]
+}

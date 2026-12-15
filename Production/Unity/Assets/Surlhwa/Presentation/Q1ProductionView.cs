@@ -70,15 +70,17 @@ namespace Surlhwa.Presentation
                 bool seated=actor!=Owner.Bartender && actor.Plane.sharedMesh==actor.SeatedMesh;
                 float scale=Focused ? 1 : CharacterScale;
                 Vector3 depth=Vector3.zero;
+                var material=actor==Owner.Prince ? PrinceSideQuarter :
+                    actor==Owner.Ordinary && actor.SeatedMaterial!=null && actor.SeatedMaterial.name.StartsWith("OrdinaryCoat") ? OrdinaryBackQuarter : null;
                 if(seated) {
-                    var material=actor==Owner.Prince ? PrinceSideQuarter : actor.SeatedMaterial!=null && actor.SeatedMaterial.name.StartsWith("OrdinaryCoat") ? OrdinaryBackQuarter : null;
                     actor.Renderer.sharedMaterial=!Focused && material!=null ? material : actor.SeatedMaterial;
                     // Presentation surface thickness; pelvis/root/contact and gameplay path stay fixed.
-                    if(!Focused && (material!=null || actor==Owner.Quixote || actor==Owner.Hamlet || actor==Owner.Faust || actor==Owner.SimCheong || actor==Owner.Odysseus)) depth=Quaternion.Inverse(actor.transform.rotation)*Owner.Camera.transform.forward*.14f;
+                    bool bun=actor==Owner.Ordinary && actor.SeatedMaterial!=null && actor.SeatedMaterial.name.StartsWith("OrdinaryBun");
+                    if(!Focused && (material!=null || bun || actor==Owner.Quixote || actor==Owner.Hamlet || actor==Owner.Faust || actor==Owner.SimCheong || actor==Owner.Odysseus)) depth=Quaternion.Inverse(actor.transform.rotation)*Owner.Camera.transform.forward*.14f;
                 }
                 // The motion sample's facing and the accepted Q1 contact have one
                 // final composition; LateUpdate must not erase the walking turn.
-                actor.ComposePresentation(Focused ? FocusAngle : WorldAngle,scale,depth,Owner.Camera);
+                actor.ComposePresentation(Focused ? FocusAngle : WorldAngle,scale,depth,Owner.Camera,!Focused && material!=null);
             }
             Owner.Cast?.ApplyView(Focused);
             Owner.GetComponent<CampaignCharacterArt>()?.ApplyPresentation();

@@ -31,7 +31,7 @@ namespace Surlhwa.Presentation
                 var position=distance<=approachLength ? Vector3.Lerp(seat,entry,distance/Mathf.Max(.001f,approachLength)) :
                     Vector3.Lerp(entry,exit,(distance-approachLength)/Mathf.Max(.001f,exitLength));
                 return new CharacterMotionSample(position,clock<departurePause*.5f,
-                    clock>departurePause && clock<1.48f,clock>=departurePause*.5f && clock<departurePause*.7f,(int)(travel*6));
+                    clock>departurePause && clock<1.48f,false,(int)(travel*6));
             }
             return new CharacterMotionSample(seat,true,false,false,0);
         }
@@ -63,12 +63,12 @@ namespace Surlhwa.Presentation
         public Mesh[] WalkMeshes;
         public Material[] WalkMaterials;
         public bool PoseReady => isActiveAndEnabled && Plane!=null && Renderer!=null && Contact!=null && StandingMesh!=null && SeatedMesh!=null && StandingMaterial!=null && SeatedMaterial!=null;
-        private bool mirrored,walking,warnedWalk;
+        private bool mirrored,walking,onFeet,warnedWalk;
         private int observedFrame=-1;
         private bool HasWalkFrame(int frame) => WalkMeshes!=null && WalkMaterials!=null && WalkMeshes.Length>0 && WalkMaterials.Length>0 &&
             WalkMeshes[frame%WalkMeshes.Length]!=null && WalkMaterials[frame%WalkMaterials.Length]!=null;
 
-        public void ResetMotion() { observedFrame=-1; mirrored=walking=false; }
+        public void ResetMotion() { observedFrame=-1; mirrored=walking=onFeet=false; }
         public void Present(CharacterMotionSample sample)
         {
             if(!PoseReady) { Show(false,false); return; }
@@ -80,6 +80,7 @@ namespace Surlhwa.Presentation
             }
             mirrored=!sample.Seated && sample.Mirrored;
             walking=sample.Walking;
+            onFeet=!sample.Seated;
         }
         public bool ObserveFootContact(CharacterMotionSample sample,bool active)
         {
@@ -90,16 +91,20 @@ namespace Surlhwa.Presentation
             // observes only the current frame; absent art never invents a step.
             return sample.Frame%2==0 && HasWalkFrame(sample.Frame);
         }
-        public void ComposePresentation(Quaternion rotation,float scale,Vector3 seatedDepth,Camera camera)
+        public void ComposePresentation(Quaternion rotation,float scale,Vector3 seatedDepth,Camera camera,bool sitsRight=false)
         {
             if(Plane==null || SeatAnchor==null) return;
             bool seated=Plane.sharedMesh==SeatedMesh && SeatedMesh!=StandingMesh;
             var plane=Plane.transform;
-            plane.localRotation=rotation;
-            plane.localScale=new Vector3(!seated && mirrored ? -scale : scale,scale,scale);
+            bool stand=onFeet && !seated && camera!=null && camera.orthographic;
+            // Clear the cushion at the lowest coat hems. Undo the foreshortening at the same fixed angle.
+            const float rake=50;
+            plane.localRotation=stand ? rotation*Quaternion.Euler(-rake,0,0) : rotation;
+            float width=!seated && (mirrored || stand && !walking && sitsRight) ? -scale : scale;
+            plane.localScale=new Vector3(width,stand ? scale/Mathf.Cos(rake*Mathf.Deg2Rad) : scale,scale);
             Vector3 hip=Quaternion.Inverse(Q1ProductionView.FocusAngle)*SeatAnchor.localPosition;
             plane.localPosition=seated ? SeatAnchor.localPosition-rotation*(hip*scale)-seatedDepth : Vector3.zero;
-            if(walking && !seated && camera!=null && camera.orthographic) {
+            if(stand) {
                 // Align only the moving cutout. The floor path, seat, depth and foot cues stay continuous.
                 var pixel=camera.WorldToScreenPoint(plane.position);
                 pixel.x=Mathf.Round(pixel.x);
@@ -116,7 +121,7 @@ namespace Surlhwa.Presentation
         }
         public void Show(bool visible, bool seated)
         {
-            mirrored=walking=false;
+            mirrored=walking=onFeet=false;
             if(Plane!=null) Plane.sharedMesh = seated ? SeatedMesh : StandingMesh;
             if(Renderer!=null) { Renderer.sharedMaterial = seated ? SeatedMaterial : StandingMaterial; Renderer.enabled = visible && PoseReady; }
             if(Contact!=null) Contact.enabled = visible && PoseReady;

@@ -59,8 +59,8 @@ namespace Surlhwa.Presentation
             }
             bool chunhyang=encounter.GuestIds.Contains("guest_chunhyang");
             bool mongryong=encounter.GuestIds.Contains("guest_mongryong");
-            bool firstContact=Present(owner.Chunhyang,chunhyang,first,phase,poseClock,false);
-            bool secondContact=Present(owner.Mongryong,mongryong,second,phase,poseClock,true);
+            bool firstContact=Present(owner.Chunhyang,chunhyang,first,phase,poseClock,false,Vector3.zero);
+            bool secondContact=Present(owner.Mongryong,mongryong,second,phase,poseClock,true,Paired ? second-first : Vector3.zero);
             // Both paths arrive/leave within the authoritative 1.5-second logical stage.
             // Quiet listening is a still seated frame; silence never borrows another actor's loop.
             // Two independently observed contacts may coincide. Keep one quiet
@@ -83,12 +83,13 @@ namespace Surlhwa.Presentation
             if(!ready && warned.Add(actor)) Debug.LogWarning("Campaign cast presentation missing: "+actor.name+". Logical staging remains available; visual acceptance fails.");
             return ready;
         }
-        private bool Present(CharacterView actor,bool present,Vector3 seat,CampaignPhase phase,float clock,bool second)
+        private bool Present(CharacterView actor,bool present,Vector3 seat,CampaignPhase phase,float clock,bool second,Vector3 spacing)
         {
             if(!present || !Ready(actor)) { HideActor(actor); return false; }
-            var entry=new Vector3(-4.25f,seat.y,second ? -2.94f : -2.65f);
-            var sample=CharacterMotionSample.At(phase,clock,seat,entry,CharacterMotionSample.Exit(owner.Camera,entry),
-                second ? .12f : .18f,second && Paired ? .10f : 0);
+            // Keep the order of the two chairs through the entire visible aisle.
+            var entry=new Vector3(-4.25f,seat.y,second && !Paired ? -2.94f : -2.65f);
+            var sample=CharacterMotionSample.At(phase,clock,seat,entry+spacing,CharacterMotionSample.Exit(owner.Camera,entry)+spacing,
+                second ? .12f : .18f,second && Paired ? .04f : 0);
             actor.Present(sample);
             return actor.ObserveFootContact(sample,owner.Session?.CanInteract==true);
         }
