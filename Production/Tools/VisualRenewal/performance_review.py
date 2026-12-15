@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from compare_campaign import lines, read, reference, sha, verify
+from compare_campaign import lines, passage, read, reference, sha, verify
 from summarize_campaign_performance import CONTEXT, distribution, steady_seconds
 
 
@@ -62,7 +62,7 @@ def input_log_timing(folder, intervals, hitches):
                 inputSha256=sha(folder / 'simulated-input.jsonl'))
 
 
-def review(folder):
+def review(folder, *, previous=False):
     data = read(folder / 'performance-summary.json')
     info = read(folder / 'performance-metadata.json')
     assert info == data['metadata'] and data['status'] != 'INCOMPLETE', data['issues']
@@ -79,10 +79,14 @@ def review(folder):
     owned = []
     times = []
     if folder != reference:
-        errors = verify(folder, 7, True, True)
+        errors = verify(folder, 7, True, not previous)
         assert not errors, errors
         times, owned = owner_log(folder, info)
-        assert info['textureSamples'] > 0 and 0 < info['minTextureBytes'] <= info['maxTextureBytes']
+        if previous:
+            assert info['buildGuid'] == read(reference / 'performance-metadata.json')['buildGuid']
+            assert 'textureSamples' not in info
+        else:
+            assert info['textureSamples'] > 0 and 0 < info['minTextureBytes'] <= info['maxTextureBytes']
     frames, bracketed, hitches = [], [], []
     owned_holds = {}
     owned_cycles = set()
@@ -147,16 +151,61 @@ def review(folder):
                 sourceSummarySha256=sha(folder / 'performance-summary.json'))
 
 
+def check_windows(record):
+    assert record['windowsCodexCycles'] == 20
+    for key in rooms:
+        assert record['longestWindows'][key]['windowsSeconds'] >= 60, (record['run'], key)
+
+
+def compare_previous(folder, current):
+    # The original Player remains untouched. Check the whole installed build, including managed code.
+    def files(path):
+        return {k: v for k, v in read(path / 'inventory.json')['files'].items()
+                if k.startswith('Validation/Builds/FinalProduction/')}
+
+    archive = files(reference)
+    assert len(archive) == 284 and files(folder) == archive
+    assert folder != reference and read(folder / 'expected-run.json')['start'] == 'New'
+    record = review(folder, previous=True)
+    check_windows(record)
+    counterpart, = (r for r in read(current)['runs'][1:] if r['height'] == record['height'])
+    for key in ('settings', 'os', 'width', 'height'):
+        assert record[key] == counterpart[key], key
+    assert not record['windowsFalseAfterFirstOwned']
+    old, frames, points, _, error = passage(folder)
+    renewed = reference.parent / counterpart['run']
+    new, after, published, _, _ = passage(renewed)
+    assert frames == after and points == published and len(points) == 279
+    for key in ('selectedEncounters', 'completedOccurrences', 'consumedLines', 'memories', 'knownReceipts'):
+        assert old['payload'][key] == new['payload'][key], key
+    services = old['payload']['services']
+    assert len(services) == 47
+    for a, b in zip(services, new['payload']['services'], strict=True):
+        assert a['outcome'] == b['outcome'] and a['discovered'] == b['discovered']
+    return dict(earlierPlayer=record, pairedWith=counterpart['run'], currentEvidenceSha256=sha(current),
+                matchedArchiveFiles=len(archive), buildGuid=read(folder / 'performance-metadata.json')['buildGuid'],
+                sourceInventorySha256=sha(folder / 'inventory.json'), matchedCaptures=len(frames),
+                matchedCheckpoints=len(points), matchedOutcomes=len(services), maxReadoutRoundingMl=round(error, 8),
+                method='Same settings and measurement rules as performance.json. Earlier Player on the current host. '
+                       'Compare published outcomes and displayed facts. Measurements and gesture samples are independent. '
+                       'No historical texture counter. No hardware acceptance.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O for evidence assertions')
+    if sys.argv[1:2] == ['--previous']:
+        source, current, output = map(lambda s: Path(s).resolve(), sys.argv[2:])
+        result = compare_previous(source, current)
+        assert output != current
+        output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+        print(result['pairedWith'], result['earlierPlayer']['unityFocused'])
+        sys.exit()
     records = [review(path) for path in (reference, Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())]
     assert [r['height'] for r in records] == [1080, 1080, 720]
     assert all(r['settings'] == records[0]['settings'] for r in records)
     for record in records[1:]:
-        assert record['windowsCodexCycles'] == 20
-        for key in rooms:
-            assert record['longestWindows'][key]['windowsSeconds'] >= 60, (record['run'], key)
+        check_windows(record)
     evidence = dict(method='Final camera, instrumented Windows builds, simulated input. Nearest-rank frame times in ms. '
                            'Exclude warmup and capture guards. Separate Windows column estimates full frames between '
                            'positive 500 ms foreground polls, with no negative poll or gap of a second or more. '
@@ -168,6 +217,6 @@ if __name__ == '__main__':
                                 'the possible time range overlaps ±2 ms of frame start. Timing proximity does not '
                                 'establish cause. No stall removed.',
                     hardwareAccepted=False, runs=records)
-    Path(sys.argv[3]).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
+    Path(sys.argv[3]).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8', newline='\n')
     for record in records:
         print(record['run'], record['unityFocused'], 'over 50 ms:', len(record['hitchesAbove50ms']))

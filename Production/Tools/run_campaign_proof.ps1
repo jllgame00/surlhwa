@@ -134,10 +134,9 @@ if($Performance){
  try {$hostInfo['powerScheme']=(& powercfg /getactivescheme | Out-String).Trim();if($LASTEXITCODE -ne 0){throw 'Power scheme query failed.'}}
  catch {$hostInfo.errors+=('powerScheme: '+$_.Exception.Message)}
  $hostInfo | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputPath 'performance-host.json') -Encoding utf8
- if($VisualRenewal){
-  # Unity can report focus at startup even when Windows kept a different window in front.
-  if(-not ('SurlhwaReview.Foreground' -as [type])){
-   Add-Type -Namespace SurlhwaReview -Name Foreground -MemberDefinition @'
+ # Observe both final Players identically. Unity can report focus before Windows gives it.
+ if(-not ('SurlhwaReview.Foreground' -as [type])){
+  Add-Type -Namespace SurlhwaReview -Name Foreground -MemberDefinition @'
 [System.Runtime.InteropServices.DllImport("user32.dll")] static extern System.IntPtr GetForegroundWindow();
 [System.Runtime.InteropServices.DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(System.IntPtr window, out uint pid);
 public static bool Matches(int player) {
@@ -145,9 +144,8 @@ public static bool Matches(int player) {
     return GetWindowThreadProcessId(GetForegroundWindow(), out pid) != 0 && pid == player;
 }
 '@
-  }
-  $ownership=Join-Path $outputPath 'foreground.csv'
  }
+ $ownership=Join-Path $outputPath 'foreground.csv'
 }
 & python $validator inventory (Join-Path $outputPath 'inventory.json') --act $Act @candidateArgs
 if($LASTEXITCODE -ne 0){throw "ACT $Act source/Player inventory failed"}
@@ -157,7 +155,7 @@ $launchWindowStyle=if($Performance){'Normal'}else{'Hidden'}
 $quotedArguments=$arguments|ForEach-Object {'"'+($_ -replace '(\\*)"','$1$1\"' -replace '(\\+)$','$1$1')+'"'}
 $foregroundLog=$null
 try {
- if($Performance -and $VisualRenewal){
+ if($Performance){
   # Keep one stream open. Avoid opening and closing a disk file on every working-set poll.
   $foregroundLog=[IO.StreamWriter]::new($ownership,$false,[Text.Encoding]::ASCII)
   $foregroundLog.WriteLine('utc,playerOwnsForeground')
