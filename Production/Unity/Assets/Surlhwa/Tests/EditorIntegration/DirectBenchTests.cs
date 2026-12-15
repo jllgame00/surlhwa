@@ -218,11 +218,12 @@ namespace Surlhwa.SpatialTests
         }
 
         [TestCase(0,1280,720)]
+        [TestCase(42,1280,720)]
         [TestCase(42,1920,1080)]
         public void CampaignShelfShowsOnlyRealSuppliesAsHorizontalBottles(int slot,int width,int height)
         {
             using var f=new P09UiFixture(true);
-            f.At(slot); f.Resolution(width,height);
+            f.At(slot); f.Resolution(width,height); f.Settings(slot==42,false);
             var seen=new System.Collections.Generic.HashSet<string>();
             for(int page=0;page<4;page++) {
                 f.Render();
@@ -237,6 +238,11 @@ namespace Surlhwa.SpatialTests
                     Assert.That(button.GetComponentsInChildren<RawImage>().Any(icon=>icon.texture.name==id && !icon.raycastTarget && icon.color.a>.9f),Is.True,id);
                     Assert.That(button.IsInteractable() && button.image.raycastTarget,Is.True);
                     Assert.That(f.Button(f.Content.IngredientNames[id]),Is.SameAs(button),"No duplicate text list");
+                    var label=button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+                    label.ForceMeshUpdate();
+                    Assert.That(label.textInfo.lineCount,Is.InRange(1,2),label.text);
+                    if(label.textInfo.lineCount==2)
+                        Assert.That(label.textInfo.lineInfo[1].visibleCharacterCount,Is.GreaterThan(1),label.text);
                 }
                 if(page<3) { f.Button("다음 재료").onClick.Invoke(); f.Ui.Refresh(); }
             }

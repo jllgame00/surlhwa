@@ -10,8 +10,15 @@ using UnityEngine.UI;
 namespace Surlhwa.Presentation
 {
     // Phase 4D geometry in top-left 1280 x 720 coordinates, on the campaign's camera canvas.
-    internal sealed partial class CampaignBench
+    internal sealed partial class CampaignBench : ITextPreprocessor
     {
+        // Break long shelf captions at a word boundary without changing the ingredient name.
+        string ITextPreprocessor.PreprocessText(string text)
+        {
+            int split=text.Length>8 ? text.LastIndexOf(' ') : -1;
+            return split>0 ? text.Substring(0,split)+"\n"+text.Substring(split+1) : text;
+        }
+
         private readonly CampaignController owner;
         private readonly RectTransform root, tools;
         private readonly TextMeshProUGUI shelfTitle, guidance, selection, badge;
@@ -138,6 +145,7 @@ namespace Surlhwa.Presentation
                 var control=ui.Button(root,new Rect(0,1,132,176),Label(id),()=>SelectBottle(id),15,theme.Row);
                 control.name="Bottle "+id;
                 var label=control.GetComponentInChildren<TextMeshProUGUI>();
+                label.textPreprocessor=this;
                 label.rectTransform.offsetMin=new Vector2(1,0);
                 label.rectTransform.offsetMax=new Vector2(-1,-124);
                 var outline=ImageAt(control.transform,new Rect(34,52,64,116),Outline(id));
