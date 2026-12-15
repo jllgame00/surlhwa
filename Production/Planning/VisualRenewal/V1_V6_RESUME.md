@@ -117,3 +117,13 @@ Contact checkpoint `04ea3be`. Use `Surlhwa.Editor.CampaignFinalArtBuilder.BuildR
 * The first two native startup attempts exited 0 before gameplay. A Windows system picker owned the foreground, so no inputs or recordings were issued. Preserve these attempts separately. Repeat the interactive samples only with the game in front.
 
 Next finish the integrated fixtures, foreground 1080/720, guarded native samples, clips, exact build and owner-file checks, PD01–11 and owner review. No final sign-off yet.
+
+### V6 integrated galleries · 2026-12-15
+
+Build checkpoint `6f60d8b`. The same imported project produced `Runs/final-gallery`, `final-pages`, `final-large`, `final-service`, `final-cast` and `final-walk`. The [final inventory](../../Validation/VisualRenewal/final-guids.csv) resolves 421 unique IDs, 234 direct scene and 77 direct FinalArt dependencies. Retained files and built-ins are included. This is a different count from Unity's recursive build dependencies. Room geometry and binding checks passed.
+
+* Repeated the 9-room gallery at 720p and 1080p. The room records and cast and walking metrics reproduced the earlier results. Updated the stills to the integrated frames, retaining the native animation. The fresh after views differ from their earlier renewed counterparts in 107 to 1,067 pixels (at most 0.052% per frame). In the cast fixture, 373 visible submissions per height kept the upper silhouette clear in every sample. The 55 matched moving holds per height still have zero changed interior pixels above the tolerance.
+* `node Production/Tools/VisualRenewal/Final/reading-review.mjs Production/Temp/VisualRenewalFinal/Runs final-pages final-large` checked seven matching room records, nine layouts per height plus large/high contrast, and two earlier Windows references. Each of the 40 retained WebPs decodes to the original pixels. The current stills use actual Play Mode cameras with the gameplay interface. The end-to-end Player is a separate check.
+* Use the V4 counter review with `final-service Production/Validation/VisualRenewal/Service` after the Runs path. The 42 original rows match, with 22 distinct bottles, 12 additional contacts, all four glass progressions and the same 366/785-pixel Float differences. Review native-size crops including the grip and receiving rim.
+
+Next retain the matched content, asset and performance results and the bounded Player recordings. The 1080p instrumented campaign is running under `vr-route-b01-1080-01`. Check for a live Player before starting another proof. The run alone is not a native OS input test.

@@ -1,0 +1,33 @@
+{
+  "height": 720,
+  "matchedRows": 42,
+  "uniqueBottles": 22,
+  "samples": [
+    {
+      "glass": "rocks",
+      "changedPixelsAt90Ml": 507,
+      "changedPixelsAt180Ml": 996
+    },
+    {
+      "glass": "cocktail",
+      "changedPixelsAt90Ml": 288,
+      "changedPixelsAt180Ml": 428
+    },
+    {
+      "glass": "tumbler",
+      "changedPixelsAt90Ml": 680,
+      "changedPixelsAt180Ml": 1273
+    },
+    {
+      "glass": "flute",
+      "changedPixelsAt90Ml": 197,
+      "changedPixelsAt180Ml": 341
+    }
+  ],
+  "float": {
+    "ml": 118.29412,
+    "layers": 3,
+    "original": 0,
+    "renewed": 366
+  }
+}
