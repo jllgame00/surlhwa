@@ -107,6 +107,14 @@ namespace Surlhwa.SpatialTests
             Assert.That(cup.position,Is.EqualTo(home),"ACT1 Complete keeps the accepted last cup even after MEM01 is earned.");
             Assert.That(owner.Prince.Renderer.enabled,Is.False);
             cast.Hide(); Assert.That(cup.position,Is.EqualTo(home));
+            owner.Art=UnityEditor.AssetDatabase.LoadAssetAtPath<CampaignArtSet>("Assets/Surlhwa/FinalArt/FinalArt.asset");
+            foreach(int slot in new[]{0,16}) {
+                At(slot,false,CampaignPhase.Reaction,snapshot); Animate(); view.Refresh(null,null,0,snapshot);
+                Assert.That(Vector3.Distance(cup.position,new Vector3(-.55f,1.055f,-.65f)),Is.LessThan(.0001f));
+                Assert.That(view.ServingFillMl,Is.EqualTo(30));
+                At(slot,false,CampaignPhase.Brewing); Animate();
+                Assert.That(cup.position,Is.EqualTo(home));
+            }
         }
         [TestCase(1280,720)] [TestCase(1920,1080)]
         public void PairedReadingClearsFourthStoolOpaquePixelsAndEveryAuthoredLineAtBothTextSizes(int width,int height)

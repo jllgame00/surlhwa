@@ -216,7 +216,7 @@ namespace Surlhwa.Presentation
             }
             Cast?.Hide();
             Vector3 activeSeat=SoloGuestSeatPosition;
-            if(PrinceChairReserved && phase!=CampaignPhase.Brewing && PresentedService!=null)
+            if((PrinceChairReserved || Art?.RefineMemorySurfaces==true) && phase!=CampaignPhase.Brewing && PresentedService!=null)
                 Workbench?.SetServingPresentationPosition(new Vector3(activeSeat.x+.1714286f,1.055f,-.65f));
             CharacterView actor=SelectGuestActor(Session.CurrentEncounter.GuestId);
             if(presentedSolo!=actor) { presentedSolo?.Show(false,true); presentedSolo=actor; }
