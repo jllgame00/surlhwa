@@ -106,6 +106,38 @@ namespace Surlhwa.Editor
         [MenuItem("Surlhwa/Build Visual Renewal Player")]
         public static void BuildRenewal()
         {
+            ValidateRenewal();
+            BuildPlayer("VisualRenewal/SurlhwaVisualRenewal.exe","build-visual-renewal");
+        }
+
+        // Run in a clean export so no private prototype Resources or practice scripts enter the Player.
+        public static void BuildDirect()
+        {
+            var args=Environment.GetCommandLineArgs();
+            int at=Array.IndexOf(args,"-directBuild");
+            var name=at>=0 && at+1<args.Length ? args[at+1] : "";
+            if(!System.Text.RegularExpressions.Regex.IsMatch(name,@"\ADirectQ1-[A-Za-z0-9-]+\z") ||
+                Directory.Exists("../Validation/Builds/"+name) || File.Exists("../Validation/Manifests/"+name+".json"))
+                throw new ArgumentException("Specify a new -directBuild DirectQ1-... folder.");
+            if(Directory.Exists("Assets/Surlhwa/BartendingPrototype"))
+                throw new InvalidOperationException("Build from a clean source export without the local practice resources.");
+            ActSevenExpansionBuilder.Sync();
+            ValidateRenewal();
+            var ids=ContentIO.CampaignContentLoader.Load(File.ReadAllText(ActSevenExpansionBuilder.BundlePath)).Supply;
+            foreach(string id in ids) {
+                var tex=AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Surlhwa/Presentation/Resources/CampaignBench/{id}.png");
+                if(tex==null || !tex.isReadable || tex.filterMode!=FilterMode.Point)
+                    throw new InvalidDataException("Missing readable campaign bottle: "+id);
+            }
+            var prior=PlayerSettings.productName;
+            try {
+                PlayerSettings.productName=CampaignController.PortableProduct;
+                BuildPlayer(name+"/Surlhwa.exe",name,args.Contains("-directProfile") ? BuildOptions.Development : BuildOptions.None);
+            } finally { PlayerSettings.productName=prior; }
+        }
+
+        private static void ValidateRenewal()
+        {
             // Import from the tracked sources. Never regenerate the scene from an earlier act.
             foreach(var path in AssetDatabase.GetDependencies(ScenePath,true).Where(p=>p.StartsWith("Assets/") && !p.EndsWith(".cs")))
                 AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
@@ -119,15 +151,14 @@ namespace Surlhwa.Editor
                 art.SupplyBottles.Any(texture=>texture==null) || art.SupplyBottles.Distinct().Count()!=22)
                 throw new InvalidDataException("Missing liquid shader or physical ingredient art.");
             Debug.Log("RENEWAL_IMPORT: "+paths.Length+" final scene dependencies");
-            BuildPlayer("VisualRenewal/SurlhwaVisualRenewal.exe","build-visual-renewal");
         }
 
-        private static void BuildPlayer(string executable,string manifest)
+        private static void BuildPlayer(string executable,string manifest,BuildOptions options=BuildOptions.Development)
         {
             string output=Path.GetFullPath("../Validation/Builds/"+executable);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             Directory.CreateDirectory("../Validation/Manifests");
-            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.Development});
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=output,target=BuildTarget.StandaloneWindows64,options=options});
             File.WriteAllText("../Validation/Manifests/"+manifest+".json",JsonUtility.ToJson(new BuildRecord{result=report.summary.result.ToString(),errors=report.summary.totalErrors,warnings=report.summary.totalWarnings,bytes=report.summary.totalSize,seconds=report.summary.totalTime.TotalSeconds,scene=ScenePath,output=output,unity=UnityEngine.Application.unityVersion},true));
             File.Copy("Assets/Surlhwa/SliceAssets/Noto-OFL.txt",Path.Combine(Path.GetDirectoryName(output),"Noto-OFL.txt"),true);
             if(report.summary.result!=BuildResult.Succeeded) throw new InvalidOperationException("Final candidate build failed.");

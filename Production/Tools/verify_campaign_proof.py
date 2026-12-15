@@ -1,5 +1,6 @@
 """Current cumulative-campaign evidence validation; no native-input claim."""
 import argparse
+import re
 import json
 from pathlib import Path
 import struct
@@ -522,20 +523,24 @@ def validate_history_binding(folder,start,history_root,populated_namespaces,act=
     return errors
 
 
-def player_path(act,final_candidate=False,visual_renewal=False):
+def player_path(act,final_candidate=False,visual_renewal=False,direct_build=None):
     builds=ROOT/'Validation/Builds'
+    if direct_build:
+        if not re.fullmatch(r'DirectQ1-[A-Za-z0-9-]+',direct_build) or not visual_renewal or not final_candidate or act!=7:
+            raise ValueError('Expected the named Direct Q1 campaign build')
+        return builds/direct_build/'Surlhwa.exe'
     if visual_renewal:
         if not final_candidate or act!=7: raise ValueError('Visual renewal requires final ACT7')
         return builds/'VisualRenewal/SurlhwaVisualRenewal.exe'
     return builds/('FinalProduction/SurlhwaFinal.exe' if final_candidate else f'Act{act}Production/SurlhwaAct{act}.exe')
 
 
-def inventory(act,final_candidate=False,visual_renewal=False):
-    folders=('Unity/Assets','Unity/Packages','Unity/ProjectSettings','Content/Campaign',player_path(act,final_candidate,visual_renewal).parent)
+def inventory(act,final_candidate=False,visual_renewal=False,direct_build=None):
+    folders=('Unity/Assets','Unity/Packages','Unity/ProjectSettings','Content/Campaign',player_path(act,final_candidate,visual_renewal,direct_build).parent)
     return {p.relative_to(ROOT).as_posix():sha(p) for folder in folders for p in sorted((ROOT/folder).rglob('*')) if p.is_file()}
 
 
-def verify(folder,act=3,final_candidate=False,visual_renewal=False):
+def verify(folder,act=3,final_candidate=False,visual_renewal=False,direct_build=None):
     report=read(folder/'player-result.json');captures=lines(folder/'captures.jsonl');checkpoints=lines(folder/'checkpoints.jsonl')
     content=read(ROOT/f'Content/Campaign/act{act}.json')
     # These published checkpoints also undergo the existing archive hash checks.
@@ -547,12 +552,13 @@ def verify(folder,act=3,final_candidate=False,visual_renewal=False):
     expected=read(folder/'expected-run.json');process=read(folder/'process.json')
     require(expected.get('finalCandidate',False)==report.get('finalCandidate',False)==final_candidate,'Wrong requested presentation candidate')
     require(expected.get('visualRenewal',False)==visual_renewal,'Wrong visual renewal target')
+    require((expected.get('directBuild') or None)==direct_build,'Unexpected Direct Q1 target')
     require(expected.get('act')==act and report.get('scope')==f'through_act_{act:02}','Wrong requested campaign scope')
     require(process['exitCode']==0 and not process['timedOut'],'Player process did not complete')
     log=folder/'errors.log';require(not log.exists() or not log.read_text(encoding='utf-8-sig').strip(),'Runtime error log is not empty')
     require(expected['height'] in (720,1080) and expected['width']==expected['height']*16//9,'Wrong target resolution')
-    require(read(folder/'inventory.json')['files']==inventory(act,final_candidate,visual_renewal),'Source/Player inventory changed')
-    executable=player_path(act,final_candidate,visual_renewal)
+    require(read(folder/'inventory.json')['files']==inventory(act,final_candidate,visual_renewal,direct_build),'Source/Player inventory changed')
+    executable=player_path(act,final_candidate,visual_renewal,direct_build)
     require(expected['executableSha256'].lower()==sha(executable),'Executable changed')
     args=expected['arguments']
     def argument(key):
@@ -650,10 +656,12 @@ def verify(folder,act=3,final_candidate=False,visual_renewal=False):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('mode',choices=('inventory','verify-inventory','verify'));p.add_argument('path',type=Path);p.add_argument('--act',type=int,choices=(2,3,4,5,6,7),default=3);p.add_argument('--final-candidate',action='store_true')
-    p.add_argument('--visual-renewal',action='store_true');args=p.parse_args()
+    p.add_argument('--visual-renewal',action='store_true')
+    p.add_argument('--direct-build')
+    args=p.parse_args()
     if args.visual_renewal and not args.final_candidate: p.error('Visual renewal requires --final-candidate')
     if args.final_candidate and args.act!=7: p.error('Final presentation requires ACT7')
-    target=(args.act,args.final_candidate,args.visual_renewal)
+    target=(args.act,args.final_candidate,args.visual_renewal,args.direct_build)
     if args.mode=='inventory':
         files=inventory(*target)
         if player_path(*target).relative_to(ROOT).as_posix() not in files: p.error('Missing campaign executable')

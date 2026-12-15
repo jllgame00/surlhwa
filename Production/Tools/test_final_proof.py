@@ -91,6 +91,12 @@ class FinalCandidateProofTests(unittest.TestCase):
         for target in ((7,False,True),(6,True,True)):
             with self.assertRaises(ValueError): proof.player_path(*target)
 
+    def test_direct_campaign_requires_a_named_final_player(self):
+        self.assertEqual(proof.player_path(7,True,True,"DirectQ1-B01"),proof.ROOT/"Validation/Builds/DirectQ1-B01/Surlhwa.exe")
+        for args in [(7,False,True,"DirectQ1-B01"),(6,True,True,"DirectQ1-B01"),(7,True,False,"DirectQ1-B01"),
+                     (7,True,True,"DirectQ1-../VisualRenewal"),(7,True,True,"VisualRenewal")]:
+            with self.assertRaises(ValueError): proof.player_path(*args)
+
     def records(self,c):
         args=[c['report'],c['captures'],c['checkpoints']]
         if 'known_before' in c:args += [None,c['known_before']]

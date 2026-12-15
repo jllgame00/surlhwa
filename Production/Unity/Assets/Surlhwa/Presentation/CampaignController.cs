@@ -72,6 +72,7 @@ namespace Surlhwa.Presentation
             catch(Exception e) { StartupError=e.Message; Debug.LogError("CAMPAIGN_STARTUP: "+e.Message); }
             finally { Busy=false; }
         }
+        public const string PortableProduct="Surlhwa Direct Q1";
         private static string CampaignFolder(string scope) => scope=="act_01" ? "campaign-act1" : "campaign-"+scope.Replace('_','-');
         private void ConfigureStorage(string[] args)
         {
@@ -79,7 +80,10 @@ namespace Surlhwa.Presentation
                 int index=Array.IndexOf(args,key);
                 return index>=0 && index+1<args.Length ? Path.GetFullPath(args[index+1]) : fallback;
             }
-            string persistent=Path.Combine(UnityEngine.Application.persistentDataPath,"SurlhwaProduction","v1");
+            // The review EXE and its launcher share one profile inside this extracted copy.
+            string persistent=!UnityEngine.Application.isEditor && UnityEngine.Application.productName==PortableProduct
+                ? Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,"..","Profile"))
+                : Path.Combine(UnityEngine.Application.persistentDataPath,"SurlhwaProduction","v1");
             string history=Argument("-campaignHistoryRoot",persistent);
             StorageRoot=Argument("-campaignSaveRoot",Argument("-campaignEvidenceRoot",Path.Combine(persistent,CampaignFolder(Content.Scope))));
             legacyRoot=Argument("-campaignLegacySaveRoot",Path.Combine(history,"campaign-act1"));
