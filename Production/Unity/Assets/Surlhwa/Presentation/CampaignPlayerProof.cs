@@ -213,6 +213,12 @@ namespace Surlhwa.Presentation
                     yield return Capture("prince-intro-"+s.CurrentEncounter.PrinceVisit);
                 }
                 if(phase==CampaignPhase.Farewell && s.CurrentEncounter.PrinceVisit==PrinceVisit.Clarity) yield return Capture("prince-farewell-"+s.State.LineIndex);
+                if(finalCandidate && (phase==CampaignPhase.Result || phase==CampaignPhase.Discovery)) {
+                    Canvas.ForceUpdateCanvases();
+                    var feedback=owner.Ui.GetComponentsInChildren<TextMeshProUGUI>().Where(t=>t.isActiveAndEnabled && !string.IsNullOrWhiteSpace(t.text)).ToArray();
+                    Check(feedback.Any(t=>t.text.Contains("\n")) && feedback.All(t=>!t.isTextOverflowing),
+                        "visible service feedback "+phase+" "+s.State.SlotIndex);
+                }
                 if(media && s.CurrentText!=null) yield return new WaitForSecondsRealtime(1.5f);
                 yield return Click(phase==CampaignPhase.Request ? "한 잔 준비하기" : "계속  Enter");
             }

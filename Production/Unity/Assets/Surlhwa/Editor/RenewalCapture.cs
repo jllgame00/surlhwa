@@ -134,7 +134,8 @@ namespace Surlhwa.Editor
             var slot=Path.Combine(output,"save","slot1");
             bool prepare=label.StartsWith("brew-",StringComparison.Ordinal);
             bool choice=label.StartsWith("choice-",StringComparison.Ordinal);
-            string original=Path.Combine(checkpoints,prepare ? label.Substring(5) : choice ? label.Substring(7) : label,"slot1","current.json");
+            bool feedback=label.StartsWith("result-",StringComparison.Ordinal);
+            string original=Path.Combine(checkpoints,prepare ? label.Substring(5) : choice || feedback ? label.Substring(7) : label,"slot1","current.json");
             string copy=Path.Combine(slot,"current.json");
             if(ui && !startedUi) {
                 var args=Environment.GetCommandLineArgs();
@@ -159,14 +160,15 @@ namespace Surlhwa.Editor
             }
             if(owner.Session.IsSaving) return;
             var state=owner.Session.State;
-            if((prepare && state.Phase!=CampaignPhase.Brewing) || (choice && state.Phase!=CampaignPhase.Choice)) {
-                if(state.Phase!=CampaignPhase.Intro && state.Phase!=CampaignPhase.Request)
+            if((prepare && state.Phase!=CampaignPhase.Brewing) || (choice && state.Phase!=CampaignPhase.Choice) ||
+               (feedback && state.Phase!=CampaignPhase.Result)) {
+                if(feedback ? state.Phase!=CampaignPhase.Reaction : state.Phase!=CampaignPhase.Intro && state.Phase!=CampaignPhase.Request)
                     throw new InvalidOperationException(label+" reached "+state.Phase);
                 owner.Advance();
                 return;
             }
             if(++settled<(prepare ? 45 : 8)) return;
-            var published=File.ReadAllBytes(prepare || choice ? copy : original);
+            var published=File.ReadAllBytes(prepare || choice || feedback ? copy : original);
             string encoded=CampaignSaveCodec.Encode(state,owner.Content);
             var pose=owner.Camera.worldToCameraMatrix;
             Capture(owner,label);

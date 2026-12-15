@@ -13,10 +13,11 @@ mkdirSync(out,{recursive:true});
 const states=name=>readFileSync(join(runs,name,'rooms.tsv'),'utf8').trim().split(/\r?\n/).map(x=>x.split('\t'));
 const normal=states(process.argv[3]);
 assert.deepEqual(normal,states(process.argv[4]));
-assert.deepEqual(normal.map(r=>r[2]),['Intro','Choice','Intro','Brewing','Brewing','EndingReading','Complete']);
-assert.deepEqual(normal.map(r=>+r[3]),[0,0,1,1,6,7,7]);
+assert.deepEqual(normal.map(r=>r[2]),['Intro','Choice','Intro','Brewing','Brewing','EndingReading','Complete','Result']);
+assert.deepEqual(normal.map(r=>+r[3]),[0,0,1,1,6,7,7,1]);
+assert.equal(normal[7][0],'result-after-service-24');
 const pages={title:'opening',empty:'opening-codex',choice:normal[1][0],pair:normal[2][0],shelf:normal[4][0],
-    journal:'act7-complete-codex',guide:'act7-complete-guide',settings:'act7-complete-settings',last:normal[6][0]};
+    journal:'act7-complete-codex',guide:'act7-complete-guide',settings:'act7-complete-settings',last:normal[6][0],result:normal[7][0]};
 for(const height of [720,1080]) {
     function add(file,name) {
         const image=loadImage(file);

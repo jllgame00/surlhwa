@@ -69,11 +69,12 @@ namespace Surlhwa.SpatialTests
             Ui=Root.AddComponent<CampaignUi>(); Set("Ui",Ui); Ui.Initialize(Owner,font); Ui.Refresh();
         }
         internal void Set(string name,object value)=>typeof(CampaignController).GetProperty(name).SetValue(Owner,value);
-        internal void At(int slot,CampaignPhase phase=CampaignPhase.Brewing,int line=0)
+        internal void At(int slot,CampaignPhase phase=CampaignPhase.Brewing,int line=0,bool reservedChair=false)
         {
             Owner.Session?.Dispose();
             var state=new CampaignCheckpoint(1,"123456781234123412341234567890ab",slot,phase,line,null,null,
-                Content.Slots.Take(slot+1).Select(x=>x.EncounterId),Array.Empty<string>(),Array.Empty<string>(),Array.Empty<CommittedService>(),Array.Empty<MemoryReceipt>(),
+                Content.Slots.Take(slot+1).Select(x=>x.EncounterId),Array.Empty<string>(),Array.Empty<string>(),Array.Empty<CommittedService>(),
+                reservedChair ? new[]{new MemoryReceipt("mem_01","star_glowing","fixture",1)} : Array.Empty<MemoryReceipt>(),
                 Content.KnownSeeds.ToDictionary(x=>x.Key,x=>x.Value),new Dictionary<string,string[]>());
             Set("Session",CampaignSession.Continue(Content,new Store(),state));
             Owner.Input.Bind(Owner.Session,Owner.Camera,Vector3.zero); Owner.Input.ShakerStrainAvailable=Content.ActAt(slot)>=4;
@@ -279,6 +280,26 @@ namespace Surlhwa.SpatialTests
                 if(f.Ui.VisibleModal=="codex" && text.transform.parent==f.Modal.transform.GetChild(0) && text.rectTransform.anchoredPosition.x>=300)
                     Assert.That(text.rectTransform.anchoredPosition.y,Is.GreaterThanOrEqualTo(78),context+" must clear the journal footer and Close action.");
             }
+        }
+        [TestCase(1280,720,false)][TestCase(1280,720,true)]
+        [TestCase(1920,1080,false)][TestCase(1920,1080,true)]
+        public void PairedServiceFeedbackFitsBetweenTheSpeakerAndContinue(int width,int height,bool large)
+        {
+            f.Resolution(width,height);
+            f.At(24,CampaignPhase.Result,reservedChair:true);
+            f.Settings(large,large);
+            f.Render();
+            TextMeshProUGUI Field(string key)=>(TextMeshProUGUI)typeof(CampaignUi).GetField(key,P09UiFixture.Hidden).GetValue(f.Ui);
+            var body=Field("body"); var area=body.rectTransform;
+            var next=(RectTransform)f.Button("계속  Enter").transform;
+            Assert.That(((RectTransform)area.parent).sizeDelta,Is.EqualTo(new Vector2(1232,144)));
+            // The two-line Player result is composed at runtime and is absent from the authored text table.
+            body.text="Dry Martini · 69.83 ml\n준비와 손길이 고르게 담겼습니다. 손님의 바람에 닿았습니다.";
+            AssertGlyphs(body,"shared service");
+            Assert.That(body.textInfo.lineCount,Is.EqualTo(2));
+            Assert.That(area.anchoredPosition.y,Is.GreaterThanOrEqualTo(next.anchoredPosition.y+next.rect.height));
+            Assert.That(area.anchoredPosition.y+area.rect.height,Is.LessThanOrEqualTo(Field("speaker").rectTransform.anchoredPosition.y));
+            AssertGlyphs(Field("speaker"),"shared speaker");
         }
         [TestCase(1280,720)][TestCase(1920,1080)]
         public void ShippedFontFitsEveryCampaignLineNightAndRequest(int width,int height)

@@ -267,9 +267,10 @@ namespace Surlhwa.Presentation
             bool expanded=s!=null && s.State.SlotIndex>=17 && owner.Content.Scope!="act_01";
             bool paired=owner.PrinceChairReserved && s.CurrentEncounter.GuestIds.Count>1;
             Position((RectTransform)dialogue.transform,paired ? new Rect(24,24,1232,144) : new Rect(216,24,848,176));
-            Position(speaker.rectTransform,paired ? new Rect(26,108,1180,28) : new Rect(26,132,796,28));
+            // Two lines of large service feedback need 66.61 units. Keep the paired panel below the fourth stool.
+            Position(speaker.rectTransform,paired ? new Rect(26,112,1180,28) : new Rect(26,132,796,28));
             bool replies=art!=null && s?.State.Phase==CampaignPhase.Choice;
-            Position(body.rectTransform,replies ? new Rect(26,118,796,50) : paired ? new Rect(26,48,1180,60) : new Rect(26,48,796,82));
+            Position(body.rectTransform,replies ? new Rect(26,118,796,50) : paired ? new Rect(26,44,1180,68) : new Rect(26,48,796,82));
             Position((RectTransform)next.transform,paired ? new Rect(1044,8,162,34) : new Rect(660,8,162,34));
             Position(title.rectTransform,art!=null ? new Rect(64,670,394,38) : owner.LargeText ? new Rect(28,671,600,34) : new Rect(28,675,600,30));
             Position((RectTransform)requestPanel.transform,owner.LargeText ? new Rect(292,562,696,86) : new Rect(292,582,696,66));
