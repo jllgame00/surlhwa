@@ -24,7 +24,7 @@ namespace Surlhwa.Presentation
         private bool stirInput; private Vector2 stirCenter; private float stirRadius,stirAngle;
         private bool finePourInput; private ContainerRole fineRole; private decimal fineStart,fineTarget; private Key fineKey;
         private readonly List<string> checks=new List<string>(),errors=new List<string>(); private readonly List<float> frames=new List<float>(); private int captures;
-        private bool media,audioRecording; private BinaryWriter audio; private int audioChannels,audioBytes,mediaFrame; private float mediaStart,nextMedia;
+        private bool media,audioRecording; private BinaryWriter mix; private int audioChannels,audioBytes,mediaFrame; private float mediaStart,nextMedia;
         private bool finalCandidate,detailedMedia,methodClueCaptured; private float detailUntil;
         private readonly HashSet<string> recordedTools=new HashSet<string>();
         private readonly HashSet<string> measuredMethods=new HashSet<string>(); private bool earlyPerformanceHeld,oneMemoryPerformanceHeld,pairedPerformanceHeld,performanceSettled;
@@ -51,8 +51,8 @@ namespace Surlhwa.Presentation
             if(media) {
                 Directory.CreateDirectory(Path.Combine(output,"frames")); audioChannels=AudioSettings.speakerMode==AudioSpeakerMode.Mono ? 1 : 2; audioRecording=AudioRenderer.Start();
                 if(!audioRecording) { Fail("AudioRenderer unavailable"); yield break; }
-                audio=new BinaryWriter(File.Create(Path.Combine(output,"unity-mix.wav"))); int rate=AudioSettings.outputSampleRate;
-                audio.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); audio.Write(0); audio.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt ")); audio.Write(16); audio.Write((short)1); audio.Write((short)audioChannels); audio.Write(rate); audio.Write(rate*audioChannels*2); audio.Write((short)(audioChannels*2)); audio.Write((short)16); audio.Write(System.Text.Encoding.ASCII.GetBytes("data")); audio.Write(0); mediaStart=Time.realtimeSinceStartup;
+                mix=new BinaryWriter(File.Create(Path.Combine(output,"unity-mix.wav"))); int rate=AudioSettings.outputSampleRate;
+                mix.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); mix.Write(0); mix.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt ")); mix.Write(16); mix.Write((short)1); mix.Write((short)audioChannels); mix.Write(rate); mix.Write(rate*audioChannels*2); mix.Write((short)(audioChannels*2)); mix.Write((short)16); mix.Write(System.Text.Encoding.ASCII.GetBytes("data")); mix.Write(0); mediaStart=Time.realtimeSinceStartup;
             }
             yield return Capture("menu"); yield return Click("도감  Tab"); yield return Capture("codex-initial"); yield return Click("돌아가기  Esc");
             yield return Click(fixture.StartsWith("continue",StringComparison.Ordinal) || fixture=="quiet" ? "이어 하기" : "새로 시작"); yield return Idle();
@@ -352,7 +352,7 @@ namespace Surlhwa.Presentation
                 using(var buffer=new NativeArray<float>(count,Allocator.Temp)) {
                     if(!AudioRenderer.Render(buffer)) { Fail("Audio capture rejected"); return; }
                     var pcm=new short[count]; for(int i=0;i<count;i++) pcm[i]=(short)Mathf.RoundToInt(Mathf.Clamp(buffer[i],-1,1)*32767);
-                    var bytes=new byte[count*2]; Buffer.BlockCopy(pcm,0,bytes,0,bytes.Length); audio.Write(bytes); audioBytes+=bytes.Length;
+                    var bytes=new byte[count*2]; Buffer.BlockCopy(pcm,0,bytes,0,bytes.Length); mix.Write(bytes); audioBytes+=bytes.Length;
                 }
             }
             string tool=owner.Input?.ActiveTool; if(detailedMedia && tool!=null && recordedTools.Add(tool)) detailUntil=Time.realtimeSinceStartup+8;
@@ -699,7 +699,7 @@ namespace Surlhwa.Presentation
         private void Finish()
         {
             CampaignPerformanceProbe.Finish();
-            if(audioRecording) { AudioRenderer.Stop(); audioRecording=false; audio.BaseStream.Position=4; audio.Write(36+audioBytes); audio.BaseStream.Position=40; audio.Write(audioBytes); audio.Dispose(); audio=null; } media=false;
+            if(audioRecording) { AudioRenderer.Stop(); audioRecording=false; mix.BaseStream.Position=4; mix.Write(36+audioBytes); mix.BaseStream.Position=40; mix.Write(audioBytes); mix.Dispose(); mix=null; } media=false;
             File.WriteAllText(Path.Combine(output,"player-result.json"),JsonUtility.ToJson(new Result{status=errors.Count==0 ? "PASS" : "FAIL",tier="Simulated production InputSystem in built Player; NOT native OS input",checks=checks.ToArray(),errors=errors.ToArray(),frames=frames.ToArray(),captures=captures,
                 scope=owner?.Content?.Scope,scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,fixture=fixture,finalCandidate=finalCandidate,services=owner.Session?.State.Services.Count ?? 0,
                 departures=owner.Session?.State.CompletedOccurrences.Count ?? 0,known=owner.Session?.Knowledge.KnownReceipts.Count ?? 0,memories=owner.Session?.State.Memories.Count ?? 0,

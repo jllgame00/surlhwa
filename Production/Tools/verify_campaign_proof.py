@@ -522,12 +522,20 @@ def validate_history_binding(folder,start,history_root,populated_namespaces,act=
     return errors
 
 
-def inventory(act,final_candidate=False):
-    folders=('Unity/Assets','Unity/Packages','Unity/ProjectSettings','Content/Campaign','Validation/Builds/FinalProduction' if final_candidate else f'Validation/Builds/Act{act}Production')
+def player_path(act,final_candidate=False,visual_renewal=False):
+    builds=ROOT/'Validation/Builds'
+    if visual_renewal:
+        if not final_candidate or act!=7: raise ValueError('Visual renewal requires final ACT7')
+        return builds/'VisualRenewal/SurlhwaVisualRenewal.exe'
+    return builds/('FinalProduction/SurlhwaFinal.exe' if final_candidate else f'Act{act}Production/SurlhwaAct{act}.exe')
+
+
+def inventory(act,final_candidate=False,visual_renewal=False):
+    folders=('Unity/Assets','Unity/Packages','Unity/ProjectSettings','Content/Campaign',player_path(act,final_candidate,visual_renewal).parent)
     return {p.relative_to(ROOT).as_posix():sha(p) for folder in folders for p in sorted((ROOT/folder).rglob('*')) if p.is_file()}
 
 
-def verify(folder,act=3,final_candidate=False):
+def verify(folder,act=3,final_candidate=False,visual_renewal=False):
     report=read(folder/'player-result.json');captures=lines(folder/'captures.jsonl');checkpoints=lines(folder/'checkpoints.jsonl')
     content=read(ROOT/f'Content/Campaign/act{act}.json')
     # These published checkpoints also undergo the existing archive hash checks.
@@ -538,12 +546,13 @@ def verify(folder,act=3,final_candidate=False):
         if not condition: errors.append(message)
     expected=read(folder/'expected-run.json');process=read(folder/'process.json')
     require(expected.get('finalCandidate',False)==report.get('finalCandidate',False)==final_candidate,'Wrong requested presentation candidate')
+    require(expected.get('visualRenewal',False)==visual_renewal,'Wrong visual renewal target')
     require(expected.get('act')==act and report.get('scope')==f'through_act_{act:02}','Wrong requested campaign scope')
     require(process['exitCode']==0 and not process['timedOut'],'Player process did not complete')
     log=folder/'errors.log';require(not log.exists() or not log.read_text(encoding='utf-8-sig').strip(),'Runtime error log is not empty')
     require(expected['height'] in (720,1080) and expected['width']==expected['height']*16//9,'Wrong target resolution')
-    require(read(folder/'inventory.json')['files']==inventory(act,final_candidate),'Source/Player inventory changed')
-    executable=ROOT/('Validation/Builds/FinalProduction/SurlhwaFinal.exe' if final_candidate else f'Validation/Builds/Act{act}Production/SurlhwaAct{act}.exe')
+    require(read(folder/'inventory.json')['files']==inventory(act,final_candidate,visual_renewal),'Source/Player inventory changed')
+    executable=player_path(act,final_candidate,visual_renewal)
     require(expected['executableSha256'].lower()==sha(executable),'Executable changed')
     args=expected['arguments']
     def argument(key):
@@ -640,11 +649,16 @@ def verify(folder,act=3,final_candidate=False):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=('inventory','verify-inventory','verify'));p.add_argument('path',type=Path);p.add_argument('--act',type=int,choices=(2,3,4,5,6,7),default=3);p.add_argument('--final-candidate',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=('inventory','verify-inventory','verify'));p.add_argument('path',type=Path);p.add_argument('--act',type=int,choices=(2,3,4,5,6,7),default=3);p.add_argument('--final-candidate',action='store_true')
+    p.add_argument('--visual-renewal',action='store_true');args=p.parse_args()
+    if args.visual_renewal and not args.final_candidate: p.error('Visual renewal requires --final-candidate')
     if args.final_candidate and args.act!=7: p.error('Final presentation requires ACT7')
+    target=(args.act,args.final_candidate,args.visual_renewal)
     if args.mode=='inventory':
-        args.path.write_text(json.dumps(dict(act=args.act,finalCandidate=args.final_candidate,files=inventory(args.act,args.final_candidate)),indent=2),encoding='utf-8');print('CAMPAIGN_INVENTORY_WRITTEN');return
-    errors=([] if read(args.path)['files']==inventory(args.act,args.final_candidate) else ['Source/Player inventory changed']) if args.mode=='verify-inventory' else verify(args.path,args.act,args.final_candidate)
+        files=inventory(*target)
+        if player_path(*target).relative_to(ROOT).as_posix() not in files: p.error('Missing campaign executable')
+        args.path.write_text(json.dumps(dict(act=args.act,finalCandidate=args.final_candidate,visualRenewal=args.visual_renewal,files=files),indent=2),encoding='utf-8');print('CAMPAIGN_INVENTORY_WRITTEN');return
+    errors=([] if read(args.path)['files']==inventory(*target) else ['Source/Player inventory changed']) if args.mode=='verify-inventory' else verify(args.path,*target)
     if errors: print(json.dumps(dict(status='FAIL',errors=errors),indent=2));raise SystemExit(2)
     if args.mode=='verify' and args.act>=3:
         report=read(args.path/'player-result.json');payload=read(args.path/'save/slot1/current.json')['payload'];origin=args.path/'origin/slot1/current.json'

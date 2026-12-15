@@ -15,9 +15,12 @@ namespace Surlhwa.Editor
     {
         public const string ScenePath="Assets/Surlhwa/Scenes/Bar_Q1_Final.unity";
         public const string Root="Assets/Surlhwa/FinalArt";
+        private const string Renewal="Assets/Surlhwa/Renewal";
         [MenuItem("Surlhwa/Prepare final Q1 presentation candidate")]
         public static void PrepareScene()
         {
+            if(Directory.Exists(Renewal))
+                throw new InvalidOperationException("Preparing the earlier candidate would replace the renewed art. Use BuildRenewal on the authored Final scene.");
             for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
                 if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Close modified scenes before preparing the separate final candidate.");
             var protectedPaths=new[]{Q1ProductionBuilder.ScenePath,CampaignExpansionBuilder.ScenePath,ActThreeExpansionBuilder.ScenePath,ActFourExpansionBuilder.ScenePath,ActFiveExpansionBuilder.ScenePath,ActSixExpansionBuilder.ScenePath,ActSevenExpansionBuilder.ScenePath};
@@ -96,9 +99,36 @@ namespace Surlhwa.Editor
         [MenuItem("Surlhwa/Build final Q1 candidate Player")]
         public static void Build()
         {
-            PrepareScene(); string output=Path.GetFullPath("../Validation/Builds/FinalProduction/SurlhwaFinal.exe"); Directory.CreateDirectory(Path.GetDirectoryName(output));
+            PrepareScene();
+            BuildPlayer("FinalProduction/SurlhwaFinal.exe","final-production-build");
+        }
+
+        [MenuItem("Surlhwa/Build Visual Renewal Player")]
+        public static void BuildRenewal()
+        {
+            // Import from the tracked sources. Never regenerate the scene from an earlier act.
+            foreach(var path in AssetDatabase.GetDependencies(ScenePath,true).Where(p=>p.StartsWith("Assets/") && !p.EndsWith(".cs")))
+                AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+            var paths=AssetDatabase.GetDependencies(ScenePath,true);
+            foreach(var path in Directory.GetFiles(Renewal,"*",SearchOption.AllDirectories).Where(p=>!p.EndsWith(".meta")))
+                if(!paths.Contains(path.Replace('\\','/'))) throw new InvalidDataException("Unbound renewed art: "+path);
+            if(!paths.Contains(Root+"/FinalArt.asset") || paths.Any(p=>p.Contains("/VisualRenewalV0/") || p.Contains("/BartendingPrototype/")))
+                throw new InvalidDataException("Expected the authored campaign art only.");
+            var art=AssetDatabase.LoadAssetAtPath<CampaignArtSet>(Root+"/FinalArt.asset");
+            if(art.LiquidShader==null || ShaderUtil.ShaderHasError(art.LiquidShader) || art.SupplyBottles.Length!=22 ||
+                art.SupplyBottles.Any(texture=>texture==null) || art.SupplyBottles.Distinct().Count()!=22)
+                throw new InvalidDataException("Missing liquid shader or physical ingredient art.");
+            Debug.Log("RENEWAL_IMPORT: "+paths.Length+" final scene dependencies");
+            BuildPlayer("VisualRenewal/SurlhwaVisualRenewal.exe","build-visual-renewal");
+        }
+
+        private static void BuildPlayer(string executable,string manifest)
+        {
+            string output=Path.GetFullPath("../Validation/Builds/"+executable);
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            Directory.CreateDirectory("../Validation/Manifests");
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.Development});
-            File.WriteAllText("../Validation/Manifests/final-production-build.json",JsonUtility.ToJson(new BuildRecord{result=report.summary.result.ToString(),errors=report.summary.totalErrors,warnings=report.summary.totalWarnings,bytes=report.summary.totalSize,seconds=report.summary.totalTime.TotalSeconds,scene=ScenePath,output=output,unity=UnityEngine.Application.unityVersion},true));
+            File.WriteAllText("../Validation/Manifests/"+manifest+".json",JsonUtility.ToJson(new BuildRecord{result=report.summary.result.ToString(),errors=report.summary.totalErrors,warnings=report.summary.totalWarnings,bytes=report.summary.totalSize,seconds=report.summary.totalTime.TotalSeconds,scene=ScenePath,output=output,unity=UnityEngine.Application.unityVersion},true));
             File.Copy("Assets/Surlhwa/SliceAssets/Noto-OFL.txt",Path.Combine(Path.GetDirectoryName(output),"Noto-OFL.txt"),true);
             if(report.summary.result!=BuildResult.Succeeded) throw new InvalidOperationException("Final candidate build failed.");
             Debug.Log("FINAL_PRODUCTION_BUILD_SUCCEEDED: "+output);

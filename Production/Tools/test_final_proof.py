@@ -84,6 +84,13 @@ def final_records(fresh=False,visits=()):
 
 
 class FinalCandidateProofTests(unittest.TestCase):
+    def test_renewal_uses_a_separate_complete_act_seven_player(self):
+        self.assertEqual(proof.player_path(7,True,True),proof.ROOT/'Validation/Builds/VisualRenewal/SurlhwaVisualRenewal.exe')
+        self.assertEqual(proof.player_path(7,True),proof.ROOT/'Validation/Builds/FinalProduction/SurlhwaFinal.exe')
+        self.assertEqual(proof.player_path(6),proof.ROOT/'Validation/Builds/Act6Production/SurlhwaAct6.exe')
+        for target in ((7,False,True),(6,True,True)):
+            with self.assertRaises(ValueError): proof.player_path(*target)
+
     def records(self,c):
         args=[c['report'],c['captures'],c['checkpoints']]
         if 'known_before' in c:args += [None,c['known_before']]

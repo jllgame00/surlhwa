@@ -104,11 +104,13 @@ namespace Surlhwa.Presentation
             public string gpuAvailability = "not yet observed", driverSource = "performance-host.json; graphicsApi is not an OS driver version";
             public string intervalClock = "Stopwatch Update-to-Update, previous frame/context; wall interval includes cap/vsync/wait and probe overhead";
             public string timingAttribution = "FrameTimingManager delayed up to four frames; unique timestamp, workload attribution only after eight stable frames";
-            public string overhead = "fixed sample buffer; ProfilerRecorder and FrameTimingManager; process working set sampled at 1 Hz; serialization only at startup/Finish";
+            public string overhead = "fixed sample buffer; ProfilerRecorder and FrameTimingManager; process working set and Unity texture memory sampled at 1 Hz; serialization only at startup/Finish";
             public string capturePolicy = "raw intervals retained; exclude startFrame-1 through endFrame+8; unfinished intervals excluded through end";
             public bool finalized, developmentBuild, batchMode, continuousCapture, evidenceProbeEnabledAtStart, frameTimingFeatureEnabled;
             public long managedInitializationBytes, sampleBufferManagedBytes, rawTelemetryBytes, captureTelemetryBytes, stopwatchFrequency;
             public int observedGpuSamples;
+            public int textureSamples;
+            public ulong minTextureBytes, maxTextureBytes, maxNonStreamingTextureBytes;
             public double warmupSeconds = WarmupSeconds, initializationMs, durationSeconds, serializationMs;
             public CounterInfo[] counters;
         }
@@ -214,10 +216,17 @@ namespace Surlhwa.Presentation
             double main = counters[0].Read(); row.mainThreadMs = main < 0 ? -1 : main / 1000000.0;
             row.gcAllocatedBytes = counters[1].Read(); row.totalUsedBytes = counters[2].Read();
             row.systemUsedBytes = counters[3].Read(); row.gfxUsedBytes = counters[4].Read();
-            if (process != null && row.timeSeconds >= nextWorkingSet) {
+            if (row.timeSeconds >= nextWorkingSet) {
                 nextWorkingSet = row.timeSeconds + 1;
-                try { process.Refresh(); workingSet = process.WorkingSet64; workingSetAt = row.timeSeconds; }
+                try { if (process != null) { process.Refresh(); workingSet = process.WorkingSet64; workingSetAt = row.timeSeconds; } }
                 catch (Exception e) { metadata.workingSetError = e.GetType().Name; process.Dispose(); process = null; workingSet = -1; }
+                ulong bytes = Texture.currentTextureMemory;
+                if (!row.warmup && bytes > 0) {
+                    metadata.minTextureBytes = metadata.textureSamples == 0 ? bytes : Math.Min(bytes, metadata.minTextureBytes);
+                    metadata.maxTextureBytes = Math.Max(bytes, metadata.maxTextureBytes);
+                    metadata.maxNonStreamingTextureBytes = Math.Max(Texture.nonStreamingTextureMemory, metadata.maxNonStreamingTextureBytes);
+                    metadata.textureSamples++;
+                }
             }
             row.workingSetBytes = workingSet; row.workingSetAgeSeconds = workingSetAt < 0 ? -1 : row.timeSeconds - workingSetAt;
             row.cpuFrameMs = row.timingMainMs = row.presentWaitMs = row.gpuMs = -1;

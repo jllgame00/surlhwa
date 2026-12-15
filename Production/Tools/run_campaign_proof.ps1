@@ -15,12 +15,14 @@ param(
  [switch]$OdysseusMismatch,
  [switch]$Media,
  [switch]$FinalCandidate,
+ [switch]$VisualRenewal,
  [switch]$DetailedMedia,
  [switch]$SeekChoice,
  [switch]$Performance,
  [ValidateRange(60,7200)][int]$TimeoutSeconds=1800
 )
 $ErrorActionPreference='Stop'
+if($VisualRenewal){$FinalCandidate=$true}
 if(($FinalCandidate -or $DetailedMedia -or $SeekChoice) -and $Act -ne 7){throw 'Final presentation evidence uses the complete ACT 7 campaign.'}
 if($Performance -and ($Media -or $DetailedMedia -or -not $FinalCandidate)){throw 'Performance requires the final candidate without motion/audio capture.'}
 if($Act -eq 2 -and ($Start -eq 'Prior' -or $QuixoteMismatch)){throw 'ACT 2 uses Legacy or Checkpoint; Quixote is ACT 3 only.'}
@@ -36,6 +38,10 @@ $outputPath=Join-Path $productionPath "Validation/Evidence/$EvidenceName"
 $executablePath=Join-Path $productionPath "Validation/Builds/Act${Act}Production/SurlhwaAct${Act}.exe"
 if($FinalCandidate){$executablePath=Join-Path $productionPath 'Validation/Builds/FinalProduction/SurlhwaFinal.exe'}
 $candidateArgs=@();if($FinalCandidate){$candidateArgs=@('--final-candidate')}
+if($VisualRenewal){
+ $executablePath=Join-Path $productionPath 'Validation/Builds/VisualRenewal/SurlhwaVisualRenewal.exe'
+ $candidateArgs+='--visual-renewal'
+}
 $validator=Join-Path $PSScriptRoot 'verify_campaign_proof.py'
 if(-not(Test-Path -LiteralPath $executablePath)){throw 'Build the selected campaign Player before running the proof.'}
 if(Test-Path -LiteralPath $outputPath){throw "Preserve existing evidence: $outputPath"}
@@ -119,7 +125,7 @@ if($Performance){
 if($LASTEXITCODE -ne 0){throw "ACT $Act source/Player inventory failed"}
 # Performance is an explicitly interactive foreground benchmark. Other proof runs remain hidden.
 $launchWindowStyle=if($Performance){'Normal'}else{'Hidden'}
-[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('o');width=$width;height=$Height;act=$Act;start=$Start;fixture=$fixture;finalCandidate=[bool]$FinalCandidate;windowStyle=$launchWindowStyle;executableSha256=(Get-FileHash -LiteralPath $executablePath).Hash;arguments=$arguments;tier='Simulated production InputSystem; actual Player camera/UI rendering; NOT native OS input'}|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $outputPath 'expected-run.json') -Encoding utf8
+[ordered]@{startedUtc=[DateTime]::UtcNow.ToString('o');width=$width;height=$Height;act=$Act;start=$Start;fixture=$fixture;finalCandidate=[bool]$FinalCandidate;visualRenewal=[bool]$VisualRenewal;windowStyle=$launchWindowStyle;executableSha256=(Get-FileHash -LiteralPath $executablePath).Hash;arguments=$arguments;tier='Simulated production InputSystem; actual Player camera/UI rendering; NOT native OS input'}|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $outputPath 'expected-run.json') -Encoding utf8
 $quotedArguments=$arguments|ForEach-Object {'"'+($_ -replace '(\\*)"','$1$1\"' -replace '(\\+)$','$1$1')+'"'}
 $playerProcess=Start-Process -FilePath $executablePath -ArgumentList $quotedArguments -WindowStyle $launchWindowStyle -PassThru
 Write-Output "ACT $Act $fixture ${Height}p PID $($playerProcess.Id)"

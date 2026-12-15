@@ -11,6 +11,34 @@ namespace Surlhwa.SpatialTests
 {
     public sealed class CampaignArtTests
     {
+        [Test] public void OnlyApprovedMapsEnterTheFinalSceneWithinThePreviousPngFootprint()
+        {
+            const string folder="Assets/Surlhwa/";
+            var paths=AssetDatabase.GetDependencies(Surlhwa.Editor.CampaignFinalArtBuilder.ScenePath,true);
+            string[] current=paths.Where(p=>p.StartsWith(folder) && p.EndsWith(".png")).Distinct().ToArray();
+            string[] prior=File.ReadLines("../Validation/VisualRenewal/initial-guids.csv").Skip(1)
+                .Select(row=>row.Split(',')[1]).Where(p=>p.StartsWith(folder) && p.EndsWith(".png")).Distinct().ToArray();
+            var additions=current.Except(prior).ToArray();
+            Assert.That(additions.Length,Is.EqualTo(88));
+            foreach(string p in additions) {
+                Assert.That(p,Does.StartWith(folder+"Renewal/"));
+                var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+                Assert.That(texture.filterMode,Is.EqualTo(FilterMode.Point),p);
+                Assert.That(texture.mipmapCount,Is.EqualTo(1),p);
+                Assert.That(texture.wrapMode,Is.EqualTo(TextureWrapMode.Clamp),p);
+                Assert.That(texture.isReadable,Is.False,p);
+            }
+            Assert.That(paths.Any(p=>p.Contains("/VisualRenewalV0/") || p.Contains("/BartendingPrototype/")),Is.False);
+            long Size(string p) {
+                var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+                Assert.That(texture,Is.Not.Null,p);
+                return UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(texture);
+            }
+            long before=prior.Sum(Size),after=current.Sum(Size);
+            Debug.Log($"Q1_PNG_OBJECTS prior={prior.Length}:{before} renewal={current.Length}:{after} added={additions.Length}:{additions.Sum(Size)}");
+            Assert.That(after,Is.GreaterThan(0).And.LessThanOrEqualTo(before));
+        }
+
         [Test] public void AuthoredShellsPreserveActualFloatLayersAndDoNotFillEmptyVessels()
         {
             var content=CampaignContentLoader.Load(File.ReadAllText("../Content/Campaign/act1.json"));
